@@ -30,6 +30,12 @@ const HEROES={
  cable:{n:'Cable',em:'🔫',c:'#8a5a2b',spd:1.0,dmg:1.4,range:220,arc:.35,cd:.7,bolt:true,boltSpd:800,boltR:7,hp:20,tier:3,perk:'Gelecek silahı'},
  vis:{n:'Vision',em:'🤖',c:'#ffd34d',spd:1.0,dmg:1.15,range:195,arc:.45,cd:.5,bolt:true,pierce:true,hp:30,tier:3,perk:'İnce ışık'},
  surf:{n:'Silver Surfer',em:'🏄',c:'#ffe14d',spd:1.08,dmg:1.35,range:230,arc:.4,cd:.65,bolt:true,pierce:true,boltSpd:680,boltR:10,hp:30,tier:3,perk:'Kozmik dalga'},
+ doom:{n:'Doctor Doom',em:'🎭',c:'#7C6CFF',spd:1.0,dmg:1.5,range:210,arc:.45,cd:.8,bolt:true,boltSpd:520,boltR:12,hp:40,tier:4,perk:'Demir yumruk'},
+ sam:{n:'Silver Samurai',em:'⚔️',c:'#c0c8d8',spd:1.15,dmg:1.3,range:100,arc:1.2,cd:.4,hp:25,tier:4,perk:'Işık kılıç'},
+ apoc:{n:'Apocalypse',em:'☢️',c:'#8a5a2b',spd:.85,dmg:2.0,range:105,arc:1.5,cd:.9,slam:true,hp:70,tier:4,perk:'Mutant gücü canavarı'},
+ sent:{n:'Sentry',em:'💥',c:'#4da3ff',spd:1.0,dmg:1.4,range:240,arc:.35,cd:.6,bolt:true,pierce:true,boltSpd:720,boltR:9,hp:30,tier:4,perk:'Süper güç lazeri'},
+ hyper:{n:'Hyperion',em:'🌞',c:'#ffd34d',spd:1.08,dmg:1.5,range:235,arc:.4,cd:.55,bolt:true,pierce:true,boltSpd:640,boltR:10,hp:35,tier:5,perk:'Güneş gücü'},
+ angela:{n:'Angela',em:'🪽',c:'#c9b8ff',spd:1.12,dmg:1.25,range:105,arc:1.2,cd:.38,blink:true,hp:20,tier:5,perk:'Işınlanma + kılıç'},
  dare:{n:'Daredevil',em:'🐻',c:'#c0392b',spd:1.18,dmg:.9,range:85,arc:1.2,cd:.35,hp:15,tier:2,perk:'Çift bıçak dansı'},
 };
 const TEAMS=[{n:'MAVİ',c:'#4da3ff'},{n:'KIRMIZI',c:'#FF3B4E'},{n:'YEŞİL',c:'#39d98a'},{n:'SARI',c:'#FFD34D'}];
@@ -157,7 +163,7 @@ function updatePlayer(p,dt){if(!p.alive)return;const h=HEROES[p.hero]||HEROES.ac
 }
 function levelUp(p){p.pendingLv=(p.pendingLv||0)+1;
  if(p.id===myId){if(p.lvl===3||p.lvl%10===0){G.paused=true;heroPick(p);}else if(!G.paused)openUpg();}}
-function heroPick(p){const maxT=p.lvl===3?1:Math.min(3,p.lvl/10|0);
+function heroPick(p){const maxT=p.lvl===3?1:Math.min(5,p.lvl/10|0);
  const list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT);
  ui.innerHTML=`<div class="panel" style="max-width:540px"><h1>SEVİYE <em>${p.lvl}</em></h1><p>Kahramanını seç — her 10 levelde bir değiştirebilirsin</p>
  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${list.map(([id,h])=>`<div class="upg hero-pick ${p.hero===id?'on':''}" data-hh="${id}"><div class="em">${h.em}</div><b>${h.n}</b><small>${h.perk}</small></div>`).join('')}</div></div>`;
@@ -173,7 +179,7 @@ function showUpg(p){const bl={a:0,d:0,h:0,u:0};for(const k in p.upg){const o=UPG
 /* ---------- bot AI ---------- */
 function botThink(b,dt){if(!b.alive)return;
  // bot da her 10 levelde kahraman değiştirir (oyuncuyla aynı kural)
- if((b.lvl===3||(b.lvl>=10&&b.lvl%10===0))&&(b.heroSeen||0)!==b.lvl){b.heroSeen=b.lvl;const maxT=b.lvl===3?1:Math.min(3,b.lvl/10|0),list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero);if(list.length){const[id,h]=list[ri(0,list.length-1)];b.hero=id;b.em=h.em;b.col=h.c;recalc(b);b.hp=b.maxHp;floats.push({x:b.x,y:b.y-50,t:'⬆ '+h.n,c:h.c,l:1.4});}}
+ if((b.lvl===3||(b.lvl>=10&&b.lvl%10===0))&&(b.heroSeen||0)!==b.lvl){b.heroSeen=b.lvl;const maxT=b.lvl===3?1:Math.min(5,b.lvl/10|0),list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero);if(list.length){const[id,h]=list[ri(0,list.length-1)];b.hero=id;b.em=h.em;b.col=h.c;recalc(b);b.hp=b.maxHp;floats.push({x:b.x,y:b.y-50,t:'⬆ '+h.n,c:h.c,l:1.4});}}
  const foes=G.players.filter(q=>q.alive&&q!==b&&(!G.teams||q.team!==b.team));
  let tgt=null,bd=1e9;for(const q of foes){if(!isFinite(q.x)||!isFinite(q.y))continue;const d=dist(b,q);if(d<bd){bd=d;tgt=q;}}
  const lowHp=b.hp<b.maxHp*.3;
