@@ -1727,6 +1727,60 @@ const HEROES_CG=[
  ['unionjack','Union Jack','#FF3B4E','smash','b',[75,80,70,72,60],'ŞAK!'],
  ['marvelzombie','Marvel Zombie','#6BE36B','smash','b',[82,60,70,90,55],'GÜM!'],
  ['silversamurai','Silver Samurai','#D5DAE4','slash','a',[85,78,72,82,58],'ŞAK!'],
+ /* ---- v10 yeni kartlar (300 hedefi) ---- */
+ ['demogoblin','Demogoblin','#6BE36B','magic','a',[86,78,60,90,55],'GÜMBÜ!'],
+ ['jackal','The Jackal','#7A3CFF','magic','b',[55,82,90,60,88],'FŞŞŞ!'],
+ ['madamehydra','Madame Hydra','#FF2E63','magic','a',[50,80,95,55,92],'FŞŞŞ!'],
+ ['viper','Viper','#C8232C','slash','a',[75,90,70,72,58],'ŞAK!'],
+ ['rattler','Rattler','#9B9B9B','slash','b',[70,78,65,74,52],'ŞİNG!'],
+ ['avalanche','Avalanche','#5AB4FF','smash','b',[82,75,62,80,58],'GÜM!'],
+ ['cypher','Cypher','#7A3CFF','magic','b',[60,85,78,62,88],'FŞŞŞ!'],
+ ['tempo','Tempo','#FF8A3D','magic','b',[65,82,80,64,84],'FŞŞŞ!'],
+ ['dust','Dust','#C9CED8','magic','b',[55,80,85,58,90],'FŞŞŞ!'],
+ ['siryn','Siryn','#FF5A5A','magic','b',[58,82,80,60,86],'FŞŞŞ!'],
+ ['magma','Magma','#FF3B4E','smash','b',[78,80,62,72,58],'KABUM!'],
+ ['wormhole','Wormhole','#9B6BFF','magic','b',[60,85,80,62,86],'FŞŞŞ!'],
+ ['elixir','Elixir','#FFB627','magic','b',[50,80,88,56,92],'FŞŞŞ!'],
+ ['skids','Skids','#FF8A3D','magic','b',[62,88,78,58,82],'FŞŞŞ!'],
+ ['ogun','Ogun','#FFD34A','magic','b',[68,80,76,64,84],'FŞŞŞ!'],
+ ['siren','Siren','#FF2E63','magic','b',[55,82,85,58,88],'FŞŞŞ!'],
+ ['karma','Karma','#7B5CFF','magic','g',[60,85,90,60,85],'FŞŞŞ!'],
+ ['bingo','Bingo','#FF8A3D','magic','b',[62,80,78,60,82],'FŞŞŞ!'],
+ ['marrow','Marrow','#D5DAE4','magic','b',[58,80,85,60,86],'FŞŞŞ!'],
+ ['ecos','Ecos','#6BE36B','magic','b',[52,82,88,58,90],'FŞŞŞ!'],
+ ['mia','Mia King','#B06BFF','magic','b',[60,82,80,62,84],'FŞŞŞ!'],
+ ['forge','Forge','#C8834A','magic','b',[70,78,70,68,60],'ŞAK!'],
+ ['arclight','Arclight','#9B9B9B','magic','b',[75,70,65,72,55],'GÜM!'],
+ ['dustin','Dustin Douglas','#FF3B4E','smash','b',[80,75,60,78,55],'KABUM!'],
+ ['warbird','Warbird','#FFD34A','beam','b',[72,82,70,66,78],'FİŞ!'],
+ ['spideruk','Spider-UK','#FF3B4E','web','b',[72,86,78,62,72],'FIŞŞ!'],
+ ['spiderham','Spider-Ham','#FF8A3D','web','b',[65,90,80,55,75],'FIIIS!'],
+ ['spidernoir','Spider-Noir','#2B2B2B','web','b',[75,88,72,60,70],'FIŞŞ!'],
+ ['webspinner','Web-Spinner','#FF2E63','web','b',[68,88,78,58,80],'FŞŞŞ!'],
+ ['webslinger','Web-Slinger','#5AB4FF','web','b',[70,86,76,58,82],'FŞŞŞ!'],
+ ['spiderling','Spiderling','#6BE36B','web','b',[60,85,80,55,85],'FŞŞŞ!'],
+ ['spiderqueen','Spider-Queen','#9B6BFF','web','b',[66,86,80,60,78],'FŞŞŞ!'],
+ ['stiltman','Stilt-Man','#9B9B9B','smash','b',[82,60,50,88,50],'KABUM!'],
+ ['tombstone','Tombstone','#2B2B2B','smash','a',[90,70,55,92,55],'KABUM!'],
+ ['halloween','Halloween','#FF8A3D','magic','b',[60,80,85,58,88],'FŞŞŞ!'],
+ ['fixer','Fixer','#7A3CFF','magic','b',[58,82,82,58,86],'FŞŞŞ!'],
+ ['gadget','Gadget','#D5DAE4','magic','b',[55,80,88,56,90],'FŞŞŞ!'],
+ ['finfangfoom','Fin Fang Foom','#FF8A3D','smash','a',[92,70,55,95,50],'GÜM!'],
+ ['juggernaut','Juggernaut','#9B9B9B','smash','a',[95,65,45,98,50],'KABUM!'],
+ ['dragonlord','Dragon Lord','#FF3B4E','slash','b',[85,80,65,78,55],'ŞAK!'],
+ ['timestorm','Time Storm','#FFD34A','magic','a',[70,85,80,65,90],'FŞŞŞ!'],
+ ['kronos','Kronos','#FF8A3D','slash','a',[88,82,68,80,58],'ŞAK!'],
+ ['tigertyger','Tiger Tyger','#FFD000','slash','a',[82,88,62,74,56],'HİYAA!'],
+ ['annihilus','Annihilus','#7A3CFF','cosmic','a',[92,65,85,95,55],'ÇAT!'],
+ ['airwalker','Air-Walker','#5AB4FF','smash','a',[90,72,60,88,55],'KABUM!'],
+ ['nomad','Nomad','#FFD34A','magic','b',[68,80,78,64,82],'FŞŞŞ!'],
+ ['starhawk','Starhawk','#FFD34A','cosmic','a',[85,75,80,82,65],'FUUŞ!'],
+ ['mojo','Mojo','#FF8A3D','magic','a',[55,80,90,55,95],'FŞŞŞ!'],
+ ['triton','Triton','#5AB4FF','magic','b',[62,85,82,58,88],'FŞŞŞ!'],
+ ['roulette','Roulette','#FF2E63','magic','b',[58,82,85,60,86],'FŞŞŞ!'],
+ ['slugger','Slugger','#FF8A3D','magic','b',[70,75,70,68,60],'GÜM!'],
+ ['combustible','Combustible Man','#FF3B4E','fire','b',[75,80,60,68,58],'PAT!'],
+ ['deadpoolkid','Deadpool Kid','#E5262E','slash','b',[70,88,72,78,62],'ŞLAK!'],
 ].map(([id,ad,c,fx,r,s,w],i)=>({id,ad,c,fx,r,s,w,no:i+1}));
 const HERO_BY=Object.fromEntries(HEROES_CG.map(h=>[h.id,h]));
 const FX_SND={beam:'beam',thunder:'thunder',smash:'smash',web:'web',portal:'portal',shield:'shield',slash:'slash',magic:'magic',cosmic:'cosmic',zap:'zap',fire:'fire',arrow:'arrow',boom:'boom'};
@@ -5505,7 +5559,7 @@ const INV_CSS=`
       ${ROWS.map(([t,rows])=>`<div class="setg"><h4>${t}</h4>${rows.map(([k,n,d,rl])=>k[0]==='@'?
         `<div class="setr"><div class="tx"><b>${n}</b></div><input type="range" min="0" max="100" step="1" data-vol="${k.slice(1)}" value="${(k==='@music'?vm:vs)?(k==='@music'?vm:vs).value:60}" aria-label="${n}"><output>${(k==='@music'?vm:vs)?(k==='@music'?vm:vs).value:60}</output></div>`:
         `<div class="setr"><div class="tx"><b>${n}</b><small>${d}</small></div><button class="sw" role="switch" type="button" data-k="${k}" data-rl="${rl?1:''}" aria-checked="${!!get(k)}" aria-label="${n}"></button></div>`).join('')}</div>`).join('')}
-      <div class="setg"><h4>Görünüm</h4><div class="setr"><div class="tx"><b>Tema</b><small>Sayfanın renk paleti</small></div><div class="rwt" style="display:flex;gap:6px">${[['','Klasik'],['gece','Gece'],['altin','Altın']].map(([v,n])=>`<button type="button" data-th="${v}" class="${(localStorage.getItem('mt_theme')||'')===v?'on':''}" style="padding:6px 12px;border:2px solid var(--inkc);background:${(localStorage.getItem('mt_theme')||'')===v?'var(--gold)':'var(--s2)'};color:${(localStorage.getItem('mt_theme')||'')===v?'var(--inkc)':'var(--fg)'};border-radius:6px;font:700 12px var(--body);cursor:pointer">${n}</button>`).join('')}</div></div></div>
+      <div class="setg"><h4>Görünüm</h4><div class="setr"><div class="tx"><b>Tema</b><small>Sayfanın renk paleti</small></div><div class="rwt" style="display:flex;gap:6px">${[['','Klasik'],['gece','Gece'],['altin','Altın'],['kan','Kan'],['okyanus','Okyanus'],['aurora','Aurora']].map(([v,n])=>`<button type="button" data-th="${v}" class="${(localStorage.getItem('mt_theme')||'')===v?'on':''}" style="padding:6px 12px;border:2px solid var(--inkc);background:${(localStorage.getItem('mt_theme')||'')===v?'var(--gold)':'var(--s2)'};color:${(localStorage.getItem('mt_theme')||'')===v?'var(--inkc)':'var(--fg)'};border-radius:6px;font:700 12px var(--body);cursor:pointer">${n}</button>`).join('')}</div></div></div>
       <div class="rowb"><button class="ghost" id="setReset" type="button">Ayarları sıfırla</button></div>
       <p class="dim" style="margin:0;font-size:12.5px">Ayarlar bu cihazda saklanır.</p></div>`);
     if(needReload) $('#setNote').classList.add('on');
