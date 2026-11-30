@@ -54,6 +54,9 @@ function genWorld(seed){let s=(seed>>>0)||12345;const R=()=>(s=(s*1664525+101390
   const hp=t==='gold'?ri2(95,150):t==='lava'?ri2(60,95):ri2(30,75);
   ores.push({x,y,r,hp,maxHp:hp,type:t,taken:{}});}
  return ores;}
+/* 5x4 grid — her oyuncu farklı bölgeye dağılır */
+function spawnPt(k){const cols=5,rows=4,cw=WORLD/cols,ch=WORLD/rows,cell=(k*7)%20,cx=cell%cols,cy=(cell/cols)|0;
+ return{x:clamp(cx*cw+cw/2+rnd(-cw*.3,cw*.3),60,WORLD-60),y:clamp(cy*ch+ch/2+rnd(-ch*.3,ch*.3),60,WORLD-60)};}
 function xpNeed(l){return 30+l*22;}
 /* ---------- görevler ---------- */
 const QUESTS=[
@@ -161,11 +164,11 @@ function botThink(b,dt){if(!b.alive)return;
 /* ---------- oyun akışı ---------- */
 function me(){return G.players.find(p=>p.id===myId);}
 function newGame(mode,cfg){cfg=cfg||{};const seed=cfg.seed||(Math.random()*1e9|0);
- G={mode,players:[],ores:genWorld(seed),orbs:[],bolts:[],swingsLocal:[],time:cfg.time||cfgTime||180,bots:cfg.bots??cfgBots??19,seed,paused:false,over:false,started:performance.now(),storm:{n:rnd(18,32),on:0,bt:0,bl:null}};
- const meP=mkPlayer(myId,(window.__arenaName||'Oyuncu'),'aci',rnd(300,WORLD-300),rnd(300,WORLD-300),false);initQuests(meP);
+ G={mode,players:[],ores:genWorld(seed),orbs:[],bolts:[],swingsLocal:[],time:cfg.time||cfgTime||180,bots:cfg.bots??cfgBots??19,seed,si:0,paused:false,over:false,started:performance.now(),storm:{n:rnd(18,32),on:0,bt:0,bl:null}};
+ const sp=spawnPt(G.si++),meP=mkPlayer(myId,(window.__arenaName||'Oyuncu'),'aci',sp.x,sp.y,false);initQuests(meP);
  G.players.push(meP);
  if(mode==='solo'){const need=Math.min(cfg.bots??19,19);
-  for(let i=0;i<need;i++){const b=mkPlayer('bot'+i,'Bot '+(i+1),'aci',rnd(250,WORLD-250),rnd(250,WORLD-250),true);initQuests(b);G.players.push(b);}}
+  for(let i=0;i<need;i++){const sp2=spawnPt(G.si++),b=mkPlayer('bot'+i,'Bot '+(i+1),'aci',sp2.x,sp2.y,true);initQuests(b);G.players.push(b);}}
  window.__G=G;
  $('#hName').textContent=meP.name+' · '+HEROES[meP.hero].n;$('#hud').hidden=false;$('#atkBtn').style.display='block';$('#lvlBox').hidden=false;$('#board').hidden=false;$('#chatIn').hidden=false;$('#chatLog').innerHTML='';
  ui.innerHTML='';document.title='MARVEL.IO — oynanıyor';}
@@ -305,7 +308,7 @@ function hud(){const p=me();if(!p)return;$('#hHp').style.width=(p.hp/p.maxHp*100
 let menuMode='main',cfgTime=180,cfgBots=19;
 function buildMenu(){
  ui.innerHTML=`<div class="panel"><h1>MARVEL<em>.IO</em></h1><p>Madenleri kır, level atla, rakiplerini avla. Her 10 levelde bir kahraman değiştirirsin.</p>
- ${menuMode==='main'?`<div class="modes"><div class="setrow"><span>SÜRE</span>${[60,120,180].map(t=>`<button class="setb ${cfgTime===t?'on':''}" data-t="${t}">${t/60} DK</button>`).join('')}</div>
+ ${menuMode==='main'?`<div class="modes"><div class="setrow"><span>SÜRE</span>${[60,120,180].map(t=>`<button class="setb ${cfgTime===t?'on':''}" data-t="${t}">${t/60} DK</button>`).join('')}<input id="cfgMin" class="code" type="number" min="1" max="15" placeholder="dk" style="width:52px;padding:6px 8px"></div>
  <div class="setrow"><span>BOT</span>${[0,5,10,19].map(n=>`<button class="setb ${cfgBots===n?'on':''}" data-b="${n}">${n}</button>`).join('')}</div>
  <button class="big" id="mSolo">🎮 TEK BAŞINA OYNA</button><button class="big ghost" id="mOnline">🌐 ONLINE ODA KUR</button><button class="big ghost" id="mJoin">🔑 ODAYA KATIL</button></div>
  <p class="dim">WASD · SPACE saldır · SHIFT atılma (8 XP) · T sohbet · Mobilde joystick</p>`:
@@ -313,6 +316,7 @@ function buildMenu(){
  `<div class="row"><input class="code" id="jmCode" maxlength="5" placeholder="KOD"></div><div class="modes"><button class="big" id="mGo">KATIL</button><button class="big ghost" id="mBack">GERİ</button></div>`}
  </div>`;
  $$('.setb').forEach(el=>el.onclick=()=>{sfx('hit');if(el.dataset.t)cfgTime=+el.dataset.t;if(el.dataset.b!==undefined)cfgBots=+el.dataset.b;buildMenu();});
+ const ci=$('#cfgMin');if(ci){ci.oninput=()=>{const v=Math.round(+ci.value);if(v>=1&&v<=15){cfgTime=v*60;$$('.setb[data-t]').forEach(x=>x.classList.remove('on'));}};ci.onchange=()=>{const v=Math.round(+ci.value);if(v>=1&&v<=15){cfgTime=v*60;toast(v+' dk seçildi');}};}
  const b=id=>{const e=document.getElementById(id);e&&(e.onclick=()=>{sfx('hit');
   if(id==='mSolo'){newGame('solo',{time:cfgTime,bots:cfgBots});startLoop();}
   else if(id==='mCreate')createRoom();
@@ -326,8 +330,9 @@ function menuBg(t){ctx.fillStyle='#0d0b16';ctx.fillRect(0,0,W,H);
 const CODE='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function mkCode(){let s='';for(let i=0;i<5;i++)s+=CODE[Math.random()*CODE.length|0];return s;}
 function createRoom(){try{const code=mkCode();net={peer:new Peer('mtarena-'+code),code,isHost:true,players:{},conns:{}};
- net.peer.on('open',()=>{ui.innerHTML=`<div class="panel"><h1>ODA KURULDU</h1><p>Kod: <b style="font-size:34px;color:#FFD34D;letter-spacing:.2em">${net.code}</b></p><p class="dim" id="lobbyN">1/4 oyuncu</p><div class="setrow" style="justify-content:center;margin:8px 0"><span>SÜRE</span>${[60,120,180].map(t=>`<button class="setb ${cfgTime===t?'on':''}" data-t="${t}">${t/60}DK</button>`).join('')}</div><div class="setrow" style="justify-content:center;margin-bottom:8px"><span>BOT</span>${[0,5,10,19].map(n=>`<button class="setb ${cfgBots===n?'on':''}" data-b="${n}">${n}</button>`).join('')}</div><div class="modes"><button class="big" id="mStart">BAŞLAT</button><button class="big ghost" id="mBack2">İPTAL</button></div></div>`;
+ net.peer.on('open',()=>{ui.innerHTML=`<div class="panel"><h1>ODA KURULDU</h1><p>Kod: <b style="font-size:34px;color:#FFD34D;letter-spacing:.2em">${net.code}</b></p><p class="dim" id="lobbyN">1/4 oyuncu</p><div class="setrow" style="justify-content:center;margin:8px 0"><span>SÜRE</span>${[60,120,180].map(t=>`<button class="setb ${cfgTime===t?'on':''}" data-t="${t}">${t/60}DK</button>`).join('')}<input id="cfgMin2" class="code" type="number" min="1" max="15" placeholder="dk" style="width:50px;padding:6px 8px"></div><div class="setrow" style="justify-content:center;margin-bottom:8px"><span>BOT</span>${[0,5,10,19].map(n=>`<button class="setb ${cfgBots===n?'on':''}" data-b="${n}">${n}</button>`).join('')}</div><div class="modes"><button class="big" id="mStart">BAŞLAT</button><button class="big ghost" id="mBack2">İPTAL</button></div></div>`;
   $$('.setb').forEach(el=>el.onclick=()=>{sfx('hit');if(el.dataset.t!==undefined)cfgTime=+el.dataset.t;if(el.dataset.b!==undefined)cfgBots=+el.dataset.b;el.parentElement.querySelectorAll('.setb').forEach(x=>x.classList.remove('on'));el.classList.add('on');});
+  const ci2=$('#cfgMin2');if(ci2){ci2.oninput=()=>{const v=Math.round(+ci2.value);if(v>=1&&v<=15){cfgTime=v*60;$$('.setb[data-t]').forEach(x=>x.classList.remove('on'));}};ci2.onchange=()=>{const v=Math.round(+ci2.value);if(v>=1&&v<=15){cfgTime=v*60;toast(v+' dk seçildi');}};}
   $('#mStart').onclick=startOnline;$('#mBack2').onclick=()=>{try{net.peer.destroy();}catch(e){}net=null;menuMode='main';buildMenu();};
   net.peer.on('connection',c=>{c.on('open',()=>{net.conns[c.peer]=c;c.on('data',d=>onData(c.peer,d));});});});}catch(e){toast('PeerJS yüklenemedi');}}
 function joinRoom(){const code=($('#jmCode')||{}).value?.trim().toUpperCase();if(!code||code.length<4)return;try{
@@ -342,9 +347,9 @@ function onData(pid,d){if(!net)return;
  if(d.t==='start'&&!net.isHost){net.isHost=false;host=false;myId=net.peer.id;net.cfg=d.cfg||{};newGame('online',{time:net.cfg.time,bots:0,seed:net.cfg.seed});G.net=net;ui.innerHTML='';$('#hud').hidden=false;$('#atkBtn').style.display='block';if(!started)startLoop();}
  if(d.t==='end')endGame();}
 function startOnline(){if(!net)return;host=true;myId=net.peer.id;net.cfg={time:cfgTime,bots:cfgBots,seed:ri(0,1e9)};newGame('online',{time:net.cfg.time,bots:0,seed:net.cfg.seed});G.net=net;
- for(const [pid,pl] of Object.entries(net.players||{})){const p=mkPlayer(pid,pl.name||'Oyuncu',pl.hero||'aci',rnd(250,WORLD-250),rnd(250,WORLD-250),false);p.remote=true;G.players.push(p);}
+ for(const [pid,pl] of Object.entries(net.players||{})){const sp3=spawnPt(G.si++),p=mkPlayer(pid,pl.name||'Oyuncu',pl.hero||'aci',sp3.x,sp3.y,false);p.remote=true;G.players.push(p);}
  if(net.isHost){const need=Math.min(net.cfg.bots,20-G.players.length);
-  for(let i=0;i<need;i++){const b=mkPlayer('bot'+i,'Bot '+(i+1),'aci',rnd(250,WORLD-250),rnd(250,WORLD-250),true);initQuests(b);G.players.push(b);}}
+  for(let i=0;i<need;i++){const sp4=spawnPt(G.si++),b=mkPlayer('bot'+i,'Bot '+(i+1),'aci',sp4.x,sp4.y,true);initQuests(b);G.players.push(b);}}
  if(net.isHost)for(const c of Object.values(net.conns))try{c.send({t:'start',cfg:net.cfg});}catch(e){}
  ui.innerHTML='';$('#hud').hidden=false;$('#atkBtn').style.display='block';last=performance.now();if(!started)startLoop();}
 function netTick(dt){if(!net||!net.isHost||!G)return;snapT+=dt;if(snapT<0.1)return;snapT=0;
