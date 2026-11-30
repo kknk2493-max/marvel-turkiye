@@ -58,7 +58,7 @@ function genWorld(seed){let s=(seed>>>0)||12345;const R=()=>(s=(s*1664525+101390
 /* 5x4 grid — her oyuncu farklı bölgeye dağılır */
 function spawnPt(k){const cols=5,rows=4,cw=WORLD/cols,ch=WORLD/rows,cell=(k*7)%20,cx=cell%cols,cy=(cell/cols)|0;
  return{x:clamp(cx*cw+cw/2+rnd(-cw*.3,cw*.3),60,WORLD-60),y:clamp(cy*ch+ch/2+rnd(-ch*.3,ch*.3),60,WORLD-60)};}
-function assignTeams(){if(!G||!G.teams)return;const ps=[...G.players].sort(()=>Math.random()-.5);ps.forEach((p,i)=>{p.team=i%4;const bs=G.bases[p.team];if(bs&&p.alive){p.x=clamp(bs.x+rnd(-180,180),60,WORLD-60);p.y=clamp(bs.y+rnd(-180,180),60,WORLD-60);}});}
+function assignTeams(){if(!G||!G.teams)return;const ps=[...G.players].sort(()=>Math.random()-.5);ps.forEach((p,i)=>{p.team=i%4;const bs=G.bases[p.team];if(bs&&p.alive){const a=Math.random()*TAU,rr=rnd(230,430);p.x=clamp(bs.x+Math.cos(a)*rr,60,WORLD-60);p.y=clamp(bs.y+Math.sin(a)*rr,60,WORLD-60);}});}
 function mkBases(seed){let s=(seed>>>0)||777;const R=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
  return TEAMS.map((t,i)=>({x:WORLD*(i%2?.76:.24)+(R()-.5)*140,y:WORLD*(i<2?.24:.76)+(R()-.5)*140,r:74,hp:800,maxHp:800,c:t.c,n:t.n,team:i,hurt:0}));}
 function hitBase(bs,dmg,p){if(!bs||bs.hp<=0)return;bs.hp-=dmg;bs.hurt=.15;burst(bs.x+rnd(-bs.r,bs.r)*.4,bs.y+rnd(-bs.r,bs.r)*.4,bs.c,5);
@@ -96,7 +96,7 @@ addEventListener('touchstart',()=>{if('ontouchstart' in window){$('#joy').style.
 function readInput(p){const k=keys;let x=(k['d']||k['arrowright']?1:0)-(k['a']||k['arrowleft']?1:0),y=(k['s']||k['arrowdown']?1:0)-(k['w']||k['arrowup']?1:0);
  if(joy.on){x+=joy.dx;y+=joy.dy;}const m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}p.inp.x=x;p.inp.y=y;p.inp.atk=atkHold;}
 /* ---------- savaş & maden ---------- */
-function damage(t,d,from){if(!t.alive||t.prot>0)return;t.hp-=d;t.hurt=.18;burst(t.x,t.y,t.col,6);if(t.hp<=0){t.hp=0;t.alive=false;t.deaths=(t.deaths||0)+1;t.streak=0;if(from&&from.alive){from.kills++;from.streak=(from.streak||0)+1;from.score+=50+(from.streak>=3?from.streak*15:0);qAdd(from,'kill',1);sfx('die');floats.push({x:t.x,y:t.y-30,t:'☠',c:'#ff5b6e',l:1});if(from.streak>0&&from.streak%3===0){floats.push({x:from.x,y:from.y-52,t:'🔥 SERİ ×'+from.streak,c:'#ff9f1c',l:1.6});chatPush(from.name,'SERİ ×'+from.streak+'! 🔥');}}else floats.push({x:t.x,y:t.y-30,t:'☠',c:'#ff5b6e',l:1});}}
+function damage(t,d,from){if(!t.alive||t.prot>0)return;t.hp-=d;t.hurt=.18;burst(t.x,t.y,t.col,6);if(t.hp<=0){t.hp=0;t.alive=false;t.deaths=(t.deaths||0)+1;t.streak=0;if(from&&from.alive){from.kills++;from.streak=(from.streak||0)+1;from.score+=50+(from.streak>=3?from.streak*15:0);qAdd(from,'kill',1);sfx('die');floats.push({x:t.x,y:t.y-30,t:'☠ '+from.name,c:'#ff5b6e',l:1.4});if(from.streak>0&&from.streak%3===0){floats.push({x:from.x,y:from.y-52,t:'🔥 SERİ ×'+from.streak,c:'#ff9f1c',l:1.6});chatPush(from.name,'SERİ ×'+from.streak+'! 🔥');}}else floats.push({x:t.x,y:t.y-30,t:'☠',c:'#ff5b6e',l:1});}}
 function attack(p,foes){if(p.cd>0||!isFinite(p.x)||!isFinite(p.y))return;const h=HEROES[p.hero]||HEROES.aci,u=p.upg,aspd=1+(u.aspd||0)*0.15,range=h.range*(1+(u.mag||0)*0.12),dmg=(12+h.dmg*6)*(1+(u.dmg||0)*0.18);
  let best=null,bd=1e9;for(const q of foes){if(!q.alive||q===p)continue;if(G.teams&&q.team===p.team)continue;const d=dist(p,q);if(d<bd){bd=d;best=q;}}
  let base=null,bD=1e9;if(G.bases)for(const bs of G.bases){if(bs.hp<=0)continue;const d=dist(p,bs)-bs.r;if(d<bD){bD=d;base=bs;}}
@@ -252,7 +252,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
    const st=G.storm;
    if(!st.on){st.n-=dt;if(st.n<=0){st.on=11;st.bt=0;chatPush('⛈️','FIRTINA geldi!');sfx('die');}}
    else{st.on-=dt;st.bt-=dt;if(st.bt<=0){st.bt=.8;const ps=G.players.filter(q=>q.alive);if(ps.length){const tp=ps[ri(0,ps.length-1)];st.bl={x:clamp(tp.x+rnd(-140,140),60,WORLD-60),y:clamp(tp.y+rnd(-140,140),60,WORLD-60),t:.22};
-    for(const q of G.players)if(q.alive&&dist(q,st.bl)<120){damage(q,22,null);}
+    for(const q of G.players)if(q.alive&&dist(q,st.bl)<120){damage(q,22,null);floats.push({x:q.x,y:q.y-46,t:'⚡ ŞİMŞEK!',c:'#9adcff',l:1});}
     burst(st.bl.x,st.bl.y,'#ffe14d',16);burst(st.bl.x,st.bl.y,'#9adcff',10);sfx('hit');}}
     if(st.bl){st.bl.t-=dt;if(st.bl.t<=0)st.bl=null;}}
   }
