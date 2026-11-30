@@ -60,7 +60,7 @@ function readInput(p){const k=keys;let x=(k['d']||k['arrowright']?1:0)-(k['a']||
  if(joy.on){x+=joy.dx;y+=joy.dy;}const m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}p.inp.x=x;p.inp.y=y;p.inp.atk=atkHold;}
 /* ---------- savaş & maden ---------- */
 function damage(t,d,from){if(!t.alive)return;t.hp-=d;t.hurt=.18;burst(t.x,t.y,t.col,6);if(t.hp<=0){t.hp=0;t.alive=false;t.deaths=(t.deaths||0)+1;if(from&&from.alive){from.kills++;from.score+=50;sfx('die');floats.push({x:t.x,y:t.y-30,t:'☠',c:'#ff5b6e',l:1});}else floats.push({x:t.x,y:t.y-30,t:'☠',c:'#ff5b6e',l:1});}}
-function attack(p,foes){if(p.cd>0)return;const h=HEROES[p.hero]||HEROES.aci,aspd=1+p.upg.aspd*0.15,range=h.range*(1+p.upg.mag*0.12),dmg=(12+h.dmg*6)*(1+p.upg.dmg*0.18);
+function attack(p,foes){if(p.cd>0)return;const h=HEROES[p.hero]||HEROES.aci,u=p.upg,aspd=1+(u.aspd||0)*0.15,range=h.range*(1+(u.mag||0)*0.12),dmg=(12+h.dmg*6)*(1+(u.dmg||0)*0.18);
  let best=null,bd=1e9;for(const q of foes){if(!q.alive||q===p)continue;const d=dist(p,q);if(d<bd){bd=d;best=q;}}
  let ore=null,od=1e9;for(const o of G.ores){if(o.hp<=0)continue;const d=dist(p,o)-o.r;if(d<od){od=d;ore=o;}}
  if(h.bolt&&best){p.face=Math.atan2(best.y-p.y,best.x-p.x);p.cd=h.cd/aspd;bolts.push({x:p.x,y:p.y,vx:Math.cos(p.face)*560,vy:Math.sin(p.face)*560,dmg:dmg*1.15,from:p.id,t:0});sfx('hit');return;}
@@ -70,8 +70,8 @@ function attack(p,foes){if(p.cd>0)return;const h=HEROES[p.hero]||HEROES.aci,aspd
  if(reachEnemy){tx=best.x;ty=best.y}else{tx=ore.x;ty=ore.y}
  p.face=Math.atan2(ty-p.y,tx-p.x);p.cd=h.cd/aspd;
  // melee yay
- const arc=h.arc*(p.upg.dmg>0.5?1.15:1);
- for(const q of foes){if(!q.alive||q===p)continue;const d=dist(p,q);if(d<range+18){const a=Math.atan2(q.y-p.y,q.x-p.x);let df=Math.abs(a-p.face);if(df>Math.PI)df=TAU-df;if(df<arc/2+0.35){damage(q,dmg,p);if(h.knock){q.vx+=Math.cos(p.face)*180;q.vy+=Math.sin(p.face)*180;}if(h.slow)q.ifr=Math.max(q.ifr,1.2);if(h.lifesteal||p.upg.lifesteal)p.hp=Math.min(p.maxHp,p.hp+dmg*(h.lifesteal||0+p.upg.lifesteal||0));}}}
+ const arc=h.arc*((u.dmg||0)>0.5?1.15:1);
+ for(const q of foes){if(!q.alive||q===p)continue;const d=dist(p,q);if(d<range+18){const a=Math.atan2(q.y-p.y,q.x-p.x);let df=Math.abs(a-p.face);if(df>Math.PI)df=TAU-df;if(df<arc/2+0.35){damage(q,dmg,p);if(h.knock){q.vx+=Math.cos(p.face)*180;q.vy+=Math.sin(p.face)*180;}if(h.slow)q.ifr=Math.max(q.ifr,1.2);const ls=(h.lifesteal||0)+(u.lifesteal||0)*0.08;if(ls)p.hp=Math.min(p.maxHp,p.hp+dmg*ls);}}}
  for(const o of G.ores){if(o.hp<=0)continue;const d=dist(p,o);if(d<range+o.r){const a=Math.atan2(o.y-p.y,o.x-p.x);let df=Math.abs(a-p.face);if(df>Math.PI)df=TAU-df;if(df<arc/2+0.5){hitOre(o,dmg,p);break;}}}
  sfx('hit');
 }
@@ -80,13 +80,13 @@ function hitOre(o,dmg,p){o.hp-=dmg;burst(o.x+rnd(-o.r,o.r)*.5,o.y+rnd(-o.r,o.r)*
   for(let i=0;i<(big?14:5);i++)G.orbs.push({x:o.x+rnd(-o.r,o.r),y:o.y+rnd(-o.r,o.r),v:big?xp/14:xp/5});
   o.respawn=big?20:ri(8,15);floats.push({x:o.x,y:o.y-20,t:'+'+(big?'BÜYÜK MADEN!':'maden'),c:big?'#FFD34D':'#c9a06a',l:1.4});sfx('mine');burst(o.x,o.y,'#FFD34D',big?30:10);}}
 function updatePlayer(p,dt){if(!p.alive)return;const h=HEROES[p.hero]||HEROES.aci;
- recalc(p);const spd=(150*h.spd)*(1+p.upg.spd*0.10)*(p.ifr>0?.55:1);p.vx=lerp(p.vx,p.inp.x*spd,0.2);p.vy=lerp(p.vy,p.inp.y*spd,0.2);
+ recalc(p);const spd=(150*h.spd)*(1+(p.upg.spd||0)*0.10)*(p.ifr>0?.55:1);p.vx=lerp(p.vx,p.inp.x*spd,0.2);p.vy=lerp(p.vy,p.inp.y*spd,0.2);
  p.x=clamp(p.x+p.vx*dt,30,WORLD-30);p.y=clamp(p.y+p.vy*dt,30,WORLD-30);
  if(Math.hypot(p.vx,p.vy)>20)p.face=Math.atan2(p.vy,p.vx);
  p.cd=Math.max(0,p.cd-dt);p.ifr=Math.max(0,p.ifr-dt);p.hurt=Math.max(0,p.hurt-dt);
  if(p.inp.atk)attack(p,G.players);
  if(p.upg.regen)p.hp=Math.min(p.maxHp,p.hp+p.upg.regen*8*dt);
- p.magnet=90*(1+p.upg.mag*0.5);
+ p.magnet=90*(1+(p.upg.mag||0)*0.5);
  // xp yetmediğinde lvl atlama
  if(p.xp>=p.xpN){p.xp-=p.xpN;p.lvl++;p.xpN=xpNeed(p.lvl);p.score+=p.lvl*25;levelUp(p);}
  if(p.pendingLv&&p.id!==myId){p.autoT=(p.autoT||0)+dt;if(p.autoT>0.9){p.autoT=0;const o=UPGRADES[ri(0,UPGRADES.length-1)];p.upg[o.id]=(p.upg[o.id]||0)+1;p.pendingLv--;if(p.pendingLv<=0){p.pendingLv=0;G.paused=false;}}}
@@ -123,9 +123,8 @@ function newGame(mode,cfg){G={mode,players:[],ores:genWorld(),orbs:[],bolts:[],t
  const names=mode==='solo'?['SEN',...['Kaptan','Wolverine','Spider','Iron','Drax','Gamora','Loki','Hela'].slice(0,3)]:null;
  const meP=mkPlayer(myId,(window.__arenaName||'Oyuncu'),'aci',WORLD/2+rnd(-200,200),WORLD/2+rnd(-200,200),false);
  G.players.push(meP);
- if(mode==='solo'){const need=Math.max(0,20-G.players.length);
-  const bots=Object.keys(HEROES).sort(()=>Math.random()-.5).slice(0,need);
-  bots.forEach((h,i)=>{const a=i/bots.length*TAU+Math.random();G.players.push(mkPlayer('bot'+i,'Bot '+HEROES[h].n,h,WORLD/2+Math.cos(a)*rnd(300,700),WORLD/2+Math.sin(a)*rnd(300,700),true));});}
+ if(mode==='solo'){const need=Math.max(0,20-G.players.length),hk=Object.keys(HEROES);
+  for(let i=0;i<need;i++){const h=hk[ri(0,hk.length-1)],a=i/need*TAU+Math.random();G.players.push(mkPlayer('bot'+i,'Bot '+HEROES[h].n,h,WORLD/2+Math.cos(a)*rnd(300,700),WORLD/2+Math.sin(a)*rnd(300,700),true));}}
  window.__G=G;
  $('#hName').textContent=meP.name+' · '+HEROES[meP.hero].n;$('#hud').hidden=false;$('#atkBtn').style.display='block';
  ui.innerHTML='';document.title='MARVEL.IO — oynanıyor';}
@@ -146,6 +145,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
  if(!G){menuBg(t);return;}
  if(!G.paused&&!G.over){G.time-=dt;if(G.time<=0){G.time=0;endGame();}
   for(const p of G.players){
+   if(p.id===myId)readInput(p);
    if(net&&net.isHost&&p.id!==myId&&net.in&&net.in[p.id]){const i=net.in[p.id];p.inp.x=i.x;p.inp.y=i.y;p.inp.atk=!!i.atk;}
    if(p.bot)botThink(p,dt);if(host||!net||p.id===myId||p.bot)updatePlayer(p,dt);
    if(p.remote&&p.tx!==undefined){p.x=lerp(p.x,p.tx,.3);p.y=lerp(p.y,p.ty,.3);p.hp=lerp(p.hp,p.thp??p.hp,.3);}}
@@ -227,8 +227,8 @@ function onData(pid,d){if(!net)return;
  if(d.t==='end')endGame();}
 function startOnline(){if(!net)return;host=true;myId=net.peer.id;newGame('online',{});G.net=net;
  for(const [pid,pl] of Object.entries(net.players||{})){const p=mkPlayer(pid,pl.name||'Oyuncu',pl.hero||'aci',WORLD/2+rnd(-300,300),WORLD/2+rnd(-300,300),false);p.remote=true;G.players.push(p);}
- if(net.isHost){const need=Math.max(0,20-G.players.length);const pool=Object.keys(HEROES).sort(()=>Math.random()-.5).slice(0,need);
-  pool.forEach((h,i)=>{const a=i/pool.length*TAU;G.players.push(mkPlayer('bot'+i,'Bot '+HEROES[h].n,h,WORLD/2+Math.cos(a)*rnd(300,700),WORLD/2+Math.sin(a)*rnd(300,700),true));});}
+ if(net.isHost){const need=Math.max(0,20-G.players.length),hk=Object.keys(HEROES);
+  for(let i=0;i<need;i++){const h=hk[ri(0,hk.length-1)],a=i/need*TAU;G.players.push(mkPlayer('bot'+i,'Bot '+HEROES[h].n,h,WORLD/2+Math.cos(a)*rnd(300,700),WORLD/2+Math.sin(a)*rnd(300,700),true));}}
  if(net.isHost)for(const c of Object.values(net.conns))try{c.send({t:'start'});}catch(e){}
  ui.innerHTML='';$('#hud').hidden=false;$('#atkBtn').style.display='block';last=performance.now();if(!started)startLoop();}
 function netTick(dt){if(!net||!net.isHost||!G)return;snapT+=dt;if(snapT<0.1)return;snapT=0;
