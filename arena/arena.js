@@ -7,22 +7,22 @@ const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>(a+Math.random()*(b-a+1))|0, c
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const HUES=['#FF3B4E','#4da3ff','#39d98a','#ff6bd6','#FFB627','#7C6CFF'];
 const HEROES={
- aci:{n:'Acemi',em:'🥊',c:'#b8b3c7',spd:.9,dmg:.7,range:70,arc:1.2,cd:.6,hp:0,tier:0,perk:'Yakın yumruk'},
- cap:{n:'Kaptan Amerika',em:'🛡️',c:'#4da3ff',spd:1.0,dmg:1.0,range:230,arc:.4,cd:.6,bolt:true,boltSpd:700,boltR:9,hp:10,tier:1,perk:'Kalkan fırlatır'},
- spd:{n:'Spider-Man',em:'🕷️',c:'#ff6bd6',spd:1.12,dmg:.85,range:85,arc:1.0,cd:.45,slow:.5,hp:10,tier:1,perk:'Ağ yavaşlatma'},
- ice:{n:'Iceman',em:'🧊',c:'#9adcff',spd:.9,dmg:.95,range:75,arc:1.2,cd:.55,slow:.8,slowDur:2.2,hp:30,tier:1,perk:'Buz duvarı'},
- wol:{n:'Wolverine',em:'🐺',c:'#39d98a',spd:1.15,dmg:.95,range:75,arc:1.1,cd:.34,lifesteal:.12,hp:20,tier:2,perk:'Pençe + can çalma'},
- im:{n:'Iron Man',em:'🦾',c:'#FF3B4E',spd:1.05,dmg:1.05,range:195,arc:.5,cd:.42,bolt:true,hp:10,tier:2,perk:'Lazer'},
- thor:{n:'Thor',em:'🔨',c:'#7C6CFF',spd:.95,dmg:1.3,range:250,arc:.4,cd:.75,bolt:true,boltSpd:420,boltR:13,hp:30,tier:2,perk:'Çekiç fırlatır'},
- hulk:{n:'Hulk',em:'💚',c:'#2fbf4a',spd:.8,dmg:1.8,range:85,arc:1.5,cd:.8,slam:true,hp:60,tier:3,perk:'Yakın yumruk canavarı'},
- dead:{n:'Deadpool',em:'🗡️',c:'#ff5b6e',spd:1.1,dmg:.8,range:210,arc:.4,cd:.3,bolt:true,boltSpd:800,boltR:5,hp:15,tier:2,perk:'Hızlı silah'},
- ant:{n:'Ant-Man',em:'🐜',c:'#ffd34d',spd:1.25,dmg:.8,range:70,arc:1.1,cd:.4,blink:true,hp:5,tier:2,perk:'Işınlanma darbesi'},
- pan:{n:'Black Panther',em:'🐆',c:'#5a4632',spd:1.1,dmg:1.15,range:85,arc:1.3,cd:.5,knock:1,hp:25,tier:2,perk:'Vibranium pençe'},
- doc:{n:'Doctor Strange',em:'🔮',c:'#ff9f1c',spd:1.0,dmg:1.1,range:215,arc:.45,cd:.5,bolt:true,pierce:true,hp:20,tier:3,perk:'Büyülü mermi'},
- moon:{n:'Moon Knight',em:'🌑',c:'#c9b8ff',spd:1.05,dmg:1.2,range:190,arc:.5,cd:.45,bolt:true,hp:20,tier:3,perk:'Ay gücü'},
- torch:{n:'Human Torch',em:'🔥',c:'#ff7a3d',spd:1.0,dmg:1.15,range:200,arc:.5,cd:.45,bolt:true,hp:15,tier:3,perk:'Alev mermisi'},
- storm:{n:'Storm',em:'⚡',c:'#ffe14d',spd:1.15,dmg:.9,range:185,arc:.6,cd:.4,bolt:true,chain:true,hp:15,tier:2,perk:'Zincir yıldırım'},
- sup:{n:'Superman',em:'🦸',c:'#4da3ff',spd:1.05,dmg:1.3,range:240,arc:.35,cd:.55,bolt:true,pierce:true,boltR:8,hp:25,tier:3,perk:'Süper lazer'},
+ aci:{n:'Acemi',em:'🥊',c:'#b8b3c7',spd:.9,dmg:.7,range:82,arc:1.2,cd:.6,hp:0,tier:0,perk:'Yakın yumruk'},
+ cap:{n:'Kaptan Amerika',em:'🛡️',c:'#4da3ff',spd:1.0,dmg:1.0,range:175,arc:.4,cd:.6,bolt:true,boltSpd:620,boltR:9,hp:10,tier:1,perk:'Kalkan fırlatır'},
+ spd:{n:'Spider-Man',em:'🕷️',c:'#ff6bd6',spd:1.12,dmg:.85,range:95,arc:1.0,cd:.45,slow:.5,hp:10,tier:1,perk:'Ağ yavaşlatma'},
+ ice:{n:'Iceman',em:'🧊',c:'#9adcff',spd:.9,dmg:.95,range:85,arc:1.2,cd:.55,slow:.8,slowDur:2.2,hp:30,tier:1,perk:'Buz duvarı'},
+ wol:{n:'Wolverine',em:'🐺',c:'#39d98a',spd:1.15,dmg:.95,range:85,arc:1.1,cd:.34,lifesteal:.12,hp:20,tier:2,perk:'Pençe + can çalma'},
+ im:{n:'Iron Man',em:'🦾',c:'#FF3B4E',spd:1.05,dmg:1.05,range:185,arc:.5,cd:.42,bolt:true,hp:10,tier:2,perk:'Lazer'},
+ thor:{n:'Thor',em:'🔨',c:'#7C6CFF',spd:.95,dmg:1.3,range:215,arc:.4,cd:.75,bolt:true,boltSpd:420,boltR:13,hp:30,tier:2,perk:'Çekiç fırlatır'},
+ hulk:{n:'Hulk',em:'💚',c:'#2fbf4a',spd:.8,dmg:1.8,range:95,arc:1.5,cd:.8,slam:true,hp:60,tier:3,perk:'Yakın yumruk canavarı'},
+ dead:{n:'Deadpool',em:'🗡️',c:'#ff5b6e',spd:1.1,dmg:.8,range:185,arc:.4,cd:.3,bolt:true,boltSpd:800,boltR:5,hp:15,tier:2,perk:'Hızlı silah'},
+ ant:{n:'Ant-Man',em:'🐜',c:'#ffd34d',spd:1.25,dmg:.8,range:80,arc:1.1,cd:.4,blink:true,hp:5,tier:2,perk:'Işınlanma darbesi'},
+ pan:{n:'Black Panther',em:'🐆',c:'#5a4632',spd:1.1,dmg:1.15,range:95,arc:1.3,cd:.5,knock:1,hp:25,tier:2,perk:'Vibranium pençe'},
+ doc:{n:'Doctor Strange',em:'🔮',c:'#ff9f1c',spd:1.0,dmg:1.1,range:195,arc:.45,cd:.5,bolt:true,pierce:true,hp:20,tier:3,perk:'Büyülü mermi'},
+ moon:{n:'Moon Knight',em:'🌑',c:'#c9b8ff',spd:1.05,dmg:1.2,range:175,arc:.5,cd:.45,bolt:true,hp:20,tier:3,perk:'Ay gücü'},
+ torch:{n:'Human Torch',em:'🔥',c:'#ff7a3d',spd:1.0,dmg:1.15,range:180,arc:.5,cd:.45,bolt:true,hp:15,tier:3,perk:'Alev mermisi'},
+ storm:{n:'Storm',em:'⚡',c:'#ffe14d',spd:1.15,dmg:.9,range:165,arc:.6,cd:.4,bolt:true,chain:true,hp:15,tier:2,perk:'Zincir yıldırım'},
+ sup:{n:'Superman',em:'🦸',c:'#4da3ff',spd:1.05,dmg:1.3,range:215,arc:.35,cd:.55,bolt:true,pierce:true,boltR:8,hp:25,tier:3,perk:'Süper lazer'},
 };
 const UPGRADES=[
  {id:'dmg',em:'⚔️',n:'Hasar +%18',d:'Saldırı gücü artar'},
@@ -54,7 +54,7 @@ function genWorld(seed){let s=(seed>>>0)||12345;const R=()=>(s=(s*1664525+101390
   const hp=t==='gold'?ri2(95,150):t==='lava'?ri2(60,95):ri2(30,75);
   ores.push({x,y,r,hp,maxHp:hp,type:t,taken:{}});}
  return ores;}
-function xpNeed(l){return 40+l*35;}
+function xpNeed(l){return 30+l*22;}
 /* ---------- görevler ---------- */
 const QUESTS=[
  {id:'mine',em:'⛏️',n:'12 maden kır',key:'mine',need:12,rw:50},
@@ -90,7 +90,7 @@ function attack(p,foes){if(p.cd>0||!isFinite(p.x)||!isFinite(p.y))return;const h
  let best=null,bd=1e9;for(const q of foes){if(!q.alive||q===p)continue;const d=dist(p,q);if(d<bd){bd=d;best=q;}}
  let ore=null,od=1e9;for(const o of G.ores){if(o.hp<=0)continue;const d=dist(p,o)-o.r;if(d<od){od=d;ore=o;}}
  if(h.bolt&&best){p.face=Math.atan2(best.y-p.y,best.x-p.x);p.cd=h.cd/aspd;const bs=h.boltSpd||560;
-  G.bolts.push({x:p.x,y:p.y,vx:Math.cos(p.face)*bs,vy:Math.sin(p.face)*bs,dmg:dmg*1.15,from:p.id,t:0,r:h.boltR||7,pierce:h.pierce?2:0,chain:!!h.chain,hit:{},c:h.c});sfx('hit');return;}
+  G.bolts.push({x:p.x,y:p.y,vx:Math.cos(p.face)*bs,vy:Math.sin(p.face)*bs,dmg:dmg*1.05,from:p.id,t:0,r:h.boltR||7,pierce:h.pierce?2:0,chain:!!h.chain,hit:{},c:h.c});sfx('hit');return;}
  const reachEnemy=best&&bd<range+34, reachOre=ore&&od<range+ore.r*.4;
  if(!reachEnemy&&!reachOre)return;
  let tx,ty;
@@ -107,8 +107,8 @@ function attack(p,foes){if(p.cd>0||!isFinite(p.x)||!isFinite(p.y))return;const h
 }
 function hitOre(o,dmg,p){o.hp-=dmg;burst(o.x+rnd(-o.r,o.r)*.5,o.y+rnd(-o.r,o.r)*.5,o.type==='gold'?'#FFD34D':o.type==='lava'?'#ff7a3d':'#8a6a4a',4);
  if(p&&p.quests){qAdd(p,'mine',1);if(o.type==='gold')qAdd(p,'gold',1);if(o.type==='core')qAdd(p,'boss',1);}
- if(o.hp<=0){const big=o.type==='core',gold=o.type==='gold';const mult=gold?1.8:1,xp=Math.round((big?80:ri(8,18))*mult),sh=big?30:ri(1,4);
-  const nOrb=big?16:gold?8:5;
+ if(o.hp<=0){const big=o.type==='core',gold=o.type==='gold';const mult=gold?2.2:1,xp=Math.round((big?100:ri(12,22))*mult),sh=big?30:ri(1,4);
+  const nOrb=big?18:gold?9:6;
   for(let i=0;i<nOrb;i++)G.orbs.push({x:o.x+rnd(-o.r,o.r),y:o.y+rnd(-o.r,o.r),v:xp/nOrb});
   o.respawn=big?30:gold?16:ri(8,15);floats.push({x:o.x,y:o.y-20,t:big?'💎 BOSS MADEN!':gold?'🪙 ALTIN!':'maden',c:big?'#FFB627':gold?'#FFD34D':'#c9a06a',l:1.4});sfx('mine');burst(o.x,o.y,gold?'#FFD34D':'#FFB627',big?34:gold?16:10);}}
 function updatePlayer(p,dt){if(!p.alive)return;const h=HEROES[p.hero]||HEROES.aci;
@@ -142,7 +142,10 @@ function showUpg(p){const opts=[...UPGRADES].sort(()=>Math.random()-.5).slice(0,
  ui.innerHTML=`<div class="panel" style="max-width:440px"><h1>LEVEL <em>${p.lvl}</em></h1><p>Güç seç — ${p.pendingLv} hak</p><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">${opts.map(o=>`<div class="upg" data-u="${o.id}"><div class="em">${o.em}</div><b>${o.n}</b><small>${o.d}</small></div>`).join('')}</div></div>`;
  $$('.upg').forEach(el=>el.onclick=()=>{const o=UPGRADES.find(u=>u.id===el.dataset.u);p.upg[o.id]=(p.upg[o.id]||0)+1;p.pendingLv--;sfx('lvl');if(p.pendingLv>0)showUpg(p);else{G.paused=false;ui.innerHTML='';}});}
 /* ---------- bot AI ---------- */
-function botThink(b,dt){if(!b.alive)return;const foes=G.players.filter(q=>q.alive&&q!==b);
+function botThink(b,dt){if(!b.alive)return;
+ // bot da her 10 levelde kahraman değiştirir (oyuncuyla aynı kural)
+ if(b.lvl>=10&&b.lvl%10===0&&(b.heroSeen||0)!==b.lvl){b.heroSeen=b.lvl;const maxT=Math.min(3,b.lvl/10|0),list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero);if(list.length){const[id,h]=list[ri(0,list.length-1)];b.hero=id;b.em=h.em;b.col=h.c;recalc(b);b.hp=b.maxHp;floats.push({x:b.x,y:b.y-50,t:'⬆ '+h.n,c:h.c,l:1.4});}}
+ const foes=G.players.filter(q=>q.alive&&q!==b);
  let tgt=null,bd=1e9;for(const q of foes){const d=dist(b,q);if(d<bd){bd=d;tgt=q;}}
  const lowHp=b.hp<b.maxHp*.3;
  const aggro=(tgt&&(bd<190||(lowHp&&bd<380)))&&(!tgt||(b.lvl+1>=tgt.lvl||Math.random()<.45));
@@ -161,8 +164,8 @@ function newGame(mode,cfg){cfg=cfg||{};const seed=cfg.seed||(Math.random()*1e9|0
  G={mode,players:[],ores:genWorld(seed),orbs:[],bolts:[],swingsLocal:[],time:cfg.time||cfgTime||180,bots:cfg.bots??cfgBots??19,seed,paused:false,over:false,started:performance.now(),storm:{n:rnd(18,32),on:0,bt:0,bl:null}};
  const meP=mkPlayer(myId,(window.__arenaName||'Oyuncu'),'aci',rnd(300,WORLD-300),rnd(300,WORLD-300),false);initQuests(meP);
  G.players.push(meP);
- if(mode==='solo'){const need=Math.min(cfg.bots??19,19),hk=Object.keys(HEROES);
-  for(let i=0;i<need;i++){const h=hk[ri(0,hk.length-1)];const b=mkPlayer('bot'+i,'Bot '+HEROES[h].n,h,rnd(250,WORLD-250),rnd(250,WORLD-250),true);initQuests(b);G.players.push(b);}}
+ if(mode==='solo'){const need=Math.min(cfg.bots??19,19);
+  for(let i=0;i<need;i++){const b=mkPlayer('bot'+i,'Bot '+(i+1),'aci',rnd(250,WORLD-250),rnd(250,WORLD-250),true);initQuests(b);G.players.push(b);}}
  window.__G=G;
  $('#hName').textContent=meP.name+' · '+HEROES[meP.hero].n;$('#hud').hidden=false;$('#atkBtn').style.display='block';$('#lvlBox').hidden=false;$('#board').hidden=false;$('#chatIn').hidden=false;$('#chatLog').innerHTML='';
  ui.innerHTML='';document.title='MARVEL.IO — oynanıyor';}
@@ -340,8 +343,8 @@ function onData(pid,d){if(!net)return;
  if(d.t==='end')endGame();}
 function startOnline(){if(!net)return;host=true;myId=net.peer.id;net.cfg={time:cfgTime,bots:cfgBots,seed:ri(0,1e9)};newGame('online',{time:net.cfg.time,bots:0,seed:net.cfg.seed});G.net=net;
  for(const [pid,pl] of Object.entries(net.players||{})){const p=mkPlayer(pid,pl.name||'Oyuncu',pl.hero||'aci',rnd(250,WORLD-250),rnd(250,WORLD-250),false);p.remote=true;G.players.push(p);}
- if(net.isHost){const need=Math.min(net.cfg.bots,20-G.players.length),hk=Object.keys(HEROES);
-  for(let i=0;i<need;i++){const h=hk[ri(0,hk.length-1)];const b=mkPlayer('bot'+i,'Bot '+HEROES[h].n,h,rnd(250,WORLD-250),rnd(250,WORLD-250),true);initQuests(b);G.players.push(b);}}
+ if(net.isHost){const need=Math.min(net.cfg.bots,20-G.players.length);
+  for(let i=0;i<need;i++){const b=mkPlayer('bot'+i,'Bot '+(i+1),'aci',rnd(250,WORLD-250),rnd(250,WORLD-250),true);initQuests(b);G.players.push(b);}}
  if(net.isHost)for(const c of Object.values(net.conns))try{c.send({t:'start',cfg:net.cfg});}catch(e){}
  ui.innerHTML='';$('#hud').hidden=false;$('#atkBtn').style.display='block';last=performance.now();if(!started)startLoop();}
 function netTick(dt){if(!net||!net.isHost||!G)return;snapT+=dt;if(snapT<0.1)return;snapT=0;
