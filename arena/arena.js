@@ -7,17 +7,17 @@ const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>(a+Math.random()*(b-a+1))|0, c
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const HUES=['#FF3B4E','#4da3ff','#39d98a','#ff6bd6','#FFB627','#7C6CFF'];
 const HEROES={
- aci:{n:'Acemi',em:'🥊',c:'#b8b3c7',spd:.9,dmg:.7,range:82,arc:1.2,cd:.6,hp:0,boltSpd:480,boltR:6,boltLife:.22,tier:0,perk:'Yakın yumruk'},
+ aci:{n:'Acemi',em:'🥊',c:'#b8b3c7',spd:.9,dmg:.7,range:82,arc:1.2,cd:.6,hp:0,boltSpd:480,boltR:6,boltLife:.45,tier:0,perk:'Yakın yumruk'},
  cap:{n:'Kaptan Amerika',em:'🛡️',c:'#4da3ff',spd:1.0,dmg:1.0,range:175,arc:.4,cd:.6,bolt:true,boltSpd:620,boltR:9,hp:10,tier:1,perk:'Kalkan fırlatır'},
  spd:{n:'Spider-Man',em:'🕷️',c:'#ff6bd6',spd:1.12,dmg:.85,range:95,arc:1.0,cd:.45,slow:.5,hp:10,tier:1,perk:'Ağ yavaşlatma'},
  ice:{n:'Iceman',em:'🧊',c:'#9adcff',spd:.9,dmg:.95,range:85,arc:1.2,cd:.55,slow:.8,slowDur:2.2,hp:30,tier:1,perk:'Buz duvarı'},
- wol:{n:'Wolverine',em:'🐺',c:'#39d98a',spd:1.15,dmg:.95,range:85,arc:1.1,cd:.34,lifesteal:.12,hp:20,boltSpd:540,boltR:6,boltLife:.24,tier:2,perk:'Pençe + can çalma'},
+ wol:{n:'Wolverine',em:'🐺',c:'#39d98a',spd:1.15,dmg:.95,range:85,arc:1.1,cd:.34,lifesteal:.12,hp:20,boltSpd:540,boltR:6,boltLife:.45,tier:2,perk:'Pençe + can çalma'},
  im:{n:'Iron Man',em:'🦾',c:'#FF3B4E',spd:1.05,dmg:1.05,range:185,arc:.5,cd:.42,bolt:true,hp:10,tier:2,perk:'Lazer'},
  thor:{n:'Thor',em:'🔨',c:'#7C6CFF',spd:.95,dmg:1.3,range:215,arc:.4,cd:.75,bolt:true,boltSpd:420,boltR:13,hp:30,tier:2,perk:'Çekiç fırlatır'},
- hulk:{n:'Hulk',em:'💚',c:'#2fbf4a',spd:.8,dmg:1.8,range:95,arc:1.5,cd:.8,slam:true,hp:60,boltSpd:460,boltR:9,boltLife:.26,tier:3,perk:'Yakın yumruk canavarı'},
+ hulk:{n:'Hulk',em:'💚',c:'#2fbf4a',spd:.8,dmg:1.8,range:95,arc:1.5,cd:.8,slam:true,hp:60,boltSpd:460,boltR:9,boltLife:.5,tier:3,perk:'Yakın yumruk canavarı'},
  dead:{n:'Deadpool',em:'🗡️',c:'#ff5b6e',spd:1.1,dmg:.8,range:185,arc:.4,cd:.3,bolt:true,boltSpd:800,boltR:5,hp:15,tier:2,perk:'Hızlı silah'},
- ant:{n:'Ant-Man',em:'🐜',c:'#ffd34d',spd:1.25,dmg:.8,range:80,arc:1.1,cd:.4,blink:true,hp:5,boltSpd:700,boltR:5,boltLife:.2,tier:2,perk:'Işınlanma darbesi'},
- pan:{n:'Black Panther',em:'🐆',c:'#5a4632',spd:1.1,dmg:1.15,range:95,arc:1.3,cd:.5,knock:1,hp:25,boltSpd:560,boltR:6,boltLife:.24,tier:2,perk:'Vibranium pençe'},
+ ant:{n:'Ant-Man',em:'🐜',c:'#ffd34d',spd:1.25,dmg:.8,range:80,arc:1.1,cd:.4,blink:true,hp:5,boltSpd:700,boltR:5,boltLife:.35,tier:2,perk:'Işınlanma darbesi'},
+ pan:{n:'Black Panther',em:'🐆',c:'#5a4632',spd:1.1,dmg:1.15,range:95,arc:1.3,cd:.5,knock:1,hp:25,boltSpd:560,boltR:6,boltLife:.45,tier:2,perk:'Vibranium pençe'},
  doc:{n:'Doctor Strange',em:'🔮',c:'#ff9f1c',spd:1.0,dmg:1.1,range:195,arc:.45,cd:.5,bolt:true,pierce:true,hp:20,tier:3,perk:'Büyülü mermi'},
  moon:{n:'Moon Knight',em:'🌑',c:'#c9b8ff',spd:1.05,dmg:1.2,range:175,arc:.5,cd:.45,bolt:true,hp:20,tier:3,perk:'Ay gücü'},
  torch:{n:'Human Torch',em:'🔥',c:'#ff7a3d',spd:1.0,dmg:1.15,range:180,arc:.5,cd:.45,bolt:true,hp:15,tier:3,perk:'Alev mermisi'},
@@ -25,18 +25,18 @@ const HEROES={
  sup:{n:'Superman',em:'🦸',c:'#4da3ff',spd:1.05,dmg:1.3,range:215,arc:.35,cd:.55,bolt:true,pierce:true,boltR:8,hp:25,tier:3,perk:'Süper lazer'},
  gamb:{n:'Gambit',em:'🃏',c:'#c9a06a',spd:1.05,dmg:1.1,range:190,arc:.45,cd:.38,bolt:true,boltSpd:700,boltR:6,hp:15,tier:2,perk:'Hızlı kart atar'},
  mag:{n:'Magneto',em:'🧲',c:'#c0392b',spd:1.0,dmg:1.15,range:200,arc:.45,cd:.6,bolt:true,slow:.5,slowDur:1.6,hp:25,tier:2,perk:'Manyetik alan'},
- beast:{n:'Beast',em:'🦁',c:'#8a6a3a',spd:1.12,dmg:.95,range:90,arc:1.3,cd:.4,hp:15,boltSpd:540,boltR:6,boltLife:.22,tier:1,perk:'Hızlı pençe'},
+ beast:{n:'Beast',em:'🦁',c:'#8a6a3a',spd:1.12,dmg:.95,range:90,arc:1.3,cd:.4,hp:15,boltSpd:540,boltR:6,boltLife:.45,tier:1,perk:'Hızlı pençe'},
  witch:{n:'Scarlet Witch',em:'🪄',c:'#ff5bd6',spd:1.05,dmg:1.2,range:205,arc:.45,cd:.55,bolt:true,pierce:true,hp:15,tier:3,perk:'Kırmızı büyü mermisi'},
  cable:{n:'Cable',em:'🔫',c:'#8a5a2b',spd:1.0,dmg:1.4,range:220,arc:.35,cd:.7,bolt:true,boltSpd:800,boltR:7,hp:20,tier:3,perk:'Gelecek silahı'},
  vis:{n:'Vision',em:'🤖',c:'#ffd34d',spd:1.0,dmg:1.15,range:195,arc:.45,cd:.5,bolt:true,pierce:true,hp:30,tier:3,perk:'İnce ışık'},
  surf:{n:'Silver Surfer',em:'🏄',c:'#ffe14d',spd:1.08,dmg:1.35,range:230,arc:.4,cd:.65,bolt:true,pierce:true,boltSpd:680,boltR:10,hp:30,tier:3,perk:'Kozmik dalga'},
  doom:{n:'Doctor Doom',em:'🎭',c:'#7C6CFF',spd:1.0,dmg:1.5,range:210,arc:.45,cd:.8,bolt:true,boltSpd:520,boltR:12,hp:40,tier:4,perk:'Demir yumruk'},
- sam:{n:'Silver Samurai',em:'⚔️',c:'#c0c8d8',spd:1.15,dmg:1.3,range:100,arc:1.2,cd:.4,hp:25,boltSpd:620,boltR:6,boltLife:.24,tier:4,perk:'Işık kılıç'},
- apoc:{n:'Apocalypse',em:'☢️',c:'#8a5a2b',spd:.85,dmg:2.0,range:105,arc:1.5,cd:.9,slam:true,hp:70,boltSpd:420,boltR:11,boltLife:.3,tier:4,perk:'Mutant gücü canavarı'},
+ sam:{n:'Silver Samurai',em:'⚔️',c:'#c0c8d8',spd:1.15,dmg:1.3,range:100,arc:1.2,cd:.4,hp:25,boltSpd:620,boltR:6,boltLife:.45,tier:4,perk:'Işık kılıç'},
+ apoc:{n:'Apocalypse',em:'☢️',c:'#8a5a2b',spd:.85,dmg:2.0,range:105,arc:1.5,cd:.9,slam:true,hp:70,boltSpd:420,boltR:11,boltLife:.55,tier:4,perk:'Mutant gücü canavarı'},
  sent:{n:'Sentry',em:'💥',c:'#4da3ff',spd:1.0,dmg:1.4,range:240,arc:.35,cd:.6,bolt:true,pierce:true,boltSpd:720,boltR:9,hp:30,tier:4,perk:'Süper güç lazeri'},
  hyper:{n:'Hyperion',em:'🌞',c:'#ffd34d',spd:1.08,dmg:1.5,range:235,arc:.4,cd:.55,bolt:true,pierce:true,boltSpd:640,boltR:10,hp:35,tier:5,perk:'Güneş gücü'},
  angela:{n:'Angela',em:'🪽',c:'#c9b8ff',spd:1.12,dmg:1.25,range:105,arc:1.2,cd:.38,blink:true,hp:20,tier:5,perk:'Işınlanma + kılıç'},
- dare:{n:'Daredevil',em:'🐻',c:'#c0392b',spd:1.18,dmg:.9,range:85,arc:1.2,cd:.35,hp:15,boltSpd:660,boltR:5,boltLife:.2,tier:2,perk:'Çift bıçak dansı'},
+ dare:{n:'Daredevil',em:'🐻',c:'#c0392b',spd:1.18,dmg:.9,range:85,arc:1.2,cd:.35,hp:15,boltSpd:660,boltR:5,boltLife:.4,tier:2,perk:'Çift bıçak dansı'},
 };
 const TEAMS=[{n:'MAVİ',c:'#4da3ff'},{n:'KIRMIZI',c:'#FF3B4E'},{n:'YEŞİL',c:'#39d98a'},{n:'SARI',c:'#FFD34D'}];
 const UPGRADES=[
@@ -76,7 +76,7 @@ function sfx(k){const M={
 /* ---------- oyun durumu ---------- */
 let G=null, cam={x:0,y:0}, parts=[], floats=[], swings=[], net=null, myId='me', host=false, snapT=0,dashBuf=false;
 function recalc(p){const h=HEROES[p.hero]||HEROES.aci;p.maxHp=100+(h.hp||0)+(p.upg.hp||0)*30;if(p.hp>p.maxHp)p.hp=p.maxHp;}
-function mkPlayer(id,name,hero,x,y,isBot){const h=HEROES[hero]||HEROES.aci;return{id,name,hero,x,y,vx:0,vy:0,hp:100+(h.hp||0),maxHp:100+(h.hp||0),lvl:1,xp:0,xpN:60,kills:0,score:0,alive:true,face:0,cd:0,mineT:0,bot:isBot||false,col:HUES[(id.length*7+id.charCodeAt(0))%HUES.length],team:-1,em:h.em,upg:{},ifr:0,hurt:0,prot:8,dashT:0,dashCd:0,inp:{x:0,y:0,atk:false}};}
+function mkPlayer(id,name,hero,x,y,isBot){const h=HEROES[hero]||HEROES.aci;return{id,name,hero,x,y,vx:0,vy:0,hp:100+(h.hp||0),maxHp:100+(h.hp||0),lvl:1,xp:0,xpN:60,kills:0,score:0,alive:true,face:0,cd:0,mineT:0,earned:0,bot:isBot||false,col:HUES[(id.length*7+id.charCodeAt(0))%HUES.length],team:-1,em:h.em,upg:{},ifr:0,hurt:0,prot:8,dashT:0,dashCd:0,inp:{x:0,y:0,atk:false}};}
 /* deterministik dünya — host ile client aynı haritayı görür */
 function genWorld(seed){let s=(seed>>>0)||12345;const R=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
  const rr=(a,b)=>a+R()*(b-a),ri2=(a,b)=>(a+R()*(b-a+1))|0;
@@ -108,7 +108,7 @@ const QUESTS=[
  {id:'dash',em:'💨',n:'5 atılma yap',key:'dash',need:5,rw:40},
 ];
 function initQuests(p){if(p.quests)return;const pool=[...QUESTS].sort(()=>Math.random()-.5).slice(0,3);p.quests=pool.map(q=>({def:q,prog:0,done:false}));p.qp={};}
-function qAdd(p,key,n){if(!p||!p.quests)return;for(const q of p.quests){if(q.done||q.def.key!==key)continue;q.prog+=n;if(q.prog>=q.def.need){q.done=true;q.prog=q.def.need;p.xp+=q.def.rw;p.score+=30;sfx('lvl');floats.push({x:p.x,y:p.y-52,t:'✅ '+q.def.n+'  +'+q.def.rw+'XP',c:'#7CFC9A',l:1.6});chatPush(p.name,'görev tamamladı: '+q.def.n);}}}
+function qAdd(p,key,n){if(!p||!p.quests)return;for(const q of p.quests){if(q.done||q.def.key!==key)continue;q.prog+=n;if(q.prog>=q.def.need){q.done=true;q.prog=q.def.need;p.xp+=q.def.rw;p.earned=(p.earned||0)+q.def.rw;p.score+=30;sfx('lvl');floats.push({x:p.x,y:p.y-52,t:'✅ '+q.def.n+'  +'+q.def.rw+'XP',c:'#7CFC9A',l:1.6});chatPush(p.name,'görev tamamladı: '+q.def.n);}}}
 function questsHTML(p){if(!p||!p.quests)return'';return p.quests.map(q=>`<div class="q${q.done?' done':''}">${q.def.em} ${esc(q.def.n)} <b>${Math.min(q.prog,q.def.need)}/${q.def.need}</b></div>`).join('');}
 /* ---------- giriş ---------- */
 const keys={};let joy={on:false,id:-1,dx:0,dy:0}, atkHold=false;
@@ -266,6 +266,10 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t
      if(G.teams){const bs=G.bases[p.team],a=Math.random()*TAU,rr=rnd(230,430);nx=clamp(bs.x+Math.cos(a)*rr,30,WORLD-30);ny=clamp(bs.y+Math.sin(a)*rr,30,WORLD-30);}
      else{const sp=spawnPt(G.si++);nx=sp.x;ny=sp.y;}
      p.x=nx;p.y=ny;p.alive=true;p.hp=p.maxHp;p.vx=p.vy=0;p.ifr=0;p.hurt=0;p.prot=6;p.dashT=0;p.respawn=0;p.lastDmg=null;p.inp={x:0,y:0,atk:false};
+     // ölümde biriken her şey yere saçılır — sıfırdan başlanır
+     const drop=Math.floor((p.earned||0)*.6);
+     if(drop>0){const n=Math.min(24,6+(drop/50|0));for(let i=0;i<n;i++)G.orbs.push({x:p.x+rnd(-50,50),y:p.y+rnd(-50,50),v:Math.max(1,drop/n|0)});floats.push({x:p.x,y:p.y-46,t:'💥 HERŞEY DÜŞTÜ!',c:'#ff9f9f',l:1.6});}
+     p.lvl=1;p.xp=0;p.xpN=60;p.upg={};p.earned=0;p.hero='aci';p.em=HEROES.aci.em;p.col=HEROES.aci.c;recalc(p);p.hp=p.maxHp;p.pendingLv=0;
      burst(p.x,p.y,p.col,14);floats.push({x:p.x,y:p.y-30,t:'♻ Yeniden doğdun',c:'#7CFC9A',l:1.2});
      if(p.id===myId){G.spectating=false;ui.innerHTML='';sfx('respawn');}}}
    if(mp&&!mp.alive&&!G.spectating){G.spectating=true;
@@ -281,7 +285,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t
     if(al<=1&&G.players.length>1){G.endT=(G.endT||0)+dt;if(G.endT>1)endGame('win');}else G.endT=0;}}
   G.shake=Math.max(0,(G.shake||0)-dt);
   // toplar
-  for(const o of G.orbs){for(const p of G.players){if(p.alive&&p.magnet&&dist(o,p)<p.magnet){o.x+=(p.x-o.x)*dt*8;o.y+=(p.y-o.y)*dt*8;if(dist(o,p)<22){p.xp+=o.v;p.mined=(p.mined||0)+o.v;qAdd(p,'xp',o.v);G.orbs.splice(G.orbs.indexOf(o),1);break;}}}}
+  for(const o of G.orbs){for(const p of G.players){if(p.alive&&p.magnet&&dist(o,p)<p.magnet){o.x+=(p.x-o.x)*dt*8;o.y+=(p.y-o.y)*dt*8;if(dist(o,p)<22){p.xp+=o.v;p.earned=(p.earned||0)+o.v;p.mined=(p.mined||0)+o.v;qAdd(p,'xp',o.v);G.orbs.splice(G.orbs.indexOf(o),1);break;}}}}
   for(let i=G.bolts.length-1;i>=0;i--){const b=G.bolts[i];b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;let dead=b.t>(b.life||.9)||b.x<0||b.x>WORLD||b.y<0||b.y>WORLD;
    if(!dead)for(const q of G.players){if(q.id!==b.from&&q.alive&&!b.hit[q.id]&&(!G.teams||q.team!==b.team)&&dist(b,q)<(b.r||7)+16){b.hit[q.id]=1;damage(q,b.dmg,G.players.find(p=>p.id===b.from));const bf=G.players.find(p=>p.id===b.from);if(bf){if(b.slow)q.ifr=Math.max(q.ifr,b.slowDur||1.2);if(b.knock){q.vx+=b.vx*.3;q.vy+=b.vy*.3;}const bls=(HEROES[bf.hero]||{}).lifesteal||0,uls=(bf.upg.lifesteal||0)*.08;if(bls+uls)bf.hp=Math.min(bf.maxHp,bf.hp+b.dmg*(bls+uls));}
     if(b.chain){let bn=null,bdd=1e9;for(const q2 of G.players){if(q2.id===b.from||!q2.alive||b.hit[q2.id]||q2===q)continue;if(G.teams&&q2.team===b.team)continue;const d=dist(q,q2);if(d<bdd){bdd=d;bn=q2;}}if(bn&&bdd<130){b.hit[bn.id]=1;damage(bn,b.dmg*.6,G.players.find(p=>p.id===b.from));burst(bn.x,bn.y,'#ffe14d',8);}}
