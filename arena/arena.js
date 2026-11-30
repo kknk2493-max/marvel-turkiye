@@ -233,14 +233,21 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t
      a.x=clamp(a.x-nx*push,30,WORLD-30);a.y=clamp(a.y-ny*push,30,WORLD-30);b.x=clamp(b.x+nx*push,30,WORLD-30);b.y=clamp(b.y+ny*push,30,WORLD-30);}}}
   if(net&&!net.isHost&&net.hostConn){sendT+=dt;if(sendT>.066){sendT=0;const m=me();if(m)net.hostConn.send({t:'in',x:+m.inp.x.toFixed(2),y:+m.inp.y.toFixed(2),atk:m.inp.atk?1:0});}}
   if(host)netTick(dt);
-  {const alive=G.players.filter(p=>p.alive).length,mp=me();
-   let reason=null;
-   if(G.teams)reason=alive<=1&&G.players.length>1?'win':null;
-   else reason=alive<=1&&G.players.length>1?'win':null;
+  {const mp=me();
+   // ölenler kısa süre sonra yeniden doğar — maç süre sonuna dek sürer, 1. olan kazanır
+   for(const p of G.players){if(p.alive)continue;
+    p.respawn=(p.respawn??6)-dt;
+    const bsOk=!G.teams||(G.bases&&G.bases[p.team]&&G.bases[p.team].hp>0);
+    if(p.respawn<=0&&G.time>12&&bsOk){let nx,ny;
+     if(G.teams){const bs=G.bases[p.team],a=Math.random()*TAU,rr=rnd(230,430);nx=clamp(bs.x+Math.cos(a)*rr,30,WORLD-30);ny=clamp(bs.y+Math.sin(a)*rr,30,WORLD-30);}
+     else{const sp=spawnPt(G.si++);nx=sp.x;ny=sp.y;}
+     p.x=nx;p.y=ny;p.alive=true;p.hp=p.maxHp;p.vx=p.vy=0;p.ifr=0;p.hurt=0;p.prot=6;p.dashT=0;p.respawn=0;p.lastDmg=null;p.inp={x:0,y:0,atk:false};
+     burst(p.x,p.y,p.col,14);floats.push({x:p.x,y:p.y-30,t:'♻ Yeniden doğdun',c:'#7CFC9A',l:1.2});
+     if(p.id===myId){G.spectating=false;ui.innerHTML='';}}}
    if(mp&&!mp.alive&&!G.spectating){G.spectating=true;
     const src=mp.lastDmg&&mp.lastDmg.n?mp.lastDmg.n:(mp.lastDmg?'Harita tehlikesi':'Bilinmiyor');
-    ui.innerHTML=`<div class="panel"><h1>ELENDİN</h1><p class="dim">Son darbe: <b style="color:#ff9f9f">${esc(src)}</b></p><p class="dim">${G.teams?'Takımın için izliyorsun — süre dolunca en az ölen takım kazanır':'İzliyorsun — süre dolunca sonuçlanır'}</p></div>`;}
-   if(reason){G.endT=(G.endT||0)+dt;if(G.endT>1.2)endGame(reason);}else G.endT=0;}
+    const willR=G.time>12&&(!G.teams||(G.bases&&G.bases[mp.team]&&G.bases[mp.team].hp>0));
+    ui.innerHTML=`<div class="panel"><h1>ELENDİN</h1><p class="dim">Son darbe: <b style="color:#ff9f9f">${esc(src)}</b></p><p class="dim">${willR?'Birazdan yeniden doğacaksın ⏳':'İzliyorsun — süre dolunca 1. olan kazanır'}</p></div>`;}}
   // toplar
   for(const o of G.orbs){for(const p of G.players){if(p.alive&&p.magnet&&dist(o,p)<p.magnet){o.x+=(p.x-o.x)*dt*8;o.y+=(p.y-o.y)*dt*8;if(dist(o,p)<22){p.xp+=o.v;p.mined=(p.mined||0)+o.v;qAdd(p,'xp',o.v);G.orbs.splice(G.orbs.indexOf(o),1);break;}}}}
   for(let i=G.bolts.length-1;i>=0;i--){const b=G.bolts[i];b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;let dead=b.t>.9||b.x<0||b.x>WORLD||b.y<0||b.y>WORLD;
