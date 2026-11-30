@@ -1186,3 +1186,25 @@ html[data-theme='aurora']{--ink:#050D0A;--s1:#0A1712;--s2:#102219;--s3:#162E22;-
 .xpanel:hover{box-shadow:8px 8px 0 var(--inkc)}
 .opt:hover{border-color:var(--red);transform:translateY(-3px)}
 
+
+/* ---- MOBIL IYILESTIRMELER ---- */
+@media (max-width:640px){
+ .games{grid-template-columns:1fr 1fr !important;gap:10px}
+ .games .panel.card .fbody h3{font-size:17px}
+ .games .panel.card .fbody p{font-size:12px}
+ .games .panel.card .poster{height:110px}
+ .lbgrid{grid-template-columns:1fr}
+ .extras{grid-template-columns:1fr}
+ .cpage{padding:18px 14px}
+ .hero h1{font-size:clamp(34px,11vw,54px)}
+ .bar{padding:8px 10px}
+ nav{display:none}
+ .tabbar{padding-bottom:env(safe-area-inset-bottom,0px)}
+ .mbox{border-radius:14px 14px 0 0;max-height:92dvh}
+ .pp-stats{grid-template-columns:repeat(3,1fr)}
+ .swipehint{display:none}
+}
+@media (min-width:641px) and (max-width:900px){
+ .games{grid-template-columns:repeat(3,1fr)}
+}
+
