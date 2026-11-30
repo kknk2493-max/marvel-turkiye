@@ -1252,3 +1252,6 @@ nav a:hover i,nav a.on i{color:var(--gold)}
 .hright .hbtn{width:36px;height:36px;font-size:16px}
 .hright #dailyBtn,.hright #questBtn,.hright #bellBtn,.hright #bpBtn{width:36px;height:36px}
 
+
+#curtain .edge{background:linear-gradient(90deg,#ff2e4d 0%,#ff6b35 30%,#ffd34d 55%,#ff6b35 80%,#ff2e4d 100%) !important;height:4px !important;box-shadow:0 0 18px rgba(255,179,39,.8) !important}
+
