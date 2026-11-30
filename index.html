@@ -1,3 +1,268 @@
-<!doctype html><meta charset="utf-8"><title>Taşındı</title>
-<script>navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()));location.replace("https://marvel-turkiye.github.io/")</script>
-<a href="https://marvel-turkiye.github.io/">Marvel Türkiye taşındı</a>
+﻿<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Marvel TÃ¼rkiye topluluk oyun salonu â€” RAVONÄ°A GAME">
+<meta name="theme-color" content="#0A0912">
+<link rel="icon" type="image/webp" href="img/a8da1968ea.webp">
+<title>Marvel TÃ¼rkiye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Michroma&family=Bangers&family=Comic+Relief:wght@400;700&family=Patrick+Hand&display=swap">
+
+
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#ana" data-go="ana" aria-label="Marvel TÃ¼rkiye ana sayfa">
+      <img class="brandlogo" src="img/98a75cdf8e.webp" alt="" width="44" height="44" draggable="false">
+      <span class="bt"><b>Marvel TÃ¼rkiye</b><small>Topluluk Â· Sezon 01</small></span>
+    </a>
+    <nav aria-label="Ana menÃ¼">
+      <a href="#ana" data-go="ana" data-scr><i>01</i>Ana Sayfa</a>
+      <a href="#oyunlar" data-go="oyunlar" data-scr><i>02</i>Oyunlar</a>
+      <a href="#siralama" data-go="siralama" data-scr><i>03</i>SÄ±ralama</a>
+      <a href="#magaza" data-go="magaza" data-scr><i>04</i>MaÄŸaza</a>
+    </nav>
+    <div class="hright">
+      <button class="hbtn" id="adminBtn" type="button" hidden aria-label="Admin paneli">ğŸ› </button><button class="hbtn" id="dailyBtn" type="button" aria-label="GÃ¼nlÃ¼k Ã¶dÃ¼l">ğŸ</button>
+      <div class="sndwrap"><button class="snd" id="sndBtn" type="button" aria-expanded="false" aria-controls="sndPop" aria-label="Ses ayarlarÄ±"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <div class="sndpop" id="sndPop" hidden><span class="mono" style="color:var(--gold)">Ses</span>
+          <div class="vr"><label class="mono dim" for="volM">MÃ¼zik</label><input type="range" id="volM" min="0" max="100" step="1"><output id="volMv">60</output></div>
+          <div class="vr"><label class="mono dim" for="volS">Efektler</label><input type="range" id="volS" min="0" max="100" step="1"><output id="volSv">85</output></div>
+          <button class="ghost" id="muteAll" type="button">TÃ¼mÃ¼nÃ¼ sustur</button></div></div>
+      <div id="authSlot"><button class="login" id="loginBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M10 16l4-4-4-4M14 12H3"/></svg><span class="lt">Micup ile giriÅŸ</span></button></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 01 ANA SAYFA -->
+  <div class="view" id="v-ana">
+    <section class="hero comic">
+      <div class="wrap">
+        <div class="cpage">
+          <div class="cp cp-main">
+            <canvas id="gl" aria-hidden="true"></canvas><div class="kapak" aria-hidden="true"></div><span class="speed" aria-hidden="true"></span><span class="dots2" aria-hidden="true"></span>
+            <div class="burst" aria-hidden="true"><span>SEZON<br>01!</span></div>
+            <div class="cap eyebrow"><span class="dot"></span>Micup sunucusu aÃ§Ä±k<span class="hide-m"> Â· KasÄ±m 2026</span></div>
+            <h1 id="h1"><span class="ln"><span>Marvel</span></span><span class="ln"><span class="o">TÃ¼rkiye<em>!</em></span></span></h1>
+            <p class="balloon lead" id="lead">TÃ¼rk Marvel hayranlarÄ±nÄ±n oyun salonu! <b>Micup hesabÄ±nla gir</b>, arkadaÅŸlarÄ±nla kapÄ±ÅŸ, haftanÄ±n birincisi ol ve sunucuda rolÃ¼nÃ¼ kap!</p>
+            <div class="ctas" id="ctas">
+              <a class="btn p" href="#oyunlar" data-go="oyunlar" data-mag><span class="bl"><span>Oyunlara gir</span><span>Oyunlara gir</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+              <a class="btn g" href="https://micup.gg/invite/2txF6WE7" target="_blank" rel="noopener" data-mag><span class="bl"><span>Sunucuya katÄ±l</span><span>Sunucuya katÄ±l</span></span></a>
+            </div>
+          </div>
+          <button class="cp cp-feat" type="button" data-game="cards" aria-label="Kahraman KartlarÄ±'nÄ± aÃ§">
+            <canvas data-art="2"></canvas><span class="cap tl">Bu hafta Ã¶ne Ã§Ä±kan</span><span class="pow">YENÄ°!</span>
+            <b class="cpt">Kahraman KartlarÄ±<small>304 kahraman Â· 2-4 kiÅŸi online oda</small></b>
+          </button>
+          <div class="cp cp-cd"><span class="cap tl">Hafta bitiyor!</span><b id="hCd">--</b><span class="mono">Pazar 00:00'da hafta kapanÄ±r, yeni hafta baÅŸlar</span></div>
+          <div class="cp cp-hud" id="hud">
+            <div><span class="mono">Micup sunucusu</span><b id="hMembers">â€¦<small>Ã¼ye</small></b></div>
+            <div><span class="mono">Oyun salonu</span><b>06<small>oyun</small></b></div>
+            <div><span class="mono">Kart destesi</span><b>304<small>kahraman</small></b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="marq" aria-hidden="true"><div class="track" id="marq">
+      <span>Ben Kimim?</span><span>Bilgi YarÄ±ÅŸmasÄ±</span><span>HaftanÄ±n Marvel'Ä±</span><span>Kahraman KartlarÄ±</span><span>Mic Up geceleri</span><span>YÃ¼ksek mi DÃ¼ÅŸÃ¼k mÃ¼</span><span>Sezon 01</span>
+      <span>Ben Kimim?</span><span>Bilgi YarÄ±ÅŸmasÄ±</span><span>HaftanÄ±n Marvel'Ä±</span><span>Kahraman KartlarÄ±</span><span>Mic Up geceleri</span><span>Sezon 01</span>
+    </div></div>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="sh"><div><div class="mono">Bu hafta</div><h2>Ã–ne <span class="o">Ã§Ä±kan</span></h2></div>
+          <p class="sub">Her hafta bir oyun Ã¶ne Ã§Ä±kar. Her Pazar 00:00'da haftanÄ±n birincisi belli olur ve rolÃ¼nÃ¼ alÄ±r. 4 haftada bir sezon kapanÄ±r.</p></div>
+        <div class="feat">
+          <button class="panel fgame" type="button" data-game="cards">
+            <div class="poster"><canvas data-art="2"></canvas><span class="tag live mono"><i></i>Yeni Â· 3D</span><span class="num">03</span></div>
+            <div class="fbody"><h3>Kahraman KartlarÄ±</h3><p>Eski futbolcu kartlarÄ± gibi, ama kahramanlarla. Ã–zelliÄŸi seÃ§, kartlarÄ± ortaya at, kazanan iki kartÄ± da alÄ±r ve gÃ¼cÃ¼ masada patlar.</p>
+              <div class="metas mono"><span>304 kahraman</span><span>2-4 oyuncu</span><span>Online oda</span></div></div>
+          </button>
+          <div class="panel season">
+            <div class="top"><span class="mono dim">Sezonun bitmesine (Pazar 00:00)</span><div class="cd" id="cd"><div><b>0</b><small>gÃ¼n</small></div><div><b>00</b><small>saat</small></div><div><b>00</b><small>dakika</small></div><div><b>00</b><small>saniye</small></div></div></div>
+            <div class="mini" id="mini"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:0">
+      <div class="wrap">
+        <div class="sh"><div><div class="mono">NasÄ±l Ã§alÄ±ÅŸÄ±r</div><h2>Gir. Oyna. <span class="o">Kazan.</span></h2></div></div>
+        <div class="steps" id="steps"><span class="rail" id="rail"></span>
+          <div class="st"><span class="n">ADIM 01</span><h4>Micup ile giriÅŸ</h4><p>Micup hesabÄ±nla tek tÄ±kla girersin. Sitede Micup kullanÄ±cÄ± adÄ±nla ve avatarÄ±nla gÃ¶rÃ¼nÃ¼rsÃ¼n.</p></div>
+          <div class="st"><span class="n">ADIM 02</span><h4>Oyna, puan topla</h4><p>HÄ±z ve doÄŸruluk puan getirir. PuanlarÄ±n hesabÄ±na yazÄ±lÄ±r, herkes aynÄ± tabloda yarÄ±ÅŸÄ±r.</p></div>
+          <div class="st"><span class="n">ADIM 03</span><h4>RolÃ¼nÃ¼ al</h4><p>Pazar 00:00'da haftanÄ±n birincisine Micup sunucusunda "HaftanÄ±n Marvel'Ä±" rolÃ¼ otomatik verilir.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:0"><div class="wrap">
+      <div class="sh"><div><div class="mono">Topluluk</div><h2>Siteye <span class="o">katÄ±lanlar</span></h2></div>
+        <p class="sub">Micup sunucumuza katÄ±lÄ±p siteye giriÅŸ yapan oyuncular. Her dakika gÃ¼ncellenir. â­ = Micup arkadaÅŸÄ±n.</p></div>
+      <div class="games" id="uyeGrid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+    </div></section>
+  </div>
+
+  <!-- 02 OYUNLAR -->
+  <div class="view" id="v-oyunlar">
+    <section class="band">
+      <div class="wrap">
+        <div class="sh"><div><div class="mono">Oyun salonu</div><h2>Oyun<span class="o">lar</span></h2></div><span class="gburst" aria-hidden="true"><span>6<br>OYUN!</span></span>
+          <p class="sub">Kahraman KartlarÄ±'nda arkadaÅŸlarÄ±nla online oda kur, diÄŸer oyunlarda tek baÅŸÄ±na puan topla. Hepsi sezon sÄ±ralamasÄ±na yazÄ±lÄ±r.</p></div>
+        <div class="games">
+          <button class="panel card" type="button" data-game="guess">
+            <div class="poster"><canvas data-art="0"></canvas><span class="tag live mono"><i></i>Oynanabilir</span><span class="num">01</span></div>
+            <div class="fbody"><h3>Ben Kimim?</h3><p>BeÅŸ ipucu, tek kahraman. Erken bilen kazanÄ±r.</p>
+              <div class="go"><span class="mono dim">3 tur Â· 500 puan</span><b>Oyna<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b></div></div>
+          </button>
+          <button class="panel card" type="button" data-game="quiz">
+            <div class="poster"><canvas data-art="1"></canvas><span class="tag live mono"><i></i>Oynanabilir</span><span class="num">02</span></div>
+            <div class="fbody"><h3>Bilgi YarÄ±ÅŸmasÄ±</h3><p>15 saniyede cevap ver. HÄ±zlÄ± olan daha Ã§ok puan alÄ±r.</p>
+              <div class="go"><span class="mono dim">6 soru Â· sÃ¼reli</span><b>Oyna<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b></div></div>
+          </button>
+          <button class="panel card" type="button" data-game="cards">
+            <div class="poster"><canvas data-art="2"></canvas><span class="tag live mono"><i></i>Yeni Â· 3D</span><span class="num">03</span></div>
+            <div class="fbody"><h3>Kahraman KartlarÄ±</h3><p>Ã–zelliÄŸi seÃ§, kartÄ±nÄ± at. YÃ¼ksek olan iki kartÄ± da alÄ±r, kazananÄ±n gÃ¼cÃ¼ masada patlar.</p>
+              <div class="go"><span class="mono dim">2-4 oyuncu Â· online oda</span><b>Oyna<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b></div></div>
+          </button>
+          <button class="panel card" type="button" data-game="hl">
+            <div class="poster"><canvas data-art="3"></canvas><span class="tag live mono"><i></i>Yeni</span><span class="num">04</span></div>
+            <div class="fbody"><h3>YÃ¼ksek mi DÃ¼ÅŸÃ¼k mÃ¼</h3><p>SÄ±radaki kahramanÄ±n deÄŸeri yÃ¼ksek mi, dÃ¼ÅŸÃ¼k mÃ¼? Seriyi ne kadar uzatabilirsin?</p>
+              <div class="go"><span class="mono dim">Seri Â· 120 puan/doÄŸru</span><b>Oyna<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b></div></div>
+          </button>
+          <button class="panel card" type="button" data-game="mem">
+            <div class="poster"><canvas data-art="4"></canvas><span class="tag live mono"><i></i>Yeni</span><span class="num">05</span></div>
+            <div class="fbody"><h3>Kahraman HafÄ±zasÄ±</h3><p>KartlarÄ± Ã§evir, eÅŸleri bul. Az hamle ve hÄ±zlÄ± bitiÅŸ daha Ã§ok puan getirir.</p>
+              <div class="go"><span class="mono dim">6 Ã§ift Â· sÃ¼reli</span><b>Oyna<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b></div></div>
+          </button>
+          <button class="panel card" type="button" data-game="real">
+            <div class="poster"><canvas data-art="5"></canvas><span class="tag live mono"><i></i>Yeni</span><span class="num">06</span></div>
+            <div class="fbody"><h3>GerÃ§ek mi, Sahte mi?</h3><p>KarÅŸÄ±na Ã§Ä±kan isim gerÃ§ek bir Marvel kahramanÄ± mÄ±, yoksa uydurma mÄ±? 10 soruda bildiklerini test et.</p>
+              <div class="go"><span class="mono dim">10 soru Â· sÃ¼reli</span><b>Oyna<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b></div></div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 03 SIRALAMA -->
+  <div class="view" id="v-siralama">
+    <section class="band">
+      <div class="wrap">
+        <div class="sh"><div><div class="mono">Sezon 01</div><h2>SÄ±ra<span class="o">lama</span></h2></div>
+          <p class="sub" id="lbSub">Tabloda yalnÄ±zca Micup hesabÄ±yla doÄŸrulanmÄ±ÅŸ oyuncular yer alÄ±r.</p></div>
+        <div class="lbgrid">
+          <div class="panel" id="lb"></div>
+          <aside class="panel rolecard">
+            <img class="badge" src="img/98a75cdf8e.webp" alt="" style="width:96px;height:96px;filter:drop-shadow(4px 4px 0 #07060b)">
+            <span class="role">Micup rolÃ¼</span>
+            <h3>HaftanÄ±n Marvel'Ä±</h3>
+            <p>Her Pazar 00:00'da haftalÄ±k sÄ±ralama kapanÄ±r. Birinci olan oyuncuya bot bu rolÃ¼ otomatik verir, geÃ§en haftanÄ±n birincisinden rol geri alÄ±nÄ±r.</p>
+            <p>Yetkili kanalÄ±na kazananÄ±n adÄ± ve puanÄ±yla bildirim dÃ¼ÅŸer.</p>
+            <a class="btn w" href="#oyunlar" data-go="oyunlar" style="align-self:flex-start;height:48px;font-size:17px" data-mag><span class="bl"><span>Puan topla</span><span>Puan topla</span></span></a>
+          </aside>
+        </div>
+        <div class="extras">
+          <div class="xpanel"><span class="cap" style="align-self:flex-start">Ã‡ekiliÅŸler</span><h3>Ã–dÃ¼l Ã§ekiliÅŸleri</h3><div id="raffles"></div></div>
+          <div class="xpanel"><span class="cap" style="align-self:flex-start">Her gÃ¼n</span><h3>GÃ¼nlÃ¼k Ã¶dÃ¼l & level</h3>
+            <div class="lvlbig" id="lvlBig"></div>
+            <p class="dim" style="margin:0">Oyun oynadÄ±kÃ§a XP kazanÄ±rsÄ±n, level atlarsÄ±n. Her gÃ¼n sandÄ±ÄŸÄ± aÃ§, 7 gÃ¼n Ã¼st Ã¼ste gelirsen Ã¶dÃ¼l bÃ¼yÃ¼r.</p>
+            <button class="btn p" id="dailyBig" type="button" style="align-self:flex-start"><span class="bl"><span>GÃ¼nlÃ¼k Ã¶dÃ¼lÃ¼ aÃ§</span><span>GÃ¼nlÃ¼k Ã¶dÃ¼lÃ¼ aÃ§</span></span></button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="wrap swipehint mono" aria-hidden="true"><i></i>Sayfalar arasÄ±nda kaydÄ±r<i></i></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbig">Marvel<br><span>TÃ¼rkiye</span></div>
+      <div><h5>Site</h5><ul><li><a href="#ana" data-go="ana">Ana Sayfa</a></li><li><a href="#oyunlar" data-go="oyunlar">Oyunlar</a></li><li><a href="#siralama" data-go="siralama">SÄ±ralama</a></li><li><a href="#magaza" data-go="magaza">MaÄŸaza</a></li></ul></div>
+      <div><h5>Topluluk</h5><ul><li><a href="https://micup.gg/invite/2txF6WE7" target="_blank" rel="noopener">Micup sunucusu</a></li><li><span class="dim">Bir RAVONÄ°A GAME projesi</span></li><li><img class="rvfoot" src="img/cb2917bc48.webp" alt="RAVONÄ°A GAME" width="180" height="126" loading="lazy"></li></ul></div>
+    </div>
+    <div class="legal"><span>Â© 2026 Marvel TÃ¼rkiye topluluÄŸu Â· MÃ¼zik: "Battle Theme A" â€” cynicmusic (CC0) </span><button class="cklink" id="ckPrefs" type="button">Ã‡erez tercihleri</button><button class="cklink" id="lgKVKK" type="button">KVKK AydÄ±nlatma</button><button class="cklink" id="lgGiz" type="button">Gizlilik</button><button class="cklink" id="lgKosul" type="button">KullanÄ±m ÅartlarÄ±</button><span>Resmi Marvel sitesi deÄŸildir. Marvel ve karakter adlarÄ± Marvel / Disney'e aittir; bu site bir hayran topluluÄŸudur.</span></div>
+  </div>
+</footer>
+
+<div id="ckBar" role="dialog" aria-label="Ã‡erez bilgilendirmesi" hidden>
+  <p>Bu site, giriÅŸini ve oyun ilerlemeni hatÄ±rlamak iÃ§in Ã§erezler ve tarayÄ±cÄ± depolama kullanÄ±r. GiriÅŸ ve oyun odalarÄ± iÃ§in Google, Micup ve PeerJS servisleri devreye girer. <b>Zorunlu Ã§erezler her zaman aktiftir; reklam veya takip amaÃ§lÄ± Ã§erez kullanmÄ±yoruz.</b></p>
+  <div class="ckd">
+    <b>Ã‡erez ve veri bilgilendirmesi (KVKK)</b><br>
+    â€¢ Zorunlu: oturum, seviye/puan ilerlemesi ve oyun tercihleri cihazÄ±nda saklanÄ±r, kapatÄ±lamaz.<br>
+    â€¢ Ä°steÄŸe baÄŸlÄ± Ã§erez yoktur; onay verdiÄŸinde yalnÄ±zca zorunlu olanlar Ã§alÄ±ÅŸÄ±r.<br>
+    â€¢ Google ile giriÅŸ yaparsan Google'Ä±n kendi Ã§erezleri geÃ§erli olur. Micup hesabÄ± baÄŸlarsan Micup'un gizlilik politikasÄ± geÃ§erlidir.<br>
+    â€¢ Verilerini silmek istersen tarayÄ±cÄ± depolamasÄ±nÄ± temizleyebilir ya da Micup hesabÄ±nÄ± silebilirsin.
+  </div>
+  <div class="ckrow"><button class="btn p" id="ckOk" type="button"><span class="bl"><span>AnladÄ±m</span><span>AnladÄ±m</span></span></button><button class="ckmore" id="ckMore" type="button" aria-expanded="false">AyrÄ±ntÄ±lar</button></div>
+</div>
+<div id="grain" aria-hidden="true"></div>
+<div id="pgflash" aria-hidden="true"></div>
+<div id="curtain" aria-hidden="true"><div class="pn"></div><div class="edge"></div><div class="ct"><div class="ix"><span id="cIx">02 / 04</span></div><div class="tt"><span id="cTt">Oyunlar</span></div><div class="bar2"><i></i></div></div></div>
+<nav class="tabbar" aria-label="Alt menÃ¼">
+  <a href="#ana" data-go="ana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Ana</a>
+  <a href="#oyunlar" data-go="oyunlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18" cy="13.8" r=".8"/></svg>Oyunlar</a>
+  <a href="#siralama" data-go="siralama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5a3.5 3.5 0 0 0 3.8 4M16 6h3.5a3.5 3.5 0 0 1-3.8 4M12 13v4M8 20h8"/></svg>SÄ±ralama</a>
+  <a href="#magaza" data-go="magaza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>MaÄŸaza</a>
+</nav>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <div class="mtop"><span class="handle" aria-hidden="true"></span><span class="mono" id="mTitle">Oyun</span>
+      <button class="x" id="mClose" type="button" aria-label="Kapat"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="mbody" id="mBody"></div>
+  </div>
+</div>
+<div id="arena" hidden role="dialog" aria-modal="true" aria-label="Kahraman KartlarÄ±">
+  <div class="atable" aria-hidden="true"><div class="felt"><i class="shine"></i></div></div>
+  <div class="atop"><button class="x" id="aExit" type="button" aria-label="Oyundan Ã§Ä±k"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button><span class="mono" style="color:var(--gold)">Kahraman KartlarÄ±</span><span class="mono dim" id="aRound">TUR 1</span></div>
+  <div class="board" id="board"></div>
+  <div class="fx" id="fx"></div>
+  <div class="amsg" id="amsg"></div>
+  <div class="ahint mono" id="ahint"></div>
+  <div id="atimer" hidden><i></i></div>
+  <div id="specbar" hidden></div>
+  <button class="achatT" id="achatT" type="button" aria-label="Sohbet">ğŸ’¬<span id="achatN" hidden>0</span></button>
+  <div class="achat" id="achat" hidden><div class="achatLog" id="achatLog" aria-live="polite"><div class="cl sys">Sohbet odadaki herkese gÃ¶rÃ¼nÃ¼r.</div></div><div class="achatE" id="achatE"><button type="button">ğŸ˜‚</button><button type="button">ğŸ”¥</button><button type="button">ğŸ˜®</button><button type="button">ğŸ‘</button><button type="button">ğŸ’€</button><button type="button">ğŸ˜¡</button><button type="button">ğŸ¤</button><button type="button">GG</button></div><form class="achatF" id="achatF"><label for="achatIn" style="position:absolute;left:-9999px">Mesaj</label><input id="achatIn" maxlength="120" placeholder="Mesaj yazâ€¦" autocomplete="off"><button type="submit">GÃ¶nder</button></form></div>
+  <div id="abar"></div>
+  <div id="lobby"></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#07060b"/></pattern></defs></svg>
+<button class="ravobtn" id="ravoBtn" type="button" aria-expanded="false" aria-controls="ravo" aria-label="Rehber Ravo'ya sor"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v5" stroke="#07060b" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="3.5" r="2.6" fill="#FF3B4E" stroke="#07060b" stroke-width="2"/><rect x="6" y="9" width="28" height="24" rx="8" fill="#fffdf4" stroke="#07060b" stroke-width="3"/><circle cx="14.5" cy="20" r="3.4" fill="#07060b"/><circle cx="25.5" cy="20" r="3.4" fill="#07060b"/><circle cx="15.5" cy="19" r="1.1" fill="#fff"/><circle cx="26.5" cy="19" r="1.1" fill="#fff"/><path d="M14 27q6 4 12 0" fill="none" stroke="#07060b" stroke-width="2.6" stroke-linecap="round"/><path d="M3 18v6M37 18v6" stroke="#07060b" stroke-width="3" stroke-linecap="round"/></svg></button>
+<div class="ravotip" id="ravoTip" hidden>Kaybolursan bana sor!</div>
+<div class="ravo" id="ravo" hidden role="dialog" aria-label="Ravo, site rehberi">
+  <div class="rv-top"><span class="rv-av"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="28" height="24" rx="8" fill="#fffdf4" stroke="#07060b" stroke-width="3"/><circle cx="14.5" cy="20" r="3.4" fill="#07060b"/><circle cx="25.5" cy="20" r="3.4" fill="#07060b"/><path d="M14 27q6 4 12 0" fill="none" stroke="#07060b" stroke-width="2.6" stroke-linecap="round"/></svg></span><div><b>RAVO</b><small>Site rehberi Â· RAVONÄ°A GAME</small></div><button class="x" id="ravoX" type="button" aria-label="Kapat"><svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="rv-log" id="ravoLog" aria-live="polite"></div>
+  <div class="rv-chips" id="ravoChips"><button type="button">Oyunlar nerede?</button><button type="button">Kart oyunu nasÄ±l oynanÄ±r?</button><button type="button">ArkadaÅŸÄ±mla nasÄ±l oynarÄ±m?</button><button type="button">Micup nasÄ±l baÄŸlanÄ±r?</button><button type="button">Ana menÃ¼ nerede?</button></div>
+  <form class="rv-in" id="ravoForm"><label for="ravoIn" style="position:absolute;left:-9999px">Ravo'ya sor</label><input id="ravoIn" placeholder="Bir ÅŸey sorâ€¦" autocomplete="off" maxlength="200"><button type="submit">Sor</button></form>
+</div>
+
+<div id="toast" hidden role="status"><p id="toastTxt"></p></div>
+<div id="cur" aria-hidden="true"></div><div id="curd" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="js/app.js"></script>
+
+<script src="js/ekonomi.js"></script>
+
+<script src="js/cerez.js"></script>
+<script src="js/uye-sayisi.js"></script>
+<script src="js/tiklama.js"></script>
+
+<script src="js/modal-baslik.js"></script>
+</body>
+</html>
