@@ -42,5 +42,7 @@ input.code{width:130px;padding:11px;text-align:center;font-family:'IBM Plex Mono
 #joyKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.4)}
 #atkBtn{position:fixed;right:22px;bottom:calc(26px + env(safe-area-inset-bottom,0px));width:84px;height:84px;border:3px solid #07060b;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF7A3D,#FF3B4E);color:#fff;font-size:30px;display:none;z-index:6;box-shadow:0 0 22px rgba(255,59,78,.55),4px 4px 0 #07060b}
 #atkBtn:active{transform:scale(.92)}
+#dashBtn{position:fixed;right:120px;bottom:calc(30px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border:3px solid #07060b;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9adcff,#4da3ff);color:#fff;font-size:24px;display:none;z-index:6;box-shadow:0 0 18px rgba(77,163,255,.5),4px 4px 0 #07060b}
+#dashBtn:active{transform:scale(.92)}
 .back{background:none;border:0;color:#8a8699;font-size:13px;cursor:pointer;text-decoration:underline;margin-top:12px;display:inline-block}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#14101d;border:2px solid #07060b;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;z-index:20;display:none;box-shadow:4px 4px 0 #07060b}
