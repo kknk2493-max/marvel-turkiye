@@ -1217,10 +1217,6 @@ nav a::after{content:'';position:absolute;left:14px;right:14px;bottom:4px;height
 nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 nav a i{transition:color .3s}
 nav a:hover i,nav a.on i{color:var(--gold)}
-#curtain .pn{background:radial-gradient(120% 90% at 50% 0%,rgba(255,46,77,.14),transparent 60%),var(--s1) !important}
-#curtain .edge{background:linear-gradient(90deg,transparent,var(--red),var(--gold),transparent) !important;opacity:.8}
-#curtain .tt{letter-spacing:.12em}
-#curtain .ix{color:var(--gold)}
 .hbtn{border:2px solid var(--inkc);background:var(--s2)}
 .login{border:2px solid var(--inkc);box-shadow:3px 3px 0 var(--inkc);transition:transform .15s,box-shadow .15s}
 .login:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--inkc)}
@@ -1253,5 +1249,4 @@ nav a:hover i,nav a.on i{color:var(--gold)}
 .hright #dailyBtn,.hright #questBtn,.hright #bellBtn,.hright #bpBtn{width:36px;height:36px}
 
 
-#curtain .edge{background:linear-gradient(90deg,#ff2e4d 0%,#ff6b35 30%,#ffd34d 55%,#ff6b35 80%,#ff2e4d 100%) !important;height:4px !important;box-shadow:0 0 18px rgba(255,179,39,.8) !important}
 
