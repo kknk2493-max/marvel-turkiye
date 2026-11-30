@@ -293,14 +293,13 @@ function renderUser(){
   const slot=$('#authSlot'), u=AUTH.user;
   if(u&&FB.ready&&!FB.user&&!u.guest){ AUTH.user=null; try{localStorage.removeItem('mt_user')}catch(e){} }
   if(!AUTH.user){const __hp=$('#hudP');__hp&&__hp.remove();slot.innerHTML=`<button class="login" id="loginBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M10 16l4-4-4-4M14 12H3"/></svg><span class="lt">Giriş yap</span></button>`; $('#loginBtn').onclick=openLogin; return;}
-  const __hud=window.__myHud||null, __pts=((typeof FB!=='undefined'&&FB.ready&&FB.user&&typeof FB.myPts==='number')?FB.myPts:myTotal()).toLocaleString('tr-TR');
-  let __coins=''; try{ const __cc=(__hud?__hud.coins:(prog().coins||0)); if(__cc) __coins=' · '+__cc.toLocaleString('tr-TR')+' coin'; }catch(e){}
-  const __sub=__hud?('Sezon '+__hud.sp.toLocaleString('tr-TR')+' · Hafta '+__hud.wp.toLocaleString('tr-TR')):(__pts+' puan');
-  slot.innerHTML=`<button class="chip" id="chipBtn" type="button" aria-label="Hesabım">${avatarHTML(u)}<span class="cn"><b class="${window.ncOf?ncOf(u):''}">${esc(u.display||u.username)}</b><small class="${u.micup||u.google?'vf':'pv'}">${u.micup?'● Micup':u.google?'● Google':'● Misafir'} · ${__sub}${__coins}</small></span></button>`;
+  const __lv=lvlOf(prog().xp||0);
+  slot.innerHTML=`<button class="chip" id="chipBtn" type="button" aria-label="Hesabım">${avatarHTML(u)}<span class="cn"><b class="${window.ncOf?ncOf(u):''}">${esc(u.display||u.username)}</b><small class="${u.micup||u.google?'vf':'pv'}">${u.micup?'● Micup':u.google?'● Google':'● Misafir'} · LV ${__lv}</small></span></button>`;
   $('#chipBtn').onclick=openAccount;
   if(!document.getElementById('hudCss')){ const hs=document.createElement('style'); hs.id='hudCss'; hs.textContent='.hudp{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:3px solid var(--inkc);border-radius:10px;background:linear-gradient(135deg,#2b2013,#14100c);color:var(--fg);font:800 12px var(--mono);cursor:pointer;white-space:nowrap;box-shadow:3px 3px 0 var(--inkc)}.hudp:hover{transform:translate(-1px,-1px)}.hudp .hcoin{color:var(--gold)}.hudp .hsp{color:#7db4ff}.hudp .hwp{color:#3ddc97}@media(max-width:860px){.hudp .hsp,.hudp .hwp{display:none}}'; document.head.appendChild(hs); }
   let hp=$('#hudP'); if(!hp){ hp=document.createElement('button'); hp.id='hudP'; hp.type='button'; hp.className='hudp'; hp.title='Sezon / Hafta / Coin'; hp.onclick=openAccount; slot.after(hp); }
   { const h=window.__myHud; hp.innerHTML=h?`<span class="hsp">⚔ ${h.sp.toLocaleString('tr-TR')}</span><span class="hwp">📅 ${h.wp.toLocaleString('tr-TR')}</span><span class="hcoin">🪙 ${h.coins.toLocaleString('tr-TR')}</span>`:`<span class="hcoin">🪙 ${(()=>{try{return (prog().coins||0).toLocaleString('tr-TR')}catch(e){return '0'}})()}</span>`; }
+  try{ if(window.SEASON){ const bs=document.querySelector('.brand .bt small'); bs&&(bs.textContent='Topluluk · '+SEASON().label); } }catch(e){}
 }
 const micupMark=`<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1.5" y="1.5" width="41" height="41" rx="6" fill="#15151F" stroke="#07060b" stroke-width="3"/><path d="M12 30V16l10 9 10-9v14" fill="none" stroke="#EEEAE2" stroke-width="3"/></svg>`;
 const check=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>`;
