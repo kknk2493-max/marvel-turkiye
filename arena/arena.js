@@ -98,7 +98,7 @@ function readInput(p){const k=keys;let x=(k['d']||k['arrowright']?1:0)-(k['a']||
 /* ---------- savaş & maden ---------- */
 function damage(t,d,from){if(!t.alive||t.prot>0)return;t.hp-=d;t.hurt=.18;burst(t.x,t.y,t.col,6);if(t.hp<=0){t.hp=0;t.alive=false;t.deaths=(t.deaths||0)+1;t.streak=0;if(from&&from.alive){from.kills++;from.streak=(from.streak||0)+1;from.score+=50+(from.streak>=3?from.streak*15:0);qAdd(from,'kill',1);sfx('die');floats.push({x:t.x,y:t.y-30,t:'☠ '+from.name,c:'#ff5b6e',l:1.4});if(from.streak>0&&from.streak%3===0){floats.push({x:from.x,y:from.y-52,t:'🔥 SERİ ×'+from.streak,c:'#ff9f1c',l:1.6});chatPush(from.name,'SERİ ×'+from.streak+'! 🔥');}}else floats.push({x:t.x,y:t.y-30,t:'☠',c:'#ff5b6e',l:1});}}
 function attack(p,foes){if(p.cd>0||!isFinite(p.x)||!isFinite(p.y))return;const h=HEROES[p.hero]||HEROES.aci,u=p.upg,aspd=1+(u.aspd||0)*0.15,range=h.range*(1+(u.mag||0)*0.12),dmg=(12+h.dmg*6)*(1+(u.dmg||0)*0.18);
- let best=null,bd=1e9;for(const q of foes){if(!q.alive||q===p)continue;if(G.teams&&q.team===p.team)continue;const d=dist(p,q);if(d<bd){bd=d;best=q;}}
+ let best=null,bd=1e9;for(const q of foes){if(!q.alive||q===p)continue;if(G.teams&&q.team===p.team)continue;if(!isFinite(q.x)||!isFinite(q.y))continue;const d=dist(p,q);if(d<bd){bd=d;best=q;}}
  let base=null,bD=1e9;if(G.bases)for(const bs of G.bases){if(bs.hp<=0)continue;const d=dist(p,bs)-bs.r;if(d<bD){bD=d;base=bs;}}
  let ore=null,od=1e9;for(const o of G.ores){if(o.hp<=0)continue;const d=dist(p,o)-o.r;if(d<od){od=d;ore=o;}}
  if(h.bolt){let aim=null,ad=1e9;if(best){ad=bd;aim=best;}if(base&&bD<ad){aim=base;ad=bD;}
@@ -126,6 +126,7 @@ function hitOre(o,dmg,p){o.hp-=dmg;burst(o.x+rnd(-o.r,o.r)*.5,o.y+rnd(-o.r,o.r)*
   for(let i=0;i<nOrb;i++)G.orbs.push({x:o.x+rnd(-o.r,o.r),y:o.y+rnd(-o.r,o.r),v:xp/nOrb});
   o.respawn=big?30:gold?16:ri(8,15);floats.push({x:o.x,y:o.y-20,t:big?'💎 BOSS MADEN!':gold?'🪙 ALTIN!':'maden',c:big?'#FFB627':gold?'#FFD34D':'#c9a06a',l:1.4});sfx('mine');burst(o.x,o.y,gold?'#FFD34D':'#FFB627',big?34:gold?16:10);}}
 function updatePlayer(p,dt){if(!p.alive)return;const h=HEROES[p.hero]||HEROES.aci;
+ if(!isFinite(p.inp.x))p.inp.x=0;if(!isFinite(p.inp.y))p.inp.y=0;if(!isFinite(p.inp.atk))p.inp.atk=false;
  recalc(p);const spd=(150*h.spd)*(1+(p.upg.spd||0)*0.10)*(p.ifr>0?.55:1);
  p.dashT=Math.max(0,(p.dashT||0)-dt);p.dashCd=Math.max(0,(p.dashCd||0)-dt);
  if(dashBuf&&p.id===myId){dashBuf=false;if(p.dashCd<=0){if(p.xp>=8){p.xp-=8;qAdd(p,'dash',1);p.dashT=.2;p.dashCd=.9;const a=(p.inp.x||p.inp.y)?Math.atan2(p.inp.y,p.inp.x):p.face;p.dashX=Math.cos(a);p.dashY=Math.sin(a);burst(p.x,p.y,'#FFD34D',10);sfx('dash');floats.push({x:p.x,y:p.y-30,t:'💨',c:'#FFD34D',l:.5});}else floats.push({x:p.x,y:p.y-30,t:'XP yok!',c:'#ff5b6e',l:.8});}}
@@ -141,7 +142,9 @@ function updatePlayer(p,dt){if(!p.alive)return;const h=HEROES[p.hero]||HEROES.ac
  if(p.xp>=p.xpN){p.xp-=p.xpN;p.lvl++;p.xpN=xpNeed(p.lvl);p.score+=p.lvl*25;levelUp(p);}
  if(p.pendingLv&&p.id!==myId){p.autoT=(p.autoT||0)+dt;if(p.autoT>0.9){p.autoT=0;const o=UPGRADES[ri(0,UPGRADES.length-1)];p.upg[o.id]=(p.upg[o.id]||0)+1;p.pendingLv--;if(p.pendingLv<=0){p.pendingLv=0;G.paused=false;}}}
  p.score=p.kills*50+p.lvl*100+Math.floor(p.mined||0);
- if(!isFinite(p.x))p.x=WORLD/2;if(!isFinite(p.y))p.y=WORLD/2;if(!isFinite(p.vx))p.vx=0;if(!isFinite(p.vy))p.vy=0;if(!isFinite(p.face))p.face=0;if(!isFinite(p.hp))p.hp=p.maxHp;
+ if(!isFinite(p.x)||!isFinite(p.y)||!isFinite(p.vx)||!isFinite(p.vy)||!isFinite(p.face)||!isFinite(p.hp)){
+  if(!window.__nanLog)(window.__nanLog=[]);if(window.__nanLog.length<20)window.__nanLog.push({id:p.id,x:p.x,y:p.y,vx:p.vx,vy:p.vy,fx:p.face,inx:p.inp.x,iny:p.inp.y,hero:p.hero});
+  if(!isFinite(p.x))p.x=WORLD/2;if(!isFinite(p.y))p.y=WORLD/2;if(!isFinite(p.vx))p.vx=0;if(!isFinite(p.vy))p.vy=0;if(!isFinite(p.face))p.face=0;if(!isFinite(p.hp))p.hp=p.maxHp;}
 }
 function levelUp(p){p.pendingLv=(p.pendingLv||0)+1;
  if(p.id===myId){if(p.lvl%10===0){G.paused=true;heroPick(p);}else if(!G.paused)openUpg();}}
@@ -160,7 +163,7 @@ function botThink(b,dt){if(!b.alive)return;
  // bot da her 10 levelde kahraman değiştirir (oyuncuyla aynı kural)
  if(b.lvl>=10&&b.lvl%10===0&&(b.heroSeen||0)!==b.lvl){b.heroSeen=b.lvl;const maxT=Math.min(3,b.lvl/10|0),list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero);if(list.length){const[id,h]=list[ri(0,list.length-1)];b.hero=id;b.em=h.em;b.col=h.c;recalc(b);b.hp=b.maxHp;floats.push({x:b.x,y:b.y-50,t:'⬆ '+h.n,c:h.c,l:1.4});}}
  const foes=G.players.filter(q=>q.alive&&q!==b&&(!G.teams||q.team!==b.team));
- let tgt=null,bd=1e9;for(const q of foes){const d=dist(b,q);if(d<bd){bd=d;tgt=q;}}
+ let tgt=null,bd=1e9;for(const q of foes){if(!isFinite(q.x)||!isFinite(q.y))continue;const d=dist(b,q);if(d<bd){bd=d;tgt=q;}}
  const lowHp=b.hp<b.maxHp*.3;
  const aggro=(tgt&&(bd<190||(lowHp&&bd<380)))&&(!tgt||(b.lvl+1>=tgt.lvl||Math.random()<.45));
  if(tgt&&aggro){ // savaş
