@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0A0912">
+<title>Marvel io — Marvel Türkiye</title>
+<link rel="stylesheet" href="arena.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud" hidden>
+  <div class="hpanel"><span class="hname" id="hName">—</span><div class="hbar hp"><i id="hHp"></i></div><div class="hbar xp"><i id="hXp"></i></div><small id="hInfo">Lv 1</small></div>
+  <div class="hpanel mid"><b id="hTime">3:00</b><small>Kalan süre</small></div>
+  <div class="hpanel"><b id="hScore">0</b><small>SKOR · <span id="hLvl">Lv1</span> · 💀<span id="hKills">0</span></small></div>
+</div>
+<div id="joy"><div id="joyKnob"></div></div>
+<button id="atkBtn" hidden>⚔</button>
+<div id="ui"></div>
+<div id="toast"></div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="arena.js"></script>
+</body>
+</html>
