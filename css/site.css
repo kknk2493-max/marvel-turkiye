@@ -1208,3 +1208,23 @@ html[data-theme='aurora']{--ink:#050D0A;--s1:#0A1712;--s2:#102219;--s3:#162E22;-
  .games{grid-template-columns:repeat(3,1fr)}
 }
 
+
+/* ---- GECIS + MENU CILA ---- */
+header .bar{position:relative}
+header .bar::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,transparent,var(--red) 30%,var(--gold) 55%,transparent);opacity:.55;pointer-events:none}
+nav a{position:relative}
+nav a::after{content:'';position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:linear-gradient(90deg,var(--red),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+nav a i{transition:color .3s}
+nav a:hover i,nav a.on i{color:var(--gold)}
+#curtain .pn{background:radial-gradient(120% 90% at 50% 0%,rgba(255,46,77,.14),transparent 60%),var(--s1) !important}
+#curtain .edge{background:linear-gradient(90deg,transparent,var(--red),var(--gold),transparent) !important;opacity:.8}
+#curtain .tt{letter-spacing:.12em}
+#curtain .ix{color:var(--gold)}
+.hbtn{border:2px solid var(--inkc);background:var(--s2)}
+.login{border:2px solid var(--inkc);box-shadow:3px 3px 0 var(--inkc);transition:transform .15s,box-shadow .15s}
+.login:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--inkc)}
+.brand{transition:transform .2s}
+.brand:hover{transform:scale(1.03)}
+.hero .lead{line-height:1.75}
+
