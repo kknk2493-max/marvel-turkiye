@@ -1244,3 +1244,11 @@ nav a:hover i,nav a.on i{color:var(--gold)}
  .hbtn[aria-label='Envanter'],.hbtn[aria-label='Ayarlar']{display:none}
 }
 
+
+/* ---- BRAND .bt CATISMA FIX + HEADER ---- */
+.brand .bt{width:auto!important;display:flex!important;flex-direction:column;line-height:1.05;text-align:left;justify-items:stretch;background:none!important;border:none!important;border-radius:0;padding:0;gap:2px}
+.brand .bt b{font-size:19px;line-height:1.1;white-space:nowrap}
+.brand .bt small{font-size:8.5px;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;margin-top:2px}
+.hright .hbtn{width:36px;height:36px;font-size:16px}
+.hright #dailyBtn,.hright #questBtn,.hright #bellBtn,.hright #bpBtn{width:36px;height:36px}
+
