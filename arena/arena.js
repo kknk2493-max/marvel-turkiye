@@ -197,9 +197,10 @@ function endGame(reason){if(!G||G.over)return;
  const meP=me(),rank=ps.findIndex(p=>p.id===myId)+1;
  const mvp=ps.reduce((a,b)=>(b.kills||0)>(a.kills||0)?b:a,{kills:-1}),rich=ps.reduce((a,b)=>(b.mined||0)>(a.mined||0)?b:a,{mined:-1});
  let winTeam=-1,teamRows='';
- if(G.teams&&G.bases){const ts=[0,0,0,0];for(const q of G.players)if(q.team>=0&&q.team<4)ts[q.team]+=(q.score||0)+(q.kills||0)*50;
-  const tAlive=new Set(G.players.filter(p=>p.alive).map(p=>p.team));winTeam=tAlive.size===1?[...tAlive][0]:ts.indexOf(Math.max(...ts));
-  teamRows=`<div style="margin:8px 0;max-width:280px;margin-left:auto;margin-right:auto">${TEAMS.map((t,i)=>`<div class="br" style="display:flex;justify-content:space-between;color:${t.c}${i===winTeam?';font-weight:800':''}"><span>${t.n}${i===winTeam?' 👑':''}</span><span>${ts[i]}</span></div>`).join('')}</div>`;}
+ if(G.teams&&G.bases){const td=[0,0,0,0],tk=[0,0,0,0];for(const q of G.players)if(q.team>=0&&q.team<4){td[q.team]+=(q.deaths||0);tk[q.team]+=(q.score||0)+(q.kills||0)*50;}
+  (G.bases||[]).forEach((b,i)=>{if(b.hp<=0)td[i]+=5;});
+  const order=[0,1,2,3].sort((a,b)=>(td[a]-td[b])||(tk[b]-tk[a]));winTeam=order[0];
+  teamRows=`<div style="margin:8px 0;max-width:280px;margin-left:auto;margin-right:auto">${TEAMS.map((t,i)=>`<div class="br" style="display:flex;justify-content:space-between;color:${t.c}${i===winTeam?';font-weight:800':''}"><span>${t.n}${i===winTeam?' 👑':''}</span><span>💀${td[i]} · ${tk[i]}p</span></div>`).join('')}</div>`;}
  const win=G.teams?winTeam>=0&&meP&&meP.team===winTeam:(rank===1&&ps.length>1);
  const pts=Math.max(0,Math.round(meP?(meP.score*0.6+(win?200:0)):0));
  let rec='';try{const b=JSON.parse(localStorage.getItem('mt_arena')||'{}');const nb=pts>(b.best||0),nl=meP&&meP.lvl>(b.bestLvl||0),nk=meP&&(meP.kills||0)>(b.bestKills||0);
@@ -234,9 +235,10 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t
   if(host)netTick(dt);
   {const alive=G.players.filter(p=>p.alive).length,mp=me();
    let reason=null;
-   if(G.teams){const tAlive=new Set(G.players.filter(p=>p.alive).map(p=>p.team));reason=tAlive.size<=1&&G.players.length>1?'win':null;
-    if(mp&&!mp.alive&&!reason&&!G.spectating){G.spectating=true;ui.innerHTML=`<div class="panel"><h1>ELENDİN</h1><p class="dim">Takımın için izliyorsun — son takım kalınca sonuçlanır</p></div>`;}}
-   else reason=alive<=1&&G.players.length>1?'win':(mp&&!mp.alive?'death':null);
+   if(G.teams)reason=alive<=1&&G.players.length>1?'win':null;
+   else reason=alive<=1&&G.players.length>1?'win':null;
+   if(mp&&!mp.alive&&!G.spectating){G.spectating=true;
+    ui.innerHTML=`<div class="panel"><h1>ELENDİN</h1><p class="dim">${G.teams?'Takımın için izliyorsun — süre dolunca en az ölen takım kazanır':'İzliyorsun — süre dolunca sonuçlanır'}</p></div>`;}
    if(reason){G.endT=(G.endT||0)+dt;if(G.endT>1.2)endGame(reason);}else G.endT=0;}
   // toplar
   for(const o of G.orbs){for(const p of G.players){if(p.alive&&p.magnet&&dist(o,p)<p.magnet){o.x+=(p.x-o.x)*dt*8;o.y+=(p.y-o.y)*dt*8;if(dist(o,p)<22){p.xp+=o.v;p.mined=(p.mined||0)+o.v;qAdd(p,'xp',o.v);G.orbs.splice(G.orbs.indexOf(o),1);break;}}}}
@@ -266,7 +268,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t
   for(let i=floats.length-1;i>=0;i--){const f=floats.length?floats[i]:null;if(f){f.l-=dt;f.y-=30*dt;if(f.l<=0)floats.splice(i,1);}}
  }
  const meP=me();let camT=meP&&meP.alive?meP:null;
- if(!camT&&G.teams&&meP){camT=G.players.find(p=>p.alive&&p.team===meP.team)||G.players.find(p=>p.alive);}
+ if(!camT&&meP){camT=G.players.find(p=>p.alive&&(!G.teams||p.team===meP.team))||G.players.find(p=>p.alive);}
  if(camT){cam.x=lerp(cam.x,clamp(camT.x-W/2,0,WORLD-W),.1);cam.y=lerp(cam.y,clamp(camT.y-H/2,0,WORLD-H),.1);}else{cam.x=lerp(cam.x,WORLD/2-W/2,.05);cam.y=lerp(cam.y,WORLD/2-H/2,.05);}
  draw();hud();}
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*TAU,s=rnd(40,220);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:rnd(.3,.7),c,r:rnd(2,5)});}}
