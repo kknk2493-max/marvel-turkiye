@@ -148,8 +148,8 @@ function updatePlayer(p,dt){if(!p.alive)return;const h=HEROES[p.hero]||HEROES.ac
   if(!isFinite(p.x))p.x=WORLD/2;if(!isFinite(p.y))p.y=WORLD/2;if(!isFinite(p.vx))p.vx=0;if(!isFinite(p.vy))p.vy=0;if(!isFinite(p.face))p.face=0;if(!isFinite(p.hp))p.hp=p.maxHp;}
 }
 function levelUp(p){p.pendingLv=(p.pendingLv||0)+1;
- if(p.id===myId){if(p.lvl%10===0){G.paused=true;heroPick(p);}else if(!G.paused)openUpg();}}
-function heroPick(p){const maxT=Math.min(3,p.lvl/10|0);
+ if(p.id===myId){if(p.lvl===3||p.lvl%10===0){G.paused=true;heroPick(p);}else if(!G.paused)openUpg();}}
+function heroPick(p){const maxT=p.lvl===3?1:Math.min(3,p.lvl/10|0);
  const list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT);
  ui.innerHTML=`<div class="panel" style="max-width:540px"><h1>SEVİYE <em>${p.lvl}</em></h1><p>Kahramanını seç — her 10 levelde bir değiştirebilirsin</p>
  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${list.map(([id,h])=>`<div class="upg hero-pick ${p.hero===id?'on':''}" data-hh="${id}"><div class="em">${h.em}</div><b>${h.n}</b><small>${h.perk}</small></div>`).join('')}</div></div>`;
@@ -162,7 +162,7 @@ function showUpg(p){const opts=[...UPGRADES].sort(()=>Math.random()-.5).slice(0,
 /* ---------- bot AI ---------- */
 function botThink(b,dt){if(!b.alive)return;
  // bot da her 10 levelde kahraman değiştirir (oyuncuyla aynı kural)
- if(b.lvl>=10&&b.lvl%10===0&&(b.heroSeen||0)!==b.lvl){b.heroSeen=b.lvl;const maxT=Math.min(3,b.lvl/10|0),list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero);if(list.length){const[id,h]=list[ri(0,list.length-1)];b.hero=id;b.em=h.em;b.col=h.c;recalc(b);b.hp=b.maxHp;floats.push({x:b.x,y:b.y-50,t:'⬆ '+h.n,c:h.c,l:1.4});}}
+ if((b.lvl===3||(b.lvl>=10&&b.lvl%10===0))&&(b.heroSeen||0)!==b.lvl){b.heroSeen=b.lvl;const maxT=b.lvl===3?1:Math.min(3,b.lvl/10|0),list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero);if(list.length){const[id,h]=list[ri(0,list.length-1)];b.hero=id;b.em=h.em;b.col=h.c;recalc(b);b.hp=b.maxHp;floats.push({x:b.x,y:b.y-50,t:'⬆ '+h.n,c:h.c,l:1.4});}}
  const foes=G.players.filter(q=>q.alive&&q!==b&&(!G.teams||q.team!==b.team));
  let tgt=null,bd=1e9;for(const q of foes){if(!isFinite(q.x)||!isFinite(q.y))continue;const d=dist(b,q);if(d<bd){bd=d;tgt=q;}}
  const lowHp=b.hp<b.maxHp*.3;
@@ -372,7 +372,7 @@ let menuMode='main',cfgTime=180,cfgBots=19,cfgTeams=0;
 function buildMenu(){
  ui.innerHTML=`<div class="panel"><h1>MARVEL<em>.IO</em></h1><p>Madenleri kır, level atla, rakiplerini avla. Her 10 levelde bir kahraman değiştirirsin.</p>
  ${menuMode==='main'?`<div class="modes"><div class="setrow"><span>MOD</span><button class="setb ${!cfgTeams?'on':''}" data-m="0">HAYATTA KALMA</button><button class="setb ${cfgTeams?'on':''}" data-m="1">TAKIM 4'LÜ</button></div>
- <div class="setrow"><span>SÜRE</span>${[60,120,180].map(t=>`<button class="setb ${cfgTime===t?'on':''}" data-t="${t}">${t/60} DK</button>`).join('')}<input id="cfgMin" class="code" type="number" min="1" max="15" placeholder="dk" style="width:52px;padding:6px 8px"></div>
+ <div class="setrow"><span>SÜRE</span>${[60,180,300,480,600].map(t=>`<button class="setb ${cfgTime===t?'on':''}" data-t="${t}">${t/60} DK</button>`).join('')}<input id="cfgMin" class="code" type="number" min="1" max="15" placeholder="dk" style="width:52px;padding:6px 8px"></div>
  <div class="setrow"><span>BOT</span>${[0,5,10,19].map(n=>`<button class="setb ${cfgBots===n?'on':''}" data-b="${n}">${n}</button>`).join('')}</div>
  <button class="big" id="mSolo">🎮 TEK BAŞINA OYNA</button><button class="big ghost" id="mOnline">🌐 ONLINE ODA KUR</button><button class="big ghost" id="mJoin">🔑 ODAYA KATIL</button></div>
  <p class="dim">WASD · SPACE saldır · SHIFT atılma (8 XP) · T sohbet · Mobilde joystick</p>`:
@@ -395,7 +395,7 @@ const CODE='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function mkCode(){let s='';for(let i=0;i<5;i++)s+=CODE[Math.random()*CODE.length|0];return s;}
 function createRoom(){try{const code=mkCode();net={peer:new Peer('mtarena-'+code),code,isHost:true,players:{},conns:{}};
  net.peer.on('open',()=>{ui.innerHTML=`<div class="panel"><h1>ODA KURULDU</h1><p>Kod: <b style="font-size:34px;color:#FFD34D;letter-spacing:.2em">${net.code}</b></p><p class="dim" id="lobbyN">1/4 oyuncu</p><div class="setrow" style="justify-content:center;margin:8px 0"><span>MOD</span><button class="setb ${!cfgTeams?'on':''}" data-m="0">FFA</button><button class="setb ${cfgTeams?'on':''}" data-m="1">TAKIM</button></div>
- <div class="setrow" style="justify-content:center;margin:8px 0"><span>SÜRE</span>${[60,120,180].map(t=>`<button class="setb ${cfgTime===t?'on':''}" data-t="${t}">${t/60}DK</button>`).join('')}<input id="cfgMin2" class="code" type="number" min="1" max="15" placeholder="dk" style="width:50px;padding:6px 8px"></div><div class="setrow" style="justify-content:center;margin-bottom:8px"><span>BOT</span>${[0,5,10,19].map(n=>`<button class="setb ${cfgBots===n?'on':''}" data-b="${n}">${n}</button>`).join('')}</div><div class="modes"><button class="big" id="mStart">BAŞLAT</button><button class="big ghost" id="mBack2">İPTAL</button></div></div>`;
+ <div class="setrow" style="justify-content:center;margin:8px 0"><span>SÜRE</span>${[60,180,300,480,600].map(t=>`<button class="setb ${cfgTime===t?'on':''}" data-t="${t}">${t/60}DK</button>`).join('')}<input id="cfgMin2" class="code" type="number" min="1" max="15" placeholder="dk" style="width:50px;padding:6px 8px"></div><div class="setrow" style="justify-content:center;margin-bottom:8px"><span>BOT</span>${[0,5,10,19].map(n=>`<button class="setb ${cfgBots===n?'on':''}" data-b="${n}">${n}</button>`).join('')}</div><div class="modes"><button class="big" id="mStart">BAŞLAT</button><button class="big ghost" id="mBack2">İPTAL</button></div></div>`;
   $$('.setb').forEach(el=>el.onclick=()=>{sfx('hit');if(el.dataset.t!==undefined)cfgTime=+el.dataset.t;if(el.dataset.b!==undefined)cfgBots=+el.dataset.b;if(el.dataset.m!==undefined)cfgTeams=+el.dataset.m;el.parentElement.querySelectorAll('.setb').forEach(x=>x.classList.remove('on'));el.classList.add('on');});
   const ci2=$('#cfgMin2');if(ci2){ci2.oninput=()=>{const v=Math.round(+ci2.value);if(v>=1&&v<=15){cfgTime=v*60;$$('.setb[data-t]').forEach(x=>x.classList.remove('on'));}};ci2.onchange=()=>{const v=Math.round(+ci2.value);if(v>=1&&v<=15){cfgTime=v*60;toast(v+' dk seçildi');}};}
   $('#mStart').onclick=startOnline;$('#mBack2').onclick=()=>{try{net.peer.destroy();}catch(e){}net=null;menuMode='main';buildMenu();};
