@@ -1,4 +1,4 @@
-
+﻿
 /* Layout: oyun başlatıcısı (launcher) — tek koyu sinematik görünüm, HUD köşe işaretleri, perde geçişli üç görünüm */
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
   --ink:#0A0912; --s1:#14121F; --s2:#1C1930; --s3:#25213B; --line:#2D294466; --line2:#2D2944;
@@ -34,7 +34,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:li
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;height:68px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;justify-self:start}
 .brand svg{width:30px;height:30px;flex-shrink:0}
-.brand .bt{display:flex;flex-direction:column;line-height:1}
+.brand .btxt{display:flex;flex-direction:column;line-height:1}
 .brand b{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:.04em;text-transform:uppercase}
 .brand small{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--faint);margin-top:3px}
 header nav{display:flex;gap:2px}
@@ -1240,15 +1240,15 @@ nav a:hover i,nav a.on i{color:var(--gold)}
 .chip .cn small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
 @media(max-width:860px){
  .chip .cn small{display:none}
- .brand .bt small{display:none}
+ .brand .btxt small{display:none}
  .hbtn[aria-label='Envanter'],.hbtn[aria-label='Ayarlar']{display:none}
 }
 
 
 /* ---- BRAND .bt CATISMA FIX + HEADER ---- */
-.brand .bt{width:auto!important;display:flex!important;flex-direction:column;line-height:1.05;text-align:left;justify-items:stretch;background:none!important;border:none!important;border-radius:0;padding:0;gap:2px}
-.brand .bt b{font-size:19px;line-height:1.1;white-space:nowrap}
-.brand .bt small{font-size:8.5px;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;margin-top:2px}
+.brand .btxt{width:auto!important;display:flex!important;flex-direction:column;line-height:1.05;text-align:left;justify-items:stretch;background:none!important;border:none!important;border-radius:0;padding:0;gap:2px}
+.brand .btxt b{font-size:19px;line-height:1.1;white-space:nowrap}
+.brand .btxt small{font-size:8.5px;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;margin-top:2px}
 .hright .hbtn{width:36px;height:36px;font-size:16px}
 .hright #dailyBtn,.hright #questBtn,.hright #bellBtn,.hright #bpBtn{width:36px;height:36px}
 
