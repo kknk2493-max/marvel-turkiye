@@ -130,7 +130,7 @@ function updatePlayer(p,dt){if(!p.alive)return;const h=HEROES[p.hero]||HEROES.ac
  recalc(p);const spd=(150*h.spd)*(1+(p.upg.spd||0)*0.10)*(p.ifr>0?.55:1);
  p.dashT=Math.max(0,(p.dashT||0)-dt);p.dashCd=Math.max(0,(p.dashCd||0)-dt);
  if(dashBuf&&p.id===myId){dashBuf=false;if(p.dashCd<=0){if(p.xp>=8){p.xp-=8;qAdd(p,'dash',1);p.dashT=.2;p.dashCd=.9;const a=(p.inp.x||p.inp.y)?Math.atan2(p.inp.y,p.inp.x):p.face;p.dashX=Math.cos(a);p.dashY=Math.sin(a);burst(p.x,p.y,'#FFD34D',10);sfx('dash');floats.push({x:p.x,y:p.y-30,t:'💨',c:'#FFD34D',l:.5});}else floats.push({x:p.x,y:p.y-30,t:'XP yok!',c:'#ff5b6e',l:.8});}}
- const dashing=p.dashT>0,tvx=p.inp.x*spd,tvy=p.inp.y*spd;
+ const dashing=p.dashT>0&&isFinite(p.dashX)&&isFinite(p.dashY),tvx=p.inp.x*spd,tvy=p.inp.y*spd;
  if(!isFinite(tvx)||!isFinite(tvy)||!isFinite(p.vx)||!isFinite(p.vy)||(dashing&&(!isFinite(p.dashX)||!isFinite(p.dashY)))){if(!window.__nanLog)(window.__nanLog=[]);if(window.__nanLog.length<30)window.__nanLog.push({w:'pre',id:p.id,spd,tvx,tvy,vx:p.vx,vy:p.vy,dashing,dashX:p.dashX,dashY:p.dashY,inx:p.inp.x,iny:p.inp.y,ifr:p.ifr,dashT:p.dashT});}
  p.vx=lerp(p.vx,dashing?p.dashX*640:tvx,dashing?.5:.2);p.vy=lerp(p.vy,dashing?p.dashY*640:tvy,dashing?.5:.2);
  p.x=clamp(p.x+p.vx*dt,30,WORLD-30);p.y=clamp(p.y+p.vy*dt,30,WORLD-30);
@@ -217,7 +217,7 @@ function endGame(reason){if(!G||G.over)return;
  if(win&&window.burst)try{window.burst(true);}catch(e){}}
 /* ---------- ana döngü ---------- */
 let last=0;
-function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;
+function loop(t){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t-last)/1000||0));last=t;
  if(!G){menuBg(t);return;}
  if(!G.paused&&!G.over){G.time-=dt;if(G.time<=0){G.time=0;endGame();}
   for(const p of G.players){
