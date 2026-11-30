@@ -69,7 +69,7 @@ function attack(p,foes){if(p.cd>0||!isFinite(p.x)||!isFinite(p.y))return;const h
  let best=null,bd=1e9;for(const q of foes){if(!q.alive||q===p)continue;const d=dist(p,q);if(d<bd){bd=d;best=q;}}
  let ore=null,od=1e9;for(const o of G.ores){if(o.hp<=0)continue;const d=dist(p,o)-o.r;if(d<od){od=d;ore=o;}}
  if(h.bolt&&best){p.face=Math.atan2(best.y-p.y,best.x-p.x);p.cd=h.cd/aspd;const bs=h.boltSpd||560;
-  bolts.push({x:p.x,y:p.y,vx:Math.cos(p.face)*bs,vy:Math.sin(p.face)*bs,dmg:dmg*1.15,from:p.id,t:0,r:h.boltR||7,pierce:h.pierce?2:0,chain:!!h.chain,hit:{},c:h.c});sfx('hit');return;}
+  G.bolts.push({x:p.x,y:p.y,vx:Math.cos(p.face)*bs,vy:Math.sin(p.face)*bs,dmg:dmg*1.15,from:p.id,t:0,r:h.boltR||7,pierce:h.pierce?2:0,chain:!!h.chain,hit:{},c:h.c});sfx('hit');return;}
  const reachEnemy=best&&bd<range+34, reachOre=ore&&od<range+ore.r*.4;
  if(!reachEnemy&&!reachOre)return;
  let tx,ty;
