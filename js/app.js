@@ -3226,7 +3226,24 @@ openDaily=function(){
     {q:'Kaptan Marvel hangi güçlere sahiptir?',o:['Foton patlamaları','Buz','Kuantum','Karanlık enerji'],a:0},
     {q:'MS. Marvel\'in güçleri nereden gelir?',o:['Bileklik','Hamster','Kaptan Marvel\'den','Ruh kristali'],a:1},
     {q:'Daredevil hangi duyularını kaybetti?',o:['Görme','İşitme','Tat','Dokunma'],a:0},
-    {q:'Punisher hangi aile üyesini kaybetti?',o:['Karısı','Annesi','Kızı','Oğlu'],a:1}
+    {q:'Punisher hangi aile üyesini kaybetti?',o:['Karısı','Annesi','Kızı','Oğlu'],a:1},
+    {q:'Hangi filmde Avengers ilk kez bir araya geldi?',o:['Iron Man 2','The Avengers','Captain America: The First Avenger','The Incredible Hulk'],a:1},
+    {q:'Hangi Marvel karakteri "Bucky" olarak bilinir?',o:['Bucky Barnes','James Rhodes','Sam Wilson','Steve Rogers'],a:0},
+    {q:'Doctor Strange hangi filmde ilk kez görünür?',o:['Iron Man 2','Thor: The Dark World','Avengers: Infinity War','Doctor Strange'],a:0},
+    {q:'Hangi karakterin gerçek adı "T\'Challa"dır?',o:['Black Panther','Killmonger','Namor','T\'Chaka'],a:0},
+    {q:'Hangi taş Zihin Taşı olarak bilinir?',o:['Kırmızı Taş','Sarı Taş','Mavi Taş','Yeşil Taş'],a:2},
+    {q:'Wanda Maximoff\'un gücü neyle ilgilidir?',o:['Kırmızı büyü','Mavi ateş','Yeşil enerji','Sarı ışın'],a:0},
+    {q:'Hangi filmde Loki ölüp dirilir?',o:['Thor: The Dark World','Avengers: Infinity War','Avengers: Endgame','Thor: Ragnarok'],a:2},
+    {q:'Guardians of the Galaxy\'nin kaptanı kimdir?',o:['Drax','Rocket','Star-Lord','Gamora'],a:2},
+    {q:'Hangi X-Men üyesi "manyetik" güçlere sahiptir?',o:['Magneto','Professor X','Cyclops','Storm'],a:0},
+    {q:'Ant-Man\'in takım arkadaşı Wasp\'in gerçek adı nedir?',o:['Janet van Dyne','Hope van Dyne','Peggy Carter','Sharon Carter'],a:0},
+    {q:'Hangi karakter "Green Goblin" olarak bilinir?',o:['Norman Osborn','Harry Osborn','Otto Octavius','Victor Von Doom'],a:0},
+    {q:'Kaptan Marvel\'in güçleri nereden gelir?',o:['Kree DNA','Radyasyon','Sihir','Kuantum'],a:0},
+    {q:'Hangi filmde Ultron ortaya çıkar?',o:['Avengers: Age of Ultron','Iron Man 3','Avengers: Infinity War','Ant-Man'],a:0},
+    {q:'Thor\'un çekici Mjölnir\'i kim dövdü?',o:['Eitri','Odin','Surtur','Heimdall'],a:0},
+    {q:'Hangi karakterin gerçek adı "Wade Wilson"dır?',o:['Deadpool','Wolverine','Cable','X-23'],a:0},
+    {q:'Black Widow hangi Rus organizasyonundan geliyordu?',o:['KGB','GRU','SVR','FSB'],a:0},
+    {q:'Doctor Octopus\'in silahları nelerdir?',o:['Robot kollar','Mıknatıslar','Işınlar','Zaman makineleri'],a:0}
   ];
   openModal('Günlük şans çarkı');
   swap(`<div class="daily wheelbox">
