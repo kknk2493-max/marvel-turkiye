@@ -3239,7 +3239,7 @@ openDaily=function(){
   const mqb=$('#mqBox'); if(mqb){ const s3=prog(), mqDone=s3.mqD===today(), mqi=Math.floor(Date.now()/864e5)%MQ.length, mqIt=MQ[mqi];
     mqb.innerHTML=`<div style="background:var(--s2);border:3px solid var(--inkc);border-radius:10px;padding:12px 14px"><span class="mono dim" style="font-size:11px;letter-spacing:.15em">🌟 GÜNÜN MARVEL'I</span><b style="display:block;margin:6px 0 10px;font-size:15px;line-height:1.35">${esc(mqIt.q)}</b><div style="display:grid;gap:6px">${mqIt.o.map((o,i)=>`<button class="opt" data-mq="${i}" type="button" ${mqDone?'disabled':''} style="text-align:left;padding:9px 12px;font-size:13px;justify-content:flex-start">${esc(o)}</button>`).join('')}</div><div id="mqFb" class="dim" style="margin-top:8px;font-size:12px">${mqDone?'Bugünkü soruyu cevapladın — yarın yeni soru!':'Doğru cevap: +60 coin +40 XP'}</div></div>`;
     $$('[data-mq]',mqb).forEach(b=>b.onclick=()=>{ if(mqDone||b.disabled) return; const ok=+b.dataset.mq===mqIt.a, fb=$('#mqFb');
-      if(ok){ const s4=prog(); s4.mqD=today(); saveProg(s4); setCoins((coins()||0)+60); addXP(40); fb.innerHTML='<b style="color:var(--gold)">Doğru! +60 coin +40 XP</b>'; SFX.play('win'); burst&&burst(); $$('[data-mq]',mqb).forEach(x=>x.disabled=true); }
+      if(ok){ const s4=prog(); s4.mqD=today(); saveProg(s4); setCoins((prog().coins||0)+60); addXP(40); fb.innerHTML='<b style="color:var(--gold)">Doğru! +60 coin +40 XP</b>'; SFX.play('win'); burst&&burst(); $$('[data-mq]',mqb).forEach(x=>x.disabled=true); }
       else { fb.innerHTML='<span style="color:var(--red)">Yanlış — bir dahaki sefere!</span>'; b.style.opacity=.45; b.disabled=true; SFX.play('wrong'); } }); }
   if(!can){ const cd=$('#whubT'); if(cd){ const tick=()=>{ const n=new Date(); n.setHours(24,0,0,0); let ms=n-Date.now(); if(ms<0)ms=0; const h=String(Math.floor(ms/36e5)).padStart(2,'0'),mm=String(Math.floor(ms%36e5/6e4)).padStart(2,'0'),ss=String(Math.floor(ms%6e4/1e3)).padStart(2,'0'); cd.textContent=h+':'+mm+':'+ss; }; tick(); const iv=setInterval(tick,1000); setTimeout(()=>clearInterval(iv),864e5); } }
   const b=$('#spin'); if(!b||!can) return;
@@ -3644,13 +3644,13 @@ if(G&&!reduce&&MTSET.intro!==false){
   const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const nl2br=t=>esc(t||'').replace(/\n/g,'<br>');
-  function ago(d){ if(!d) return 'şimdi'; const s=(Date.now()-d)/1000;
+  function ago(d){ if(!d) return 'şimdi'; const dt=d instanceof Date?d:new Date(d); const t2=isNaN(+dt)?Date.now():+dt; const s=(Date.now()-t2)/1000;
     if(s<60) return 'az önce'; if(s<3600) return Math.floor(s/60)+' dk önce'; if(s<86400) return Math.floor(s/3600)+' saat önce';
-    if(s<7*86400) return Math.floor(s/86400)+' gün önce'; return d.toLocaleDateString('tr-TR'); }
-  function until(d){ const ms=d-Date.now(); const t=d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+    if(s<7*86400) return Math.floor(s/86400)+' gün önce'; return isNaN(+dt)?'':dt.toLocaleDateString('tr-TR'); }
+  function until(d){ const dt=d instanceof Date?d:new Date(d); if(isNaN(+dt)) return ['','']; const ms=+dt-Date.now(); const t=dt.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
     if(ms<-3*3600e3) return ['Bitti','']; if(ms<0) return ['Şu an devam ediyor','soon'];
     const today=dkey(new Date()), tom=dkey(new Date(Date.now()+864e5));
-    if(dkey(d)===today) return ['Bugün '+t,'soon']; if(dkey(d)===tom) return ['Yarın '+t,'soon'];
+    if(dkey(dt)===today) return ['Bugün '+t,'soon']; if(dkey(dt)===tom) return ['Yarın '+t,'soon'];
     const g=Math.ceil(ms/864e5); return [g+' gün sonra · '+t,'']; }
 
   /* ---- ana sayfaya bölüm ---- */
