@@ -4085,7 +4085,7 @@ function pickHeroes(){ const r=freshFirst(HEROES,h=>h.ad,'mt_seenh').slice(0,3);
   .champs{display:grid;gap:8px}
   .champs div{display:flex;align-items:center;gap:10px}
   .champs b{flex:1}
-  @media (max-width:600px){.brand .bt{display:none}.hright{gap:6px!important}.hbtn{width:34px!important;height:34px!important;font-size:16px!important}}
+  @media (max-width:600px){.brand .btxt{display:none}.hright{gap:6px!important}.hbtn{width:34px!important;height:34px!important;font-size:16px!important}}
   @media (max-width:430px){#chipBtn .cn{display:none}}
 `;
   document.head.appendChild(st);
