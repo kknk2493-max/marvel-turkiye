@@ -7,10 +7,14 @@ const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>(a+Math.random()*(b-a+1))|0, c
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const HUES=['#FF3B4E','#4da3ff','#39d98a','#ff6bd6','#FFB627','#7C6CFF'];
 const HEROES={
- im:{n:'Iron Man',em:'🦾',c:'#FF3B4E',spd:1.05,dmg:1.0,range:190,arc:0.5,cd:0.42,bolt:true,perk:'Lazer'},
- cap:{n:'Kaptan Amerika',em:'🛡️',c:'#4da3ff',spd:1.0,dmg:1.15,range:80,arc:1.5,cd:0.55,knock:1,perk:'Geniş kalkan'},
- wol:{n:'Wolverine',em:'🐺',c:'#39d98a',spd:1.15,dmg:0.9,range:75,arc:1.1,cd:0.34,lifesteal:0.12,perk:'Can çalma'},
- spd:{n:'Spider-Man',em:'🕷️',c:'#ff6bd6',spd:1.12,dmg:0.85,range:85,arc:1.0,cd:0.45,slow:0.5,perk:'Ağ yavaşlatma'},
+ aci:{n:'Acemi',em:'🥊',c:'#b8b3c7',spd:.9,dmg:.7,range:70,arc:1.2,cd:.6,hp:0,tier:0,perk:'Zayıf ama cesur'},
+ cap:{n:'Kaptan Amerika',em:'🛡️',c:'#4da3ff',spd:1.0,dmg:1.0,range:82,arc:1.5,cd:.55,knock:1,hp:10,tier:1,perk:'Geniş kalkan'},
+ spd:{n:'Spider-Man',em:'🕷️',c:'#ff6bd6',spd:1.12,dmg:.85,range:85,arc:1.0,cd:.45,slow:.5,hp:10,tier:1,perk:'Ağ yavaşlatma'},
+ wol:{n:'Wolverine',em:'🐺',c:'#39d98a',spd:1.15,dmg:.95,range:75,arc:1.1,cd:.34,lifesteal:.12,hp:20,tier:2,perk:'Can çalma'},
+ im:{n:'Iron Man',em:'🦾',c:'#FF3B4E',spd:1.05,dmg:1.05,range:195,arc:.5,cd:.42,bolt:true,hp:10,tier:2,perk:'Lazer'},
+ thor:{n:'Thor',em:'🔨',c:'#7C6CFF',spd:.95,dmg:1.3,range:95,arc:1.7,cd:.7,knock:1,hp:30,tier:2,perk:'Gök gürültüsü'},
+ hulk:{n:'Hulk',em:'💚',c:'#2fbf4a',spd:.8,dmg:1.8,range:85,arc:1.4,cd:.8,hp:60,tier:3,perk:'Canavar güç'},
+ doc:{n:'Doctor Strange',em:'🔮',c:'#ff9f1c',spd:1.0,dmg:1.1,range:215,arc:.45,cd:.5,bolt:true,hp:20,tier:3,perk:'Büyülü mermi'},
 };
 const UPGRADES=[
  {id:'dmg',em:'⚔️',n:'Hasar +%18',d:'Saldırı gücü artar'},
@@ -29,7 +33,8 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 function sfx(k){try{const AC=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);const m={hit:[180,.07,'square',.12],mine:[320,.09,'triangle',.15],lvl:[520,.18,'sine',.2],die:[90,.5,'sawtooth',.2],win:[660,.4,'sine',.25]}[k]||[440,.1,'sine',.1];o.type=m[2];o.frequency.value=m[0];g.gain.setValueAtTime(m[3],AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+m[1]);o.start();o.stop(AC.currentTime+m[1]);}catch(e){}}
 /* ---------- oyun durumu ---------- */
 let G=null, cam={x:0,y:0}, parts=[], floats=[], net=null, myId='me', host=false, snapT=0;
-function mkPlayer(id,name,hero,x,y,isBot){const h=HEROES[hero]||HEROES.im;return{id,name,hero,x,y,vx:0,vy:0,hp:100,maxHp:100,lvl:1,xp:0,xpN:60,kills:0,score:0,alive:true,face:0,cd:0,mineT:0,bot:isBot||false,col:HUES[(id.length*7+id.charCodeAt(0))%HUES.length],em:h.em,upg:{},ifr:0,hurt:0,inp:{x:0,y:0,atk:false}};}
+function recalc(p){const h=HEROES[p.hero]||HEROES.aci;p.maxHp=100+(h.hp||0)+(p.upg.hp||0)*30;if(p.hp>p.maxHp)p.hp=p.maxHp;}
+function mkPlayer(id,name,hero,x,y,isBot){const h=HEROES[hero]||HEROES.aci;return{id,name,hero,x,y,vx:0,vy:0,hp:100+(h.hp||0),maxHp:100+(h.hp||0),lvl:1,xp:0,xpN:60,kills:0,score:0,alive:true,face:0,cd:0,mineT:0,bot:isBot||false,col:HUES[(id.length*7+id.charCodeAt(0))%HUES.length],em:h.em,upg:{},ifr:0,hurt:0,inp:{x:0,y:0,atk:false}};}
 function genWorld(){const ores=[];for(let i=0;i<42;i++){let x,y,ok=0;while(ok++<30){x=rnd(120,WORLD-120);y=rnd(120,WORLD-120);if(Math.hypot(x-WORLD/2,y-WORLD/2)>380)break;}const t=i===0?'core':'rock';ores.push({x,y,r:t==='core'?72:ri(14,22),hp:t==='core'?900:ri(30,70),maxHp:t==='core'?900:70,type:t,taken:{}});}return ores;}
 function xpNeed(l){return 40+l*35;}
 /* ---------- giriş ---------- */
@@ -48,7 +53,7 @@ function readInput(p){const k=keys;let x=(k['d']||k['arrowright']?1:0)-(k['a']||
  if(joy.on){x+=joy.dx;y+=joy.dy;}const m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}p.inp.x=x;p.inp.y=y;p.inp.atk=atkHold;}
 /* ---------- savaş & maden ---------- */
 function damage(t,d,from){if(!t.alive)return;t.hp-=d;t.hurt=.18;burst(t.x,t.y,t.col,6);if(t.hp<=0){t.hp=0;t.alive=false;t.deaths=(t.deaths||0)+1;if(from&&from.alive){from.kills++;from.score+=50;sfx('die');floats.push({x:t.x,y:t.y-30,t:'☠',c:'#ff5b6e',l:1});}else floats.push({x:t.x,y:t.y-30,t:'☠',c:'#ff5b6e',l:1});}}
-function attack(p,foes){if(p.cd>0)return;const h=HEROES[p.hero]||HEROES.im,aspd=1+p.upg.aspd*0.15,range=h.range*(1+p.upg.mag*0.12),dmg=(12+h.dmg*6)*(1+p.upg.dmg*0.18);
+function attack(p,foes){if(p.cd>0)return;const h=HEROES[p.hero]||HEROES.aci,aspd=1+p.upg.aspd*0.15,range=h.range*(1+p.upg.mag*0.12),dmg=(12+h.dmg*6)*(1+p.upg.dmg*0.18);
  let best=null,bd=1e9;for(const q of foes){if(!q.alive||q===p)continue;const d=dist(p,q);if(d<bd){bd=d;best=q;}}
  let ore=null,od=1e9;for(const o of G.ores){if(o.hp<=0)continue;const d=dist(p,o)-o.r;if(d<od){od=d;ore=o;}}
  if(h.bolt&&best){p.face=Math.atan2(best.y-p.y,best.x-p.x);p.cd=h.cd/aspd;bolts.push({x:p.x,y:p.y,vx:Math.cos(p.face)*560,vy:Math.sin(p.face)*560,dmg:dmg*1.15,from:p.id,t:0});sfx('hit');return;}
@@ -67,8 +72,8 @@ function hitOre(o,dmg,p){o.hp-=dmg;burst(o.x+rnd(-o.r,o.r)*.5,o.y+rnd(-o.r,o.r)*
  if(o.hp<=0){const big=o.type==='core';const xp=big?60:ri(8,18),sh=big?25:ri(1,4);
   for(let i=0;i<(big?14:5);i++)G.orbs.push({x:o.x+rnd(-o.r,o.r),y:o.y+rnd(-o.r,o.r),v:big?xp/14:xp/5});
   o.respawn=big?20:ri(8,15);floats.push({x:o.x,y:o.y-20,t:'+'+(big?'BÜYÜK MADEN!':'maden'),c:big?'#FFD34D':'#c9a06a',l:1.4});sfx('mine');burst(o.x,o.y,'#FFD34D',big?30:10);}}
-function updatePlayer(p,dt){if(!p.alive)return;const h=HEROES[p.hero]||HEROES.im;
- const spd=(150*h.spd)*(1+p.upg.spd*0.10);p.vx=lerp(p.vx,p.inp.x*spd,0.2);p.vy=lerp(p.vy,p.inp.y*spd,0.2);
+function updatePlayer(p,dt){if(!p.alive)return;const h=HEROES[p.hero]||HEROES.aci;
+ recalc(p);const spd=(150*h.spd)*(1+p.upg.spd*0.10);p.vx=lerp(p.vx,p.inp.x*spd,0.2);p.vy=lerp(p.vy,p.inp.y*spd,0.2);
  p.x=clamp(p.x+p.vx*dt,30,WORLD-30);p.y=clamp(p.y+p.vy*dt,30,WORLD-30);
  if(Math.hypot(p.vx,p.vy)>20)p.face=Math.atan2(p.vy,p.vx);
  p.cd=Math.max(0,p.cd-dt);p.ifr=Math.max(0,p.ifr-dt);p.hurt=Math.max(0,p.hurt-dt);
@@ -80,7 +85,14 @@ function updatePlayer(p,dt){if(!p.alive)return;const h=HEROES[p.hero]||HEROES.im
  if(p.pendingLv&&p.id!==myId){p.autoT=(p.autoT||0)+dt;if(p.autoT>0.9){p.autoT=0;const o=UPGRADES[ri(0,UPGRADES.length-1)];p.upg[o.id]=(p.upg[o.id]||0)+1;p.pendingLv--;if(p.pendingLv<=0){p.pendingLv=0;G.paused=false;}}}
  p.score=p.kills*50+p.lvl*100+Math.floor(p.mined||0);
 }
-function levelUp(p){p.pendingLv=(p.pendingLv||0)+1;if(!G.paused)openUpg();}
+function levelUp(p){p.pendingLv=(p.pendingLv||0)+1;
+ if(p.id===myId){if(p.lvl%10===0){G.paused=true;heroPick(p);}else if(!G.paused)openUpg();}}
+function heroPick(p){const maxT=Math.min(3,p.lvl/10|0);
+ const list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT);
+ ui.innerHTML=`<div class="panel" style="max-width:540px"><h1>SEVİYE <em>${p.lvl}</em></h1><p>Kahramanını seç — her 10 levelde bir değiştirebilirsin</p>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${list.map(([id,h])=>`<div class="upg hero-pick ${p.hero===id?'on':''}" data-hh="${id}"><div class="em">${h.em}</div><b>${h.n}</b><small>${h.perk}</small></div>`).join('')}</div></div>`;
+ $$('.hero-pick').forEach(el=>el.onclick=()=>{const h=HEROES[el.dataset.hh];p.hero=el.dataset.hh;p.em=h.em;p.col=h.c;recalc(p);p.hp=p.maxHp;sfx('lvl');
+  const nm=$('#hName');if(nm)nm.textContent=p.name+' · '+h.n;p.pendingLv--;ui.innerHTML='';G.paused=false;if(p.pendingLv>0)openUpg();});}
 function openUpg(){const p=me();if(!p||!p.pendingLv)return;G.paused=true;showUpg(p);}
 function showUpg(p){const opts=[...UPGRADES].sort(()=>Math.random()-.5).slice(0,3);
  ui.innerHTML=`<div class="panel" style="max-width:440px"><h1>LEVEL <em>${p.lvl}</em></h1><p>Güç seç — ${p.pendingLv} hak</p><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">${opts.map(o=>`<div class="upg" data-u="${o.id}"><div class="em">${o.em}</div><b>${o.n}</b><small>${o.d}</small></div>`).join('')}</div></div>`;
@@ -102,9 +114,9 @@ function botThink(b,dt){if(!b.alive)return;const foes=G.players.filter(q=>q.aliv
 function me(){return G.players.find(p=>p.id===myId);}
 function newGame(mode,cfg){G={mode,players:[],ores:genWorld(),orbs:[],bolts:[],time:mode==='solo'?180:180,paused:false,over:false,started:performance.now()};
  const names=mode==='solo'?['SEN',...['Kaptan','Wolverine','Spider','Iron','Drax','Gamora','Loki','Hela'].slice(0,3)]:null;
- const meP=mkPlayer(myId,(window.__arenaName||'Oyuncu'),cfg.hero||'im',WORLD/2+rnd(-200,200),WORLD/2+rnd(-200,200),false);
+ const meP=mkPlayer(myId,(window.__arenaName||'Oyuncu'),'aci',WORLD/2+rnd(-200,200),WORLD/2+rnd(-200,200),false);
  G.players.push(meP);
- if(mode==='solo'){const bots=[...Object.keys(HEROES)].filter(h=>h!==(cfg.hero||'im')).sort(()=>Math.random()-.5).slice(0,3);
+ if(mode==='solo'){const bots=Object.keys(HEROES).sort(()=>Math.random()-.5).slice(0,3);
   bots.forEach((h,i)=>{const a=i/3*TAU+Math.random();G.players.push(mkPlayer('bot'+i,['Bot Kaptan','Bot Kurt','Bot Örümcek','Bot Iron'][i],h,WORLD/2+Math.cos(a)*rnd(300,600),WORLD/2+Math.sin(a)*rnd(300,600),true));});}
  $('#hName').textContent=meP.name+' · '+HEROES[meP.hero].n;$('#hud').hidden=false;$('#atkBtn').style.display='block';
  ui.innerHTML='';document.title='MARVEL.IO — oynanıyor';}
@@ -154,7 +166,7 @@ function draw(){ctx.fillStyle='#0d0b16';ctx.fillRect(0,0,W,H);ctx.save();ctx.tra
  // xp topları
  for(const o of G.orbs){ctx.beginPath();ctx.arc(o.x,o.y,5,0,TAU);ctx.fillStyle='#7CFC9A';ctx.fill();}
  // oyuncular
- for(const p of G.players){if(!p.alive)continue;const h=HEROES[p.hero]||HEROES.im;
+ for(const p of G.players){if(!p.alive)continue;const h=HEROES[p.hero]||HEROES.aci;
   ctx.beginPath();ctx.arc(p.x,p.y,16,0,TAU);ctx.fillStyle=p.hurt>0?'#fff':p.col;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#07060b';ctx.stroke();
   ctx.fillStyle='#fff';ctx.font='18px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.em,p.x,p.y+1);
   ctx.fillStyle='#07060b';ctx.font='bold 10px monospace';ctx.fillText('Lv'+p.lvl,p.x,p.y-24);ctx.textBaseline='alphabetic';
@@ -170,18 +182,16 @@ function hud(){const p=me();if(!p)return;$('#hHp').style.width=(p.hp/p.maxHp*100
  $('#hTime').textContent=Math.floor(G.time/60)+':'+String(Math.floor(G.time%60)).padStart(2,'0');
  $('#hScore').textContent=p.score;$('#hLvl').textContent='Lv'+p.lvl;$('#hKills').textContent=p.kills;$('#hInfo').textContent='Lv '+p.lvl+' · '+p.xp+'/'+p.xpN;}
 /* ---------- menü & modlar ---------- */
-let selHero='im', menuMode='main';
+let menuMode='main';
 function buildMenu(){
- ui.innerHTML=`<div class="panel"><h1>MARVEL<em>.IO</em></h1><p>Madenleri kır, level atla, rakiplerini avla. Son ayakta kalan şampiyon!</p>
- ${menuMode==='main'?`<div class="heroes">${Object.entries(HEROES).map(([id,h])=>`<div class="hero ${selHero===id?'on':''}" data-h="${id}"><div class="em">${h.em}</div><b>${h.n}</b><small>${h.perk}</small></div>`).join('')}</div>
- <div class="modes"><button class="big" id="mSolo">🎮 TEK BAŞINA OYNA</button><button class="big ghost" id="mOnline">🌐 ONLINE ODA KUR</button><button class="big ghost" id="mJoin">🔑 ODAYA KATIL</button></div>
+ ui.innerHTML=`<div class="panel"><h1>MARVEL<em>.IO</em></h1><p>Madenleri kır, level atla, rakiplerini avla. Her 10 levelde bir kahraman değiştirirsin — Acemi'den Hulk'a kadar!</p>
+ ${menuMode==='main'?`<div class="modes"><button class="big" id="mSolo">🎮 TEK BAŞINA OYNA</button><button class="big ghost" id="mOnline">🌐 ONLINE ODA KUR</button><button class="big ghost" id="mJoin">🔑 ODAYA KATIL</button></div>
  <p class="dim">WASD hareket · SPACE saldır · Mobilde sanal joystick</p>`:
  menuMode==='online'?`<div class="row"><input class="code" id="rmCode" maxlength="5" placeholder="KOD"></div><div class="modes"><button class="big" id="mCreate">ODA KUR</button><button class="big ghost" id="mBack">GERİ</button></div><p class="dim">2-4 oyuncu · oda kodunu paylaş</p>`:
  `<div class="row"><input class="code" id="jmCode" maxlength="5" placeholder="KOD"></div><div class="modes"><button class="big" id="mGo">KATIL</button><button class="big ghost" id="mBack">GERİ</button></div>`}
  </div>`;
- $$('.hero').forEach(el=>el.onclick=()=>{selHero=el.dataset.h;sfx('hit');buildMenu();});
  const b=id=>{const e=document.getElementById(id);e&&(e.onclick=()=>{sfx('hit');
-  if(id==='mSolo'){newGame('solo',{hero:selHero});startLoop();}
+  if(id==='mSolo'){newGame('solo',{});startLoop();}
   else if(id==='mCreate')createRoom();
   else if(id==='mGo')joinRoom();
   else{menuMode=id==='mOnline'?'online':'main';buildMenu();}});};
@@ -198,15 +208,15 @@ function createRoom(){try{const code=mkCode();net={peer:new Peer('mtarena-'+code
   net.peer.on('connection',c=>{c.on('open',()=>{net.conns[c.peer]=c;c.on('data',d=>onData(c.peer,d));});});});}catch(e){toast('PeerJS yüklenemedi');}}
 function joinRoom(){const code=($('#jmCode')||{}).value?.trim().toUpperCase();if(!code||code.length<4)return;try{
  net={peer:new Peer(),code,isHost:false,players:{},conns:{}};
- net.peer.on('open',()=>{const c=net.peer.connect('mtarena-'+code);net.hostConn=c;c.on('open',()=>{c.send({t:'hi',name:window.__arenaName||'Oyuncu',hero:selHero});c.on('data',d=>onData(c.peer,d));});});
+ net.peer.on('open',()=>{const c=net.peer.connect('mtarena-'+code);net.hostConn=c;c.on('open',()=>{c.send({t:'hi',name:window.__arenaName||'Oyuncu',hero:Object.keys(HEROES)[ri(0,7)]});c.on('data',d=>onData(c.peer,d));});});
  net.peer.on('connection',()=>{});ui.innerHTML=`<div class="panel"><h1>BAĞLANIYOR…</h1><p class="dim">Oda kodu: ${code}</p></div>`;}catch(e){toast('Bağlantı hatası');}}
 function onData(pid,d){if(!net)return;
  if(d.t==='hi'){net.players[pid]=d;const n=document.getElementById('lobbyN');if(n)n.textContent=(Object.keys(net.players).length+1)+'/4 oyuncu';if(net.isHost){for(const c of Object.values(net.conns))try{c.send({t:'lobby',n:Object.keys(net.players).length+1});}catch(e){}}}
  if(d.t==='in'){net.in=net.in||{};net.in[pid]=d;}
  if(d.t==='snap'&&!net.isHost)applySnap(d);
- if(d.t==='start'&&!net.isHost){net.isHost=false;host=false;myId=net.peer.id;newGame('online',{hero:selHero});G.net=net;ui.innerHTML='';$('#hud').hidden=false;$('#atkBtn').style.display='block';if(!started)startLoop();}
+ if(d.t==='start'&&!net.isHost){net.isHost=false;host=false;myId=net.peer.id;newGame('online',{});G.net=net;ui.innerHTML='';$('#hud').hidden=false;$('#atkBtn').style.display='block';if(!started)startLoop();}
  if(d.t==='end')endGame();}
-function startOnline(){if(!net)return;host=true;myId=net.peer.id;newGame('online',{hero:selHero});G.net=net;
+function startOnline(){if(!net)return;host=true;myId=net.peer.id;newGame('online',{});G.net=net;
  for(const [pid,pl] of Object.entries(net.players||{})){const p=mkPlayer(pid,pl.name||'Oyuncu',pl.hero||'im',WORLD/2+rnd(-300,300),WORLD/2+rnd(-300,300),false);p.remote=true;G.players.push(p);}
  if(net.isHost)for(const c of Object.values(net.conns))try{c.send({t:'start'});}catch(e){}
  ui.innerHTML='';$('#hud').hidden=false;$('#atkBtn').style.display='block';last=performance.now();if(!started)startLoop();}
