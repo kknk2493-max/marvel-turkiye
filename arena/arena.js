@@ -44,7 +44,7 @@ function sfx(k){const M={hit:()=>{tone(200,.06,'square',.10);tone(90,.08,'sawtoo
 /* ---------- oyun durumu ---------- */
 let G=null, cam={x:0,y:0}, parts=[], floats=[], swings=[], net=null, myId='me', host=false, snapT=0,dashBuf=false;
 function recalc(p){const h=HEROES[p.hero]||HEROES.aci;p.maxHp=100+(h.hp||0)+(p.upg.hp||0)*30;if(p.hp>p.maxHp)p.hp=p.maxHp;}
-function mkPlayer(id,name,hero,x,y,isBot){const h=HEROES[hero]||HEROES.aci;return{id,name,hero,x,y,vx:0,vy:0,hp:100+(h.hp||0),maxHp:100+(h.hp||0),lvl:1,xp:0,xpN:60,kills:0,score:0,alive:true,face:0,cd:0,mineT:0,bot:isBot||false,col:HUES[(id.length*7+id.charCodeAt(0))%HUES.length],team:-1,em:h.em,upg:{},ifr:0,hurt:0,prot:5,dashT:0,dashCd:0,inp:{x:0,y:0,atk:false}};}
+function mkPlayer(id,name,hero,x,y,isBot){const h=HEROES[hero]||HEROES.aci;return{id,name,hero,x,y,vx:0,vy:0,hp:100+(h.hp||0),maxHp:100+(h.hp||0),lvl:1,xp:0,xpN:60,kills:0,score:0,alive:true,face:0,cd:0,mineT:0,bot:isBot||false,col:HUES[(id.length*7+id.charCodeAt(0))%HUES.length],team:-1,em:h.em,upg:{},ifr:0,hurt:0,prot:8,dashT:0,dashCd:0,inp:{x:0,y:0,atk:false}};}
 /* deterministik dünya — host ile client aynı haritayı görür */
 function genWorld(seed){let s=(seed>>>0)||12345;const R=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
  const rr=(a,b)=>a+R()*(b-a),ri2=(a,b)=>(a+R()*(b-a+1))|0;
@@ -137,7 +137,7 @@ function updatePlayer(p,dt){if(!p.alive)return;const h=HEROES[p.hero]||HEROES.ac
  if(Math.hypot(p.vx,p.vy)>20)p.face=Math.atan2(p.vy,p.vx);
  p.cd=Math.max(0,p.cd-dt);p.ifr=Math.max(0,p.ifr-dt);p.hurt=Math.max(0,p.hurt-dt);p.prot=Math.max(0,p.prot-dt);
  if(p.inp.atk)attack(p,G.players);
- if(p.upg.regen)p.hp=Math.min(p.maxHp,p.hp+p.upg.regen*8*dt);
+ if(p.upg.regen)p.hp=Math.min(p.maxHp,p.hp+p.upg.regen*8*dt);else if(p.hurt<=0)p.hp=Math.min(p.maxHp,p.hp+1.6*dt);
  p.magnet=90*(1+(p.upg.mag||0)*0.5);
  // xp yetmediğinde lvl atlama
  if(p.xp>=p.xpN){p.xp-=p.xpN;p.lvl++;p.xpN=xpNeed(p.lvl);p.score+=p.lvl*25;levelUp(p);}
@@ -166,7 +166,7 @@ function botThink(b,dt){if(!b.alive)return;
  const foes=G.players.filter(q=>q.alive&&q!==b&&(!G.teams||q.team!==b.team));
  let tgt=null,bd=1e9;for(const q of foes){if(!isFinite(q.x)||!isFinite(q.y))continue;const d=dist(b,q);if(d<bd){bd=d;tgt=q;}}
  const lowHp=b.hp<b.maxHp*.3;
- const aggro=(tgt&&(bd<190||(lowHp&&bd<380)))&&(!tgt||(b.lvl+1>=tgt.lvl||Math.random()<.45));
+ const aggro=(tgt&&(bd<190||(lowHp&&bd<380)))&&(!tgt||(b.lvl+1>=tgt.lvl||Math.random()<.3))&&(tgt.lvl>b.lvl-7||Math.random()<.18);
  if(tgt&&aggro){ // savaş
    const want=lowHp?Math.atan2(b.y-tgt.y,b.x-tgt.x):Math.atan2(tgt.y-b.y,tgt.x-b.x);
    b.inp.x=Math.cos(want);b.inp.y=Math.sin(want);b.inp.atk=bd<110;
@@ -238,7 +238,8 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t
    if(G.teams)reason=alive<=1&&G.players.length>1?'win':null;
    else reason=alive<=1&&G.players.length>1?'win':null;
    if(mp&&!mp.alive&&!G.spectating){G.spectating=true;
-    ui.innerHTML=`<div class="panel"><h1>ELENDİN</h1><p class="dim">${G.teams?'Takımın için izliyorsun — süre dolunca en az ölen takım kazanır':'İzliyorsun — süre dolunca sonuçlanır'}</p></div>`;}
+    const src=mp.lastDmg&&mp.lastDmg.n?mp.lastDmg.n:(mp.lastDmg?'Harita tehlikesi':'Bilinmiyor');
+    ui.innerHTML=`<div class="panel"><h1>ELENDİN</h1><p class="dim">Son darbe: <b style="color:#ff9f9f">${esc(src)}</b></p><p class="dim">${G.teams?'Takımın için izliyorsun — süre dolunca en az ölen takım kazanır':'İzliyorsun — süre dolunca sonuçlanır'}</p></div>`;}
    if(reason){G.endT=(G.endT||0)+dt;if(G.endT>1.2)endGame(reason);}else G.endT=0;}
   // toplar
   for(const o of G.orbs){for(const p of G.players){if(p.alive&&p.magnet&&dist(o,p)<p.magnet){o.x+=(p.x-o.x)*dt*8;o.y+=(p.y-o.y)*dt*8;if(dist(o,p)<22){p.xp+=o.v;p.mined=(p.mined||0)+o.v;qAdd(p,'xp',o.v);G.orbs.splice(G.orbs.indexOf(o),1);break;}}}}
