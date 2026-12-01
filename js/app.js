@@ -5,8 +5,9 @@
   const W=function(id,opt){ if(id&&typeof id==='object'){ opt=id; id=undefined; } const o=Object.assign({},ICE,opt||{}); return new P(id,o); };
   W.prototype=P.prototype; W.__mt=1; try{ window.Peer=W; }catch(e){} })();
 window.__scoreUp=(d,v,S,W,periods)=>{ const inc=firebase.firestore.FieldValue.increment, f=(cur,x)=>x>=0?inc(x):Math.max(0,(cur||0)+x); const up={points:f(d.points,v)};
-  if(periods){ if(!d.season||d.season===S||(d.season&&d.season>S)){ if(v>=0) up.sp=f(d.sp,v); } else { up.season=S; up.sp=Math.max(0,v); if(d.season) up.lastSeason={id:d.season,sp:d.sp||0}; }
-    if(!d.wk||d.wk===W||(d.wk&&d.wk>W)){ if(v>=0) up.wp=f(d.wp,v); } else { up.wk=W; up.wp=Math.max(0,v); if(d.wk) up.lastWeek={id:d.wk,wp:d.wp||0}; } } return up; };
+  if(periods){ up.season=S;up.wk=W;
+    if(!d.season||d.season===S||(d.season&&d.season>S)){ if(v>=0) up.sp=f(d.sp,v); } else { up.sp=Math.max(0,v); if(d.season) up.lastSeason={id:d.season,sp:d.sp||0}; }
+    if(!d.wk||d.wk===W||(d.wk&&d.wk>W)){ if(v>=0) up.wp=f(d.wp,v); } else { up.wp=Math.max(0,v); if(d.wk) up.lastWeek={id:d.wk,wp:d.wp||0}; } } return up; };
 const ASSETS={sfx:'audio/sfx.mp3',music:'audio/music.mp3'}; const fetchBuf=u=>fetch(u).then(r=>{ if(!r.ok) throw new Error('ses yüklenemedi'); return r.arrayBuffer(); });
 const G=window.gsap, ST=window.ScrollTrigger; if(G&&ST) G.registerPlugin(ST);
 const MTSET=(()=>{ try{ return JSON.parse(localStorage.getItem('mt_set')||'{}')||{}; }catch(e){ return {}; } })(); // kullanıcı ayarları (Ayarlar penceresi)
@@ -4383,8 +4384,8 @@ function pickHeroes(){ const r=freshFirst(HEROES,h=>h.ad,'mt_seenh').slice(0,3);
     $$('button',t).forEach(b=>b.onclick=()=>{ lbMode=b.dataset.m; $$('button',t).forEach(x=>x.classList.toggle('on',x===b)); SFX.play('click'); renderBoards(); }); }
   const _gb=getBoard;
   getBoard=async function(){ if(lbMode!=='week'||!FB.ready) return _gb();
-    try{ const q=await FB.db.collection('users').orderBy('wp','desc').limit(window.__lbN||20).get(); const me=FB.user&&FB.user.uid;
-      return q.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.wk===WK.id).map(x=>({username:x.name,display:x.name,avatar:x.avatar,frame:x.frame||null,nc:x.nameColor||null,uid:x.id,points:x.wp||0,me:x.id===me,seen:x.seen||null,doing:x.doing||null,hide:!!x.hideOnline})); }
+    try{ const q=await FB.db.collection('users').where('wk','==',WK.id).get(); const me=FB.user&&FB.user.uid;
+      return q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.wp||0)-(a.wp||0)).slice(0,window.__lbN||20).map(x=>({username:x.name,display:x.name,avatar:x.avatar,frame:x.frame||null,nc:x.nameColor||null,uid:x.id,points:x.wp||0,me:x.id===me,seen:x.seen||null,doing:x.doing||null,hide:!!x.hideOnline})); }
     catch(e){ return _gb(); } };
   window.wkTag=(r,i)=>{ if(wkWinner&&r.display===wkWinner.name) return '<span class="role">⭐ Haftanın Marvel\'ı</span>'; return i===0?`<span class="role">${lbMode==='week'?'Lider':'Lider'}</span>`:''; };
   const _rb=renderBoards; renderBoards=async function(){ await _rb(); const s=$('#lbSub'); if(s&&FB.ready&&lbMode==='week') s.textContent='Bu haftanın sıralaması. Pazar 00:00\'da kapanır, birinci "Haftanın Marvel\'ı" olur. Yeni hafta Pazar başlar, puanlar sıfırlanır.'; };
