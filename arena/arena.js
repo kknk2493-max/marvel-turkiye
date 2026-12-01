@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const ui=$('#ui'), cv=$('#cv'), ctx=cv.getContext('2d');
 let WORLD=3600, TAU=Math.PI*2;
-const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>(a+Math.random()*(b-a+1))|0, clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), pr=p=>15+Math.min(13,(p.lvl||1)*.7);
+const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>(a+Math.random()*(b-a+1))|0, clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), pr=p=>16+Math.min(24,(p.lvl||1)*.9);
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const HUES=['#FF3B4E','#4da3ff','#39d98a','#ff6bd6','#FFB627','#7C6CFF'];
 const HEROES={
@@ -45,8 +45,6 @@ const UPGRADES=[
  {id:'hp',em:'❤️',n:'Can +30',d:'Maksimum can artar ve iyileşir',br:'h'},
  {id:'aspd',em:'⚡',n:'Saldırı hızı +%15',d:'Daha sık vurursun',br:'a'},
  {id:'mag',em:'🧲',n:'Mıknatıs +%50',d:'Madenleri uzaktan çekersin',br:'u'},
- {id:'regen',em:'💚',n:'Yenilenme +',d:'Saniyede can geri kazan',br:'h'},
- {id:'crit',em:'💥',n:'Kritik Şans +%12',d:'Vuruşların kritik olabilir',br:'a'},
 ];
 /* ---------- yardımcılar ---------- */
 let W=0,H=0,DPR=1;
@@ -169,11 +167,13 @@ function updatePlayer(p,dt){if(!p.alive)return;const h=HEROES[p.hero]||HEROES.ac
 }
 function levelUp(p){p.pendingLv=(p.pendingLv||0)+1;
  if(p.id===myId){if(p.lvl===3||p.lvl%10===0){G.paused=true;heroPick(p);}else if(!G.paused)openUpg();}}
-function heroPick(p){const maxT=p.lvl===3?1:Math.min(5,p.lvl/10|0);
- const list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT);
- ui.innerHTML=`<div class="panel" style="max-width:540px"><h1>SEVİYE <em>${p.lvl}</em></h1><p>Kahramanını seç — her 10 levelde bir değiştirebilirsin</p>
- <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${list.map(([id,h])=>`<div class="upg hero-pick ${p.hero===id?'on':''}" data-hh="${id}"><div class="em">${h.em}</div><b>${h.n}</b><small>${h.perk}</small></div>`).join('')}</div></div>`;
- $$('.hero-pick').forEach(el=>el.onclick=()=>{const h=HEROES[el.dataset.hh];p.hero=el.dataset.hh;p.em=h.em;p.col=h.c;recalc(p);p.hp=p.maxHp;sfx('lvl');
+function heroPick(p){const maxT=p.lvl===3?1:Math.min(5,p.lvl/10|0);p.hist=p.hist||[];
+ let list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&!p.hist.includes(id));
+ if(list.length<3)list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT);
+ const htype=id=>{const h=HEROES[id],rg=(h.boltLife||.9)*(h.boltSpd||520);return rg<190?'🥊 Yakın':rg<380?'🎯 Orta':'💥 Menzilli';};
+ ui.innerHTML=`<div class="panel" style="max-width:560px"><h1>SEVİYE <em>${p.lvl}</em></h1><p>Kahramanını seç — her 10 levelde bir değiştirebilirsin</p>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${list.map(([id,h])=>`<div class="upg hero-pick ${p.hero===id?'on':''}" data-hh="${id}"><div class="em">${h.em}</div><b>${h.n}</b><small>${htype(id)}<br>${h.perk}</small></div>`).join('')}</div></div>`;
+ $$('.hero-pick').forEach(el=>el.onclick=()=>{const h=HEROES[el.dataset.hh];if(!p.hist.includes(el.dataset.hh))p.hist.push(el.dataset.hh);p.hero=el.dataset.hh;p.em=h.em;p.col=h.c;recalc(p);p.hp=p.maxHp;sfx('lvl');
   const nm=$('#hName');if(nm)nm.textContent=p.name+' · '+h.n;p.pendingLv--;ui.innerHTML='';G.paused=false;if(p.pendingLv>0)openUpg();});}
 function openUpg(){const p=me();if(!p||!p.pendingLv)return;G.paused=true;showUpg(p);}
 const BRNAME={a:'⚔️ Saldırı',d:'👟 Çeviklik',h:'❤️ Dayanıklılık',u:'✨ Ustalık'};
@@ -184,7 +184,7 @@ function showUpg(p){const bl={a:0,d:0,h:0,u:0};for(const k in p.upg){const o=UPG
 /* ---------- bot AI ---------- */
 function botThink(b,dt){if(!b.alive)return;
  // bot da her 10 levelde kahraman değiştirir (oyuncuyla aynı kural)
- if((b.lvl===3||(b.lvl>=10&&b.lvl%10===0))&&(b.heroSeen||0)!==b.lvl){b.heroSeen=b.lvl;const maxT=b.lvl===3?1:Math.min(5,b.lvl/10|0),list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero);if(list.length){const[id,h]=list[ri(0,list.length-1)];b.hero=id;b.em=h.em;b.col=h.c;recalc(b);b.hp=b.maxHp;floats.push({x:b.x,y:b.y-50,t:'⬆ '+h.n,c:h.c,l:1.4});}}
+ if((b.lvl===3||(b.lvl>=10&&b.lvl%10===0))&&(b.heroSeen||0)!==b.lvl){b.heroSeen=b.lvl;const maxT=b.lvl===3?1:Math.min(5,b.lvl/10|0),list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero&&!(b.hist||[]).includes(id));if(!list.length)list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero);if(list.length){const[id,h]=list[ri(0,list.length-1)];b.hist=b.hist||[];if(!b.hist.includes(id))b.hist.push(id);b.hero=id;b.em=h.em;b.col=h.c;recalc(b);b.hp=b.maxHp;floats.push({x:b.x,y:b.y-50,t:'⬆ '+h.n,c:h.c,l:1.4});}}
  const foes=G.players.filter(q=>q.alive&&q!==b&&(!G.teams||q.team!==b.team));
  let near=null,nd=1e9,tgt=null,ts=1e9;
  for(const q of foes){if(!isFinite(q.x)||!isFinite(q.y))continue;const d=dist(b,q);
@@ -273,14 +273,14 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t
    for(const p of G.players){if(p.alive)continue;
     p.respawn=(p.respawn??6)-dt;
     const bsOk=!G.br&&(!G.teams||(G.bases&&G.bases[p.team]&&G.bases[p.team].hp>0));
-    if(p.respawn<=0&&G.time>12&&bsOk){let nx,ny;
+    if(p.respawn<=0&&G.time>12&&bsOk){let nx,ny;const ox=p.x,oy=p.y;
      if(G.teams){const bs=G.bases[p.team],a=Math.random()*TAU,rr=rnd(230,430);nx=clamp(bs.x+Math.cos(a)*rr,30,WORLD-30);ny=clamp(bs.y+Math.sin(a)*rr,30,WORLD-30);}
      else{const sp=spawnPt(G.si++);nx=sp.x;ny=sp.y;}
      p.x=nx;p.y=ny;p.alive=true;p.hp=p.maxHp;p.vx=p.vy=0;p.ifr=0;p.hurt=0;p.prot=6;p.dashT=0;p.respawn=0;p.lastDmg=null;p.inp={x:0,y:0,atk:false};
      // ölümde biriken her şey yere saçılır — sıfırdan başlanır
      const drop=Math.floor((p.earned||0)*.6);
-     if(drop>0){const n=Math.min(24,6+(drop/50|0));for(let i=0;i<n;i++)G.orbs.push({x:p.x+rnd(-50,50),y:p.y+rnd(-50,50),v:Math.max(1,drop/n|0)});floats.push({x:p.x,y:p.y-46,t:'💥 HERŞEY DÜŞTÜ!',c:'#ff9f9f',l:1.6});}
-     p.lvl=1;p.xp=0;p.xpN=60;p.upg={};p.earned=0;p.hero='aci';p.em=HEROES.aci.em;p.col=HEROES.aci.c;recalc(p);p.hp=p.maxHp;p.pendingLv=0;
+     if(drop>0){const n=Math.min(24,6+(drop/50|0));for(let i=0;i<n;i++)G.orbs.push({x:ox+rnd(-50,50),y:oy+rnd(-50,50),v:Math.max(1,drop/n|0)});floats.push({x:ox,y:oy-46,t:'💥 HERŞEY DÜŞTÜ!',c:'#ff9f9f',l:1.6});}
+     p.lvl=1;p.xp=0;p.xpN=60;p.upg={};p.earned=0;p.hist=[];p.hero='aci';p.em=HEROES.aci.em;p.col=HEROES.aci.c;recalc(p);p.hp=p.maxHp;p.pendingLv=0;
      burst(p.x,p.y,p.col,14);floats.push({x:p.x,y:p.y-30,t:'♻ Yeniden doğdun',c:'#7CFC9A',l:1.2});
      if(p.id===myId){G.spectating=false;ui.innerHTML='';sfx('respawn');}}}
    if(mp&&!mp.alive&&!G.spectating){G.spectating=true;
