@@ -86,7 +86,8 @@ orb:['General Sounds/Coins/sfx_coin_single1.wav','General Sounds/Coins/sfx_coin_
 const SFBASE=SB,VM={click:.4,chat:.4,hit:.4,melee:.45,orb:.3,lvl:.6,kill:.65,die:.7,win:.7,hurt:.55,mine:.55,dash:.5,storm:.6,base:.7,zone:.6,respawn:.55};
 const __sf={};
 function sfxPreload(){for(const k in SF){for(const f of SF[k]){try{const a=new Audio(SB+encodeURI(f));a.preload='auto';__sf[f]=a;}catch(e){}}}}
-function sfxSynth(k){const M={
+const __muted=()=>{try{return localStorage.getItem('arena_mute')==='1'}catch(e){return false}};
+function sfxSynth(k){if(__muted())return;const M={
  hit:()=>{noise(.06,.22,0,1400);tone(190,.07,'square',.10,0,70);tone(95,.09,'sawtooth',.07,.01,50);},
  melee:()=>{noise(.05,.2,0,900);tone(160,.08,'square',.1,0,60);},
  orb:()=>{tone(980,.06,'sine',.1);tone(1320,.08,'sine',.09,.05);},
@@ -104,7 +105,7 @@ function sfxSynth(k){const M={
  base:()=>{tone(90,.6,'sawtooth',.2,0,30);noise(.5,.25,0,400);},
  zone:()=>{tone(440,.15,'square',.08);tone(440,.15,'square',.08,.2);},
 };try{(M[k]||M.click)();}catch(e){tone(440,.08,'sine',.08);}}
-function sfx(k){AC();const v=SF[k];if(!v)return;const f=v[ri(0,v.length-1)];try{let a=__sf[f];if(!a){a=__sf[f]=new Audio(SB+encodeURI(f));a.preload='auto';}
+function sfx(k){if(__muted())return;AC();const v=SF[k];if(!v)return;const f=v[ri(0,v.length-1)];try{let a=__sf[f];if(!a){a=__sf[f]=new Audio(SB+encodeURI(f));a.preload='auto';}
  const c=a.cloneNode();c.volume=VM[k]??.55;c.playbackRate=rnd(.94,1.1);const pr=c.play();if(pr&&pr.catch)pr.catch(()=>sfxSynth(k));}catch(e){sfxSynth(k);}}
 /* ---------- oyun durumu ---------- */
 let G=null, cam={x:0,y:0}, parts=[], floats=[], swings=[], rings=[], ghosts=[], net=null, myId='me', host=false, snapT=0,dashBuf=false;
@@ -597,4 +598,5 @@ function startLoop(){started=true;last=performance.now();requestAnimationFrame(l
  document.title='MARVEL.IO — Marvel Türkiye';
  addEventListener('pointerdown',sfxPreload,{once:true});addEventListener('keydown',sfxPreload,{once:true});
  try{const u=JSON.parse(localStorage.getItem('mt_user')||'null');if(u&&(u.display||u.username))window.__arenaName=u.display||u.username;}catch(e){}
+ {const mb=document.getElementById('muteBtn');if(mb){const uu=()=>{mb.textContent=__muted()?'\u{1F507}':'\u{1F50A}';mb.title=__muted()?'Sesi aç':'Sesi kapat';};uu();mb.onclick=()=>{try{localStorage.setItem('arena_mute',__muted()?'0':'1');}catch(e){}uu();sfx('click');};}}
  buildMenu();})();
