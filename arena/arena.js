@@ -22,7 +22,7 @@ const HEROES={
  moon:{n:'Moon Knight',em:'🌑',c:'#c9b8ff',spd:1.05,dmg:1.2,range:175,arc:.5,cd:.45,bolt:true,hp:20,tier:3,perk:'Ay gücü'},
  torch:{n:'Human Torch',em:'🔥',c:'#ff7a3d',spd:1.0,dmg:1.15,range:180,arc:.5,cd:.45,bolt:true,hp:15,tier:3,perk:'Alev mermisi'},
  storm:{n:'Storm',em:'⚡',c:'#ffe14d',spd:1.15,dmg:.9,range:165,arc:.6,cd:.4,bolt:true,chain:true,hp:15,tier:2,perk:'Zincir yıldırım'},
- sup:{n:'Superman',em:'🦸',c:'#4da3ff',spd:1.05,dmg:1.3,range:215,arc:.35,cd:.55,bolt:true,pierce:true,boltR:8,hp:25,tier:3,perk:'Süper lazer'},
+ sup:{n:'Superman',em:'🦸',c:'#4da3ff',spd:1.05,dmg:1.3,range:215,arc:.35,cd:.55,bolt:true,pierce:true,dual:true,boltR:8,hp:25,tier:3,perk:'Çift süper lazer'},
  gamb:{n:'Gambit',em:'🃏',c:'#c9a06a',spd:1.05,dmg:1.1,range:190,arc:.45,cd:.38,bolt:true,boltSpd:700,boltR:6,hp:15,tier:2,perk:'Hızlı kart atar'},
  mag:{n:'Magneto',em:'🧲',c:'#c0392b',spd:1.0,dmg:1.15,range:200,arc:.45,cd:.6,bolt:true,slow:.5,slowDur:1.6,hp:25,tier:2,perk:'Manyetik alan'},
  beast:{n:'Beast',em:'🦁',c:'#8a6a3a',spd:1.12,dmg:.95,range:90,arc:1.3,cd:.4,hp:15,boltSpd:540,boltR:6,boltLife:.45,tier:1,perk:'Hızlı pençe'},
@@ -37,6 +37,14 @@ const HEROES={
  hyper:{n:'Hyperion',em:'🌞',c:'#ffd34d',spd:1.08,dmg:1.5,range:235,arc:.4,cd:.55,bolt:true,pierce:true,boltSpd:640,boltR:10,hp:35,tier:5,perk:'Güneş gücü'},
  angela:{n:'Angela',em:'🪽',c:'#c9b8ff',spd:1.12,dmg:1.25,range:105,arc:1.2,cd:.38,blink:true,hp:20,tier:5,perk:'Işınlanma + kılıç'},
  dare:{n:'Daredevil',em:'🤸',c:'#c0392b',spd:1.18,dmg:.9,range:85,arc:1.2,cd:.35,hp:15,boltSpd:660,boltR:5,boltLife:.4,tier:2,perk:'Çift bıçak dansı'},
+ nova:{n:'Nova',em:'💫',c:'#8ad8ff',spd:1.05,dmg:.95,range:200,arc:.5,cd:.5,bolt:true,boltSpd:560,boltR:7,dual:true,hp:15,tier:3,perk:'Çift enerji topu'},
+ loki:{n:'Loki',em:'😈',c:'#7C6CFF',spd:1.1,dmg:1.1,range:195,arc:.45,cd:.45,bolt:true,boltSpd:640,boltR:6,hp:15,tier:3,perk:'Hızlı illüzyon atışı'},
+ thanos:{n:'Thanos',em:'👊',c:'#8a5a2b',spd:.85,dmg:2.2,range:195,arc:.5,cd:1.1,bolt:true,heavy:true,boltSpd:300,boltR:16,boltLife:1.3,hp:50,tier:4,perk:'Dev yumruk topu'},
+ groot:{n:'Groot',em:'🌳',c:'#2fbf4a',spd:.8,dmg:1.6,range:95,arc:1.6,cd:.7,bolt:true,splash:true,boltSpd:480,boltR:11,boltLife:.5,hp:55,tier:4,perk:'Ağaç darbesi alan hasarı'},
+ rocket:{n:'Rocket',em:'🦝',c:'#ffb627',spd:1.15,dmg:.8,range:195,arc:.5,cd:.32,bolt:true,multi:3,boltSpd:760,boltR:4,boltLife:.5,hp:10,tier:4,perk:'Üçlü hızlı atış'},
+ venom:{n:'Venom',em:'🐍',c:'#1a2b1a',spd:1.08,dmg:1.5,range:90,arc:1.3,cd:.55,bolt:true,lifesteal:.18,boltSpd:520,boltR:8,boltLife:.45,hp:35,tier:4,perk:'Zehirli pençe + can çalma'},
+ shehulk:{n:'She-Hulk',em:'💪',c:'#39d98a',spd:1.15,dmg:1.6,range:105,arc:1.4,cd:.5,dual:true,boltSpd:600,boltR:9,boltLife:.5,hp:35,tier:5,perk:'Çift güçlü yumruk'},
+ prof:{n:'Professor X',em:'🧠',c:'#c9b8ff',spd:.95,dmg:1.2,range:280,arc:.35,cd:.8,bolt:true,pierce:true,boltSpd:660,boltR:5,boltLife:1.3,hp:20,tier:5,perk:'Dev menzilli telepati'},
 };
 const TEAMS=[{n:'MAVİ',c:'#4da3ff'},{n:'KIRMIZI',c:'#FF3B4E'},{n:'YEŞİL',c:'#39d98a'},{n:'SARI',c:'#FFD34D'}];
 const UPGRADES=[
@@ -55,7 +63,12 @@ let __ac=null,__nb=null;
 function AC(){if(!__ac){try{__ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(__ac&&__ac.state==='suspended')__ac.resume();return __ac;}
 function tone(f,d,type,v,when,slide){const ac=AC();if(!ac)return;const t=ac.currentTime+(when||0),o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,slide),t+d);g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.03);}
 function noise(d,v,when,fq){const ac=AC();if(!ac)return;if(!__nb){__nb=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const ch=__nb.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;}const t=ac.currentTime+(when||0),s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();s.buffer=__nb;f.type='lowpass';f.frequency.value=fq||1200;f.Q.value=.8;g.gain.setValueAtTime(v||.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t);s.stop(t+d+.03);}
-function sfx(k){const M={
+/* lisanssız (CC0) oyun sesleri — github.com/zuujis-cc0/free-game-assets-sounds */
+const SF={hit:'shot',mine:'shatter',lvl:'power-up',die:'player-destroyed',win:'new-best-score',dash:'missile',chat:'pop',click:'menu-select',hurt:'thud',kill:'big-explosion',storm:'warning',respawn:'extra-life',base:'big-explosion',zone:'warning'};
+const SFBASE='https://cdn.jsdelivr.net/gh/zuujis-cc0/free-game-assets-sounds@main/space/';
+const __sf={};
+function sfxPreload(){for(const k in SF){try{const a=new Audio(SFBASE+SF[k]+'.mp3');a.preload='auto';__sf[k]=a;}catch(e){}}}
+function sfxSynth(k){const M={
  hit:()=>{noise(.06,.22,0,1400);tone(190,.07,'square',.10,0,70);tone(95,.09,'sawtooth',.07,.01,50);},
  mine:()=>{tone(620,.07,'triangle',.13);tone(930,.09,'triangle',.1,.05);noise(.05,.08,0,3000);},
  lvl:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.16,'sine',.14,i*.08));noise(.12,.05,.1,5000);},
@@ -71,6 +84,8 @@ function sfx(k){const M={
  base:()=>{tone(90,.6,'sawtooth',.2,0,30);noise(.5,.25,0,400);},
  zone:()=>{tone(440,.15,'square',.08);tone(440,.15,'square',.08,.2);},
 };try{(M[k]||M.click)();}catch(e){tone(440,.08,'sine',.08);}}
+function sfx(k){AC();const f=SF[k];if(!f)return;try{let a=__sf[k];if(!a){a=__sf[k]=new Audio(SFBASE+f+'.mp3');a.preload='auto';}
+ const c=a.cloneNode();c.volume=k==='click'?.45:(k==='chat'||k==='hit'?.5:.65);c.playbackRate=rnd(.95,1.08);const pr=c.play();if(pr&&pr.catch)pr.catch(()=>sfxSynth(k));}catch(e){sfxSynth(k);}}
 /* ---------- oyun durumu ---------- */
 let G=null, cam={x:0,y:0}, parts=[], floats=[], swings=[], net=null, myId='me', host=false, snapT=0,dashBuf=false;
 function recalc(p){const h=HEROES[p.hero]||HEROES.aci;p.maxHp=100+(h.hp||0)+(p.upg.hp||0)*30;if(p.hp>p.maxHp)p.hp=p.maxHp;}
@@ -131,9 +146,11 @@ function damage(t,d,from){if(!t.alive||t.prot>0)return;if(from&&(from.upg.crit||
 function attack(p){if(p.cd>0||!isFinite(p.x)||!isFinite(p.y))return;const h=HEROES[p.hero]||HEROES.aci,u=p.upg,aspd=1+(u.aspd||0)*0.15;
  const aim=(p.aim&&isFinite(p.aim.x)&&isFinite(p.aim.y))?p.aim:{x:p.x+Math.cos(p.face||0),y:p.y+Math.sin(p.face||0)};
  p.face=Math.atan2(aim.y-p.y,aim.x-p.x);const ad=dist(p,aim);p.cd=h.cd/aspd;
- const dmg=(12+h.dmg*6)*(1+(u.dmg||0)*0.18),bs=h.boltSpd||520;
+ const dmg0=(12+h.dmg*6)*(1+(u.dmg||0)*0.18),bs=h.boltSpd||520;
+ const dmg=h.heavy?dmg0*1.9:dmg0,br2=h.heavy?(h.boltR||7)+8:(h.boltR||7),bsp=h.heavy?bs*.5:bs,bl=(h.boltLife||.9)*(1+(u.rng||0)*.12);
  if(h.blink&&ad>50&&ad<340){p.x=clamp(aim.x-Math.cos(p.face)*36,30,WORLD-30);p.y=clamp(aim.y-Math.sin(p.face)*36,30,WORLD-30);burst(p.x,p.y,'#ffd34d',12);}
- G.bolts.push({x:p.x,y:p.y,vx:Math.cos(p.face)*bs,vy:Math.sin(p.face)*bs,dmg:dmg*1.05,from:p.id,team:p.team,t:0,life:(h.boltLife||.9)*(1+(u.rng||0)*.12),r:h.boltR||7,pierce:h.pierce?2:0,chain:!!h.chain,hit:{},c:h.c,slow:h.slow,slowDur:h.slowDur||1.2,knock:!!h.knock});
+ const mkB=a=>{G.bolts.push({x:p.x,y:p.y,vx:Math.cos(a)*bsp,vy:Math.sin(a)*bsp,dmg:dmg*1.05,from:p.id,team:p.team,t:0,life:bl,r:br2,pierce:h.pierce?2:0,chain:!!h.chain,hit:{},c:h.c,slow:h.slow,slowDur:h.slowDur||1.2,knock:!!h.knock,splash:!!h.splash});};
+ if(h.dual){mkB(p.face-.11);mkB(p.face+.11);}else if(h.multi){const n=h.multi|0;for(let i=0;i<n;i++)mkB(p.face+(i-(n-1)/2)*.17);}else mkB(p.face);
  if(h.slam){p.x=clamp(p.x+Math.cos(p.face)*16,30,WORLD-30);p.y=clamp(p.y+Math.sin(p.face)*16,30,WORLD-30);}
  burst(p.x+Math.cos(p.face)*22,p.y+Math.sin(p.face)*22,h.c,4);
  sfx('hit');}
@@ -299,6 +316,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t
   for(const o of G.orbs){for(const p of G.players){if(p.alive&&p.magnet&&dist(o,p)<p.magnet){o.x+=(p.x-o.x)*dt*8;o.y+=(p.y-o.y)*dt*8;if(dist(o,p)<22){const xv=o.v*(1+(p.upg.xp||0)*.15);p.xp+=xv;p.earned=(p.earned||0)+xv;p.mined=(p.mined||0)+o.v;qAdd(p,'xp',o.v);G.orbs.splice(G.orbs.indexOf(o),1);break;}}}}
   for(let i=G.bolts.length-1;i>=0;i--){const b=G.bolts[i];b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;let dead=b.t>(b.life||.9)||b.x<0||b.x>WORLD||b.y<0||b.y>WORLD;
    if(!dead)for(const q of G.players){if(q.id!==b.from&&q.alive&&!b.hit[q.id]&&(!G.teams||q.team!==b.team)&&dist(b,q)<(b.r||7)+pr(q)*.9){b.hit[q.id]=1;damage(q,b.dmg,G.players.find(p=>p.id===b.from));const bf=G.players.find(p=>p.id===b.from);if(bf){if(b.slow)q.ifr=Math.max(q.ifr,b.slowDur||1.2);if(b.knock){q.vx+=b.vx*.3;q.vy+=b.vy*.3;}const bls=(HEROES[bf.hero]||{}).lifesteal||0,uls=(bf.upg.lifesteal||0)*.08;if(bls+uls)bf.hp=Math.min(bf.maxHp,bf.hp+b.dmg*(bls+uls));}
+    if(b.splash){for(const q2 of G.players){if(q2.id===b.from||!q2.alive||b.hit[q2.id]||(G.teams&&q2.team===b.team))continue;if(dist(q,q2)<95){b.hit[q2.id]=1;damage(q2,b.dmg*.5,G.players.find(p=>p.id===b.from));}}}
     if(b.chain){let bn=null,bdd=1e9;for(const q2 of G.players){if(q2.id===b.from||!q2.alive||b.hit[q2.id]||q2===q)continue;if(G.teams&&q2.team===b.team)continue;const d=dist(q,q2);if(d<bdd){bdd=d;bn=q2;}}if(bn&&bdd<130){b.hit[bn.id]=1;damage(bn,b.dmg*.6,G.players.find(p=>p.id===b.from));burst(bn.x,bn.y,'#ffe14d',8);}}
     if(b.pierce>0)b.pierce--;else{dead=true;}break;}}
    if(!dead&&G.bases)for(const bs of G.bases){if(bs.hp>0&&dist(b,bs)<bs.r+(b.r||7)){hitBase(bs,b.dmg,G.players.find(p=>p.id===b.from));dead=true;break;}}
@@ -493,5 +511,6 @@ let started=false,sendT=0;
 function startLoop(){started=true;last=performance.now();requestAnimationFrame(loop);}
 (function boot(){
  document.title='MARVEL.IO — Marvel Türkiye';
+ addEventListener('pointerdown',sfxPreload,{once:true});addEventListener('keydown',sfxPreload,{once:true});
  try{const u=JSON.parse(localStorage.getItem('mt_user')||'null');if(u&&(u.display||u.username))window.__arenaName=u.display||u.username;}catch(e){}
  buildMenu();})();
