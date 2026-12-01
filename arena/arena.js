@@ -271,7 +271,7 @@ function newGame(mode,cfg){cfg=cfg||{};const seed=cfg.seed||(Math.random()*1e9|0
  window.__G=G;
  $('#hName').textContent=meP.name+' · '+HEROES[meP.hero].n;$('#hud').hidden=false;$('#atkBtn').style.display='block';$('#lvlBox').hidden=false;$('#board').hidden=false;$('#chatIn').hidden=false;$('#chatLog').innerHTML='';
  ui.innerHTML='';document.title='MARVEL.IO — oynanıyor';}
-function endGame(reason){if(!G||G.over)return;
+function endGame(reason){if(!G||G.over)return;G.spectating=false;
  if(reason==='death'&&net&&net.isHost&&!G.spectating){G.spectating=true;ui.innerHTML=`<div class="panel"><h1>ELENDİN</h1><p class="dim">İzliyorsun — kalan son oyuncu bitirince sonuçlanır</p></div>`;return;}
  G.over=true;if(net&&net.isHost&&reason!=='death')for(const c of Object.values(net.conns||{}))try{c.send({t:'end'});}catch(e){}const ps=[...G.players].sort((a,b)=>b.score-a.score||b.kills-a.kills);
  const meP=me(),rank=ps.findIndex(p=>p.id===myId)+1;
@@ -301,11 +301,12 @@ let last=0;
 function loop(t){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t-last)/1000||0));last=t;
  if(!G){menuBg(t);return;}
  if(!G.paused&&!G.over){G.time-=dt;if(G.time<=0){G.time=0;endGame();}
+  const rk=1-Math.exp(-14*dt),rkh=1-Math.exp(-8*dt);
   for(const p of G.players){
    if(p.id===myId)readInput(p);
    if(net&&net.isHost&&p.id!==myId&&net.in&&net.in[p.id]){const i=net.in[p.id];p.inp.x=i.x;p.inp.y=i.y;p.inp.atk=!!i.atk;if(i.ax)p.aim={x:i.ax,y:i.ay};p.cd=Math.max(0,(p.cd||0)-dt);if(p.inp.atk&&p.alive)attack(p);}
    if(p.bot)botThink(p,dt);if(host||!net||p.id===myId||p.bot)updatePlayer(p,dt);
-   if(p.remote&&p.tx!==undefined){p.x=lerp(p.x,p.tx,.22);p.y=lerp(p.y,p.ty,.22);p.hp=lerp(p.hp,p.thp??p.hp,.2);}}
+   if(p.remote&&p.tx!==undefined){p.x=lerp(p.x,p.tx,rk);p.y=lerp(p.y,p.ty,rk);p.hp=lerp(p.hp,p.thp??p.hp,rkh);}}
   // çarpışma: üst üste binme
   for(let i=0;i<G.players.length;i++){const a=G.players[i];if(!a.alive)continue;
    for(let j=i+1;j<G.players.length;j++){const b=G.players[j];if(!b.alive)continue;
@@ -558,11 +559,11 @@ function onData(pid,d){if(!net)return;
  if(d.t==='end')endGame();}
 function startOnline(){if(!net)return;host=true;myId=net.peer.id;net.cfg={time:cfgTime,bots:cfgBots,seed:ri(0,1e9),teams:cfgTeams,br:cfgBR};newGame('online',{time:net.cfg.time,bots:0,seed:net.cfg.seed,teams:net.cfg.teams,br:net.cfg.br});G.net=net;
  for(const [pid,pl] of Object.entries(net.players||{})){const sp3=spawnPt(G.si++),p=mkPlayer(pid,pl.name||'Oyuncu',pl.hero||'aci',sp3.x,sp3.y,false);p.remote=true;G.players.push(p);}
- if(net.isHost){const need=Math.min(net.cfg.bots,20-G.players.length);
-  for(let i=0;i<need;i++){const sp4=spawnPt(G.si++),b=mkPlayer('bot'+i,'Bot '+(i+1),'aci',sp4.x,sp4.y,true);initQuests(b);G.players.push(b);}
+ const need=Math.min(net.cfg.bots,20-G.players.length);
+ for(let i=0;i<need;i++){const sp4=spawnPt(G.si++),b=mkPlayer('bot'+i,'Bot '+(i+1),'aci',sp4.x,sp4.y,true);initQuests(b);G.players.push(b);}
  if(G.teams)assignTeams();
- if(net.isHost)for(const c of Object.values(net.conns))try{c.send({t:'start',cfg:net.cfg});}catch(e){}
- ui.innerHTML='';$('#hud').hidden=false;$('#atkBtn').style.display='block';last=performance.now();if(!started)startLoop();}}
+ for(const c of Object.values(net.conns))try{c.send({t:'start',cfg:net.cfg});}catch(e){}
+ ui.innerHTML='';$('#hud').hidden=false;$('#atkBtn').style.display='block';last=performance.now();if(!started)startLoop();}
 function netTick(dt){if(!net||!net.isHost||!G)return;snapT+=dt;if(snapT<0.1)return;snapT=0;
  const ps=G.players.map(p=>({id:p.id,n:p.name,h:p.hero,x:Math.round(p.x),y:Math.round(p.y),hp:Math.round(p.hp),mhp:p.maxHp,l:p.lvl,xp:Math.round(p.xp),xn:p.xpN,k:p.kills,s:p.score,a:p.alive?1:0,t:p.team,f:Math.round((p.face||0)*20)/20}));
  const ors=G.ores.map(o=>Math.round(o.hp));const orbs=G.orbs.slice(0,60).map(o=>({x:Math.round(o.x),y:Math.round(o.y),v:o.v}));
