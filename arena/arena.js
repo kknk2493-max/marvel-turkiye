@@ -132,13 +132,8 @@ function genWorld(seed,br){let s=(seed>>>0)||12345;const R=()=>(s=(s*1664525+101
    ores.push({x,y,r,hp,maxHp:hp,type:t,taken:{}});}}
  const chests=[],houses=[],wkList=Object.keys(WEAPONS);
  if(br){
-  for(let i=0;i<13;i++){let x,y,w,h,ok=0;while(ok++<120){w=rr(90,160);h=rr(80,135);x=rr(120,WORLD-120-w);y=rr(120,WORLD-120-h);
-    if(Math.hypot(x+w/2-WORLD/2,y+h/2-WORLD/2)<WORLD*.3)continue;
-    if(houses.every(q=>x+w+60<q.x||x>q.x+q.w+60||y+h+60<q.y||y>q.y+q.h+60))break;}
-   if(ok<120){houses.push({x,y,w,h,door:(R()*4)|0});
-    chests.push({x:x+34+R()*(w-68),y:y+34+R()*(h-68),r:20,hp:90,maxHp:90,weapon:wkList[(R()*wkList.length)|0],opened:false});}}
-  for(let i=0;i<8;i++){let x,y,ok=0;while(ok++<90){x=rr(200,WORLD-200);y=rr(200,WORLD-200);if(Math.hypot(x-WORLD/2,y-WORLD/2)>WORLD*.15&&houses.every(q=>x<q.x-30||x>q.x+q.w+30||y<q.y-30||y>q.y+q.h+30))break;}
-   if(ok<90)chests.push({x,y,r:20,hp:90,maxHp:90,weapon:wkList[(R()*wkList.length)|0],opened:false});}
+  for(let i=0;i<18;i++){let x,y,ok=0;while(ok++<90){x=rr(160,WORLD-160);y=rr(160,WORLD-160);if(Math.hypot(x-WORLD/2,y-WORLD/2)>WORLD*.1&&chests.every(q=>Math.hypot(x-q.x,y-q.y)>130))break;}
+   if(ok<90)chests.push({x,y,r:24,hp:55,maxHp:55,weapon:wkList[(R()*wkList.length)|0],opened:false});}
   const pa=R()*TAU,po=(R()-.5)*WORLD*.45,px=WORLD/2-Math.sin(pa)*po,py=WORLD/2+Math.cos(pa)*po;
   return {ores,chests,houses,plane:{x0:clamp(px-Math.cos(pa)*WORLD*.58,60,WORLD-60),y0:clamp(py-Math.sin(pa)*WORLD*.58,60,WORLD-60),x1:clamp(px+Math.cos(pa)*WORLD*.58,60,WORLD-60),y1:clamp(py+Math.sin(pa)*WORLD*.58,60,WORLD-60),t:0,dur:22+R()*9}};}
  return {ores,chests,houses,plane:null};}
@@ -416,7 +411,7 @@ function loop(t){requestAnimationFrame(loop);const rdt=Math.max(0,Math.min(.05,(
     if(b.pierce>0)b.pierce--;else{dead=true;}break;}}
    if(!dead&&G.bases)for(const bs of G.bases){if(bs.hp>0&&dist(b,bs)<bs.r+(b.r||7)){hitBase(bs,b.dmg,G.players.find(p=>p.id===b.from));dead=true;break;}}
    if(!dead)for(const o of G.ores){if(o.hp>0&&dist(b,o)<o.r+(b.r||7)){hitOre(o,b.dmg,G.players.find(p=>p.id===b.from));dead=true;break;}}
-   if(!dead&&G.chests)for(const c of G.chests){if(c.opened)continue;if(dist(b,c)<c.r+(b.r||7)){c.hp-=b.dmg;burst(c.x+rnd(-12,12),c.y+rnd(-12,12),'#c98d4b',4);if(c.hp<=0){c.opened=true;G.worbs.push({x:c.x,y:c.y-14,t:0,weapon:c.weapon});floats.push({x:c.x,y:c.y-34,t:'🎁 SİLAH SANDIĞI!',c:'#ffd34d',l:1.5});burst(c.x,c.y,'#ffd34d',22);sfx('mine');}dead=true;break;}}
+   if(!dead&&G.chests)for(const c of G.chests){if(c.opened)continue;if(dist(b,c)<c.r+(b.r||7)){c.hp-=b.dmg;burst(c.x+rnd(-12,12),c.y+rnd(-12,12),'#c98d4b',4);if(c.hp<=0){c.opened=true;G.worbs.push({x:c.x,y:c.y-16,t:0,weapon:c.weapon});for(let i=0;i<5;i++)G.orbs.push({x:c.x+rnd(-24,24),y:c.y+rnd(-24,24),v:9});floats.push({x:c.x,y:c.y-40,t:'🎁 SANDIK AÇILDI!',c:'#ffd34d',l:1.5});burst(c.x,c.y,'#ffd34d',26);sfx('mine');}dead=true;break;}}
    if(!dead&&G.houses)for(const hs of G.houses){if(b.x>hs.x-4&&b.x<hs.x+hs.w+4&&b.y>hs.y-4&&b.y<hs.y+hs.h+4){burst(b.x,b.y,'#8a94b8',4);dead=true;break;}}
    if(dead)G.bolts.splice(i,1);}
   if(!net||net.isHost)for(const o of G.ores){if(o.hp<=0&&o.respawn!==undefined&&o.respawn<9000){o.respawn-=dt;if(o.respawn<=0){o.hp=o.maxHp;o.respawn=undefined;}}}
