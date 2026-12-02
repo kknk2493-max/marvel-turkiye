@@ -66,6 +66,8 @@ input.code:focus{border-color:#FFD34D;box-shadow:0 0 14px rgba(255,211,77,.25)}
 #atkBtn:active{transform:scale(.92)}
 #dashBtn{position:fixed;right:120px;bottom:calc(30px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border:2px solid #07060b;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9adcff,#4da3ff);color:#fff;font-size:24px;display:none;z-index:6;box-shadow:0 0 20px rgba(77,163,255,.55),0 5px 0 #07060b}
 #dashBtn:active{transform:scale(.92)}
+#jumpBtn{position:fixed;right:196px;bottom:calc(34px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border:2px solid #07060b;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7CFC9A,#2fbf71);color:#fff;font-size:24px;display:none;z-index:6;box-shadow:0 0 20px rgba(124,252,154,.55),0 5px 0 #07060b}
+#jumpBtn:active{transform:scale(.92)}
 
 /* ---------- Alt paneller ---------- */
 #lvlBox{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:linear-gradient(160deg,rgba(24,20,38,.88),rgba(12,10,20,.9));border:2px solid rgba(255,211,77,.3);border-radius:14px;padding:7px 20px 9px;text-align:center;z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(8px)}
