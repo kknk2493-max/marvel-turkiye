@@ -72,7 +72,7 @@ input.code:focus{border-color:#FFD34D;box-shadow:0 0 14px rgba(255,211,77,.25)}
 #healBtn:active{transform:scale(.92)}
 .hbar.sh{height:5px;margin-bottom:2px}
 .hbar.sh i{background:linear-gradient(90deg,#4da3ff,#9adcff);box-shadow:0 0 8px rgba(125,211,255,.6)}
-#kf{position:fixed;top:64px;right:10px;z-index:7;display:flex;flex-direction:column;gap:3px;align-items:flex-end;pointer-events:none}
+#kf{position:fixed;top:210px;right:10px;z-index:7;display:flex;flex-direction:column;gap:3px;align-items:flex-end;pointer-events:none}
 #kf .kfi{background:rgba(8,7,14,.72);border:1px solid rgba(255,211,77,.35);border-radius:8px;padding:3px 9px;font:700 11px 'IBM Plex Mono',monospace;color:#fff;animation:kfin .2s ease-out}
 @keyframes kfin{from{transform:translateX(20px);opacity:0}to{transform:none;opacity:1}}
 
