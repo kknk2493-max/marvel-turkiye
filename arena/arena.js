@@ -308,7 +308,7 @@ function botThink(b,dt){if(!b.alive)return;if(b.plane){b.planeT=(b.planeT||0)+dt
   if(b._st>=2){b._st=0;b._escT=.7;b._escA=Math.atan2(b.vy||0,b.vx||1)+(Math.random()<.5?1:-1)*(1.1+Math.random());}}
  if((b._escT||0)>0){b._escT-=dt;const ea=b._escA;b.inp={x:Math.cos(ea),y:Math.sin(ea),atk:false};b.aim={x:b.x+Math.cos(ea)*90,y:b.y+Math.sin(ea)*90};return;}
  // bot da her 10 levelde kahraman değiştirir (oyuncuyla aynı kural)
- if((b.lvl===3||(b.lvl>=10&&b.lvl%10===0))&&(b.heroSeen||0)!==b.lvl){b.heroSeen=b.lvl;const maxT=b.lvl===3?1:Math.min(5,b.lvl/10|0),bt=Math.max(0,maxT-1),list=Object.entries(HEROES).filter(([id,h])=>h.tier<=bt&&id!==b.hero&&!(b.hist||[]).includes(id));if(list.length<3)list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero&&!(b.hist||[]).includes(id));if(!list.length)list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero);if(list.length){const[id,h]=list[ri(0,list.length-1)];b.hist=b.hist||[];if(!b.hist.includes(id))b.hist.push(id);b.hero=id;b.em=h.em;b.col=h.c;recalc(b);b.hp=b.maxHp;floats.push({x:b.x,y:b.y-50,t:'⬆ '+h.n,c:h.c,l:1.4});}}
+ if((b.lvl===3||(b.lvl>=10&&b.lvl%10===0))&&(b.heroSeen||0)!==b.lvl){b.heroSeen=b.lvl;const maxT=b.lvl===3?1:Math.min(5,b.lvl/10|0),bt=Math.max(0,maxT-1);let list=Object.entries(HEROES).filter(([id,h])=>h.tier<=bt&&id!==b.hero&&!(b.hist||[]).includes(id));if(list.length<3)list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero&&!(b.hist||[]).includes(id));if(!list.length)list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero);if(list.length){const[id,h]=list[ri(0,list.length-1)];b.hist=b.hist||[];if(!b.hist.includes(id))b.hist.push(id);b.hero=id;b.em=h.em;b.col=h.c;recalc(b);b.hp=b.maxHp;floats.push({x:b.x,y:b.y-50,t:'⬆ '+h.n,c:h.c,l:1.4});}}
  const foes=G.players.filter(q=>q.alive&&q!==b&&(!G.teams||q.team!==b.team));
  let near=null,nd=1e9,tgt=null,ts=1e9;
  for(const q of foes){if(!isFinite(q.x)||!isFinite(q.y))continue;const d=dist(b,q);
@@ -410,7 +410,8 @@ function loop(t){requestAnimationFrame(loop);const rdt=Math.max(0,Math.min(.05,(
    if(net&&net.isHost&&p.id!==myId&&net.in&&net.in[p.id]){const i=net.in[p.id];p.inp.x=i.x;p.inp.y=i.y;p.inp.atk=!!i.atk;if(i.ax)p.aim={x:i.ax,y:i.ay};p.cd=Math.max(0,(p.cd||0)-dt);if(i.j&&p.plane){p.plane=false;p.dive=H*.95;}if(p.inp.atk&&p.alive&&!p.plane)attack(p);}
    if(p.bot)botThink(p,dt);if(host||!net||p.id===myId||p.bot)updatePlayer(p,dt);
    if(p.remote&&p.tx!==undefined){p.x=lerp(p.x,p.tx,rk);p.y=lerp(p.y,p.ty,rk);p.hp=lerp(p.hp,p.thp??p.hp,rkh);}}
-  for(const p of G.players){if(!p.alive&&!p._ghost){p._ghost=true;ghosts.push({x:p.x,y:p.y,em:p.em||'💀',l:.9,t:0});}else if(p.alive)p._ghost=false;}
+  for(const p of G.players){if(!p.alive){if(G.br&&!p._dropDone){p._dropDone=true;G.falling.push({x:clamp(p.x,60,WORLD-60),y:clamp(p.y,60,WORLD-60),t:1.2,weapon:p.weapon||(Object.keys(WEAPONS)[ri(0,5)|0]),big:false});floats.push({x:p.x,y:p.y-44,t:'📦 LOOT DÜŞTÜ!',c:'#ffd34d',l:1.4});}
+   if(!p._ghost){p._ghost=true;ghosts.push({x:p.x,y:p.y,em:p.em||'💀',l:.9,t:0});}}else{p._ghost=false;p._dropDone=false;}}
   // çarpışma: üst üste binme
   for(let i=0;i<G.players.length;i++){const a=G.players[i];if(!a.alive)continue;
    for(let j=i+1;j<G.players.length;j++){const b=G.players[j];if(!b.alive)continue;
