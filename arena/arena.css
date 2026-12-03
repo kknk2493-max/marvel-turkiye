@@ -41,6 +41,8 @@ html,body{height:100%;overflow:hidden;background:#07060b;color:#EEEAE2;font-fami
 /* ---------- Mod / ayar seçiciler ---------- */
 .modes{display:grid;gap:8px;margin-top:12px}
 .setrow{display:flex;align-items:center;gap:6px;justify-content:center;margin:10px 0 4px;flex-wrap:wrap}
+.setgrp{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px 4px;margin:10px 0 4px;background:rgba(255,255,255,.02)}
+.setgrp .setrow{margin:6px 0}
 .setrow>span{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.16em;color:#9a94ad}
 .setb{padding:7px 13px;border:2px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(30,26,46,.8);color:#cfc9dd;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;transition:all .12s}
 .setb:hover{border-color:rgba(255,211,77,.45);color:#fff}
@@ -73,7 +75,7 @@ input.code:focus{border-color:#FFD34D;box-shadow:0 0 14px rgba(255,211,77,.25)}
 .hbar.sh{height:5px;margin-bottom:2px}
 .hbar.sh i{background:linear-gradient(90deg,#4da3ff,#9adcff);box-shadow:0 0 8px rgba(125,211,255,.6)}
 #kf{position:fixed;top:210px;right:10px;z-index:7;display:flex;flex-direction:column;gap:3px;align-items:flex-end;pointer-events:none}
-#kf .kfi{background:rgba(8,7,14,.72);border:1px solid rgba(255,211,77,.35);border-radius:8px;padding:3px 9px;font:700 11px 'IBM Plex Mono',monospace;color:#fff;animation:kfin .2s ease-out}
+#kf .kfi{background:rgba(8,7,14,.72);border:1px solid rgba(255,211,77,.35);border-radius:8px;padding:3px 9px;font:700 11px 'IBM Plex Mono',monospace;color:#fff;animation:kfin .2s ease-out;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes kfin{from{transform:translateX(20px);opacity:0}to{transform:none;opacity:1}}
 
 /* ---------- Alt paneller ---------- */
