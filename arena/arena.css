@@ -177,3 +177,20 @@ input.code:focus{border-color:#FFD34D;box-shadow:0 0 14px rgba(255,211,77,.25)}
  #lvlBox{padding:4px 12px 6px!important}#lvlN{font-size:20px!important}.lvlbar{width:110px!important}
  #chatLog{top:calc(62px + env(safe-area-inset-top,0px))!important;width:min(200px,52vw)!important}
 }
+/* ---------- LOBİ ---------- */
+.panel.lobby{max-width:min(620px,96vw)!important}
+.lcode{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0 12px}
+.lcode b{font-family:'Bangers',Impact,sans-serif;font-size:40px;letter-spacing:.18em;color:var(--gold);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink);background:#0b0912;border:3px solid var(--ink);border-radius:10px;padding:2px 16px 0}
+.lplayers{border:3px solid var(--ink);border-radius:10px;background:#0f0c18;padding:8px;text-align:left;box-shadow:3px 3px 0 var(--ink);max-height:38vh;overflow:auto}
+.lph{display:flex;justify-content:space-between;align-items:center;font:700 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9a94ad;padding:0 4px 6px}
+.lph b{font-family:'Bangers',Impact,sans-serif;font-size:20px;color:var(--gold);letter-spacing:.06em;font-weight:400}
+.lp{display:flex;align-items:center;gap:8px;padding:7px 10px;margin:4px 0;border:2px solid #2a2442;border-radius:8px;background:#1a1626;font-weight:800;font-size:14px}
+.lp.me{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.lp .lpn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lp i{font-style:normal;font:700 10px 'IBM Plex Mono',monospace}
+.lp.empty{border-style:dashed;color:#5f5a73;font-weight:600;font-size:12px}
+.lp.bots{background:#14202a;border-color:#2c4a6a;color:#9adcff}
+.lkick{border:2px solid var(--ink);background:#FF3B4E;color:#fff;border-radius:6px;width:26px;height:26px;font-weight:900;cursor:pointer}
+.lbn{display:inline-block;min-width:54px;text-align:center;font-family:'Bangers',Impact,sans-serif;font-size:26px;color:var(--gold);font-weight:400}
+.setb:disabled{opacity:.55;cursor:default}
+.setb.on:disabled{opacity:1}
