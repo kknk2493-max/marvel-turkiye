@@ -1110,7 +1110,7 @@ function togglePause(force){if(!G||G.over)return;let el=document.getElementById(
  el.querySelectorAll('[data-pmm]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('arena_music',b.dataset.pmm);}catch(e){}if(b.dataset.pmm==='0')musicStop();else musicStart();togglePause(true);});
  el.querySelectorAll('[data-pmg]').forEach(b=>b.onclick=()=>{setGfx(b.dataset.pmg);togglePause(true);});
  const q=$('#pmQuit');q.onclick=()=>{if(!q.dataset.ok){q.dataset.ok=1;q.textContent='EMİN MİSİN? TEKRAR BAS';return;}if(net)leaveNet();location.reload();};
- const ps=$('#pmSite');if(ps)ps.onclick=()=>{if(net)leaveNet();location.href='../';};}
+ const ps=$('#pmSite');if(ps)ps.onclick=()=>{if(net)leaveNet();location.href='../#oyunlar';};}
 
 /* ---------- AÇIK LOBİLER: oda kurucusu "vitrin" kimliği açar, katılmak isteyen hepsini tarar ---------- */
 const PUB_N=20;
@@ -1444,7 +1444,7 @@ function endGame(reason){if(!G||G.over)return;if(G.kc)G.kc=null;{const pm=docume
  <div class="mvp"><span>👑 MVP: <b>${esc(mvp.name||'-')}</b> (${mvp.kills||0} kill)</span><span>💰 En zengin: <b>${esc(rich.name||'-')}</b></span></div>
  <div style="max-height:170px;overflow:auto;text-align:left;font-size:12px;margin:8px 0">${ps.slice(0,8).map((q,i)=>`<div class="br ${q===meP?'me':''}" style="display:flex;justify-content:space-between"><span>${i+1}. ${esc(q.name)}</span><span>Lv${q.lvl} · 💀${q.kills} · ${q.score}</span></div>`).join('')}</div>
  <button class="big" id="agAgain">TEKRAR OYNA</button><button class="big ghost" id="agMenu">ANA MENÜ</button><button class="big ghost" id="agSite">← ANA SİTE</button></div>`;
- $('#agAgain').onclick=()=>location.reload();$('#agMenu').onclick=()=>{if(net)leaveNet();location.reload();};const ags=$('#agSite');if(ags)ags.onclick=()=>{if(net)leaveNet();location.href='../';};if(net){const ag=$('#agAgain');ag.textContent=net.isHost?'↩ LOBİYE DÖN':'↩ LOBİYİ BEKLE';ag.onclick=()=>backToLobby(true);}
+ $('#agAgain').onclick=()=>location.reload();$('#agMenu').onclick=()=>{if(net)leaveNet();location.reload();};const ags=$('#agSite');if(ags)ags.onclick=()=>{if(net)leaveNet();location.href='../#oyunlar';};if(net){const ag=$('#agAgain');ag.textContent=net.isHost?'↩ LOBİYE DÖN':'↩ LOBİYİ BEKLE';ag.onclick=()=>backToLobby(true);}
  if(win&&meP){const cc=['#FF3B4E','#FFD34D','#4da3ff','#39d98a','#ff6bd6','#fff'];for(let i=0;i<140;i++)parts.push({x:meP.x+rnd(-260,260),y:meP.y+rnd(-260,260),vx:rnd(-90,90),vy:rnd(-200,-40),l:rnd(1.2,2.4),c:cc[i%6],r:rnd(2.5,5.5)});}
  if(win&&window.burst)try{window.burst(true);}catch(e){}}
 /* ---------- ana döngü ---------- */
@@ -1848,7 +1848,7 @@ function buildMenu(){ui.style.pointerEvents='';
   else if(id==='mSeason')openSeason();
   else{menuMode=id==='mJoin'?'join':'main';buildMenu();}});};
  ['mSolo','mOnline','mJoin','mCreate','mGo','mBack','mSeason'].forEach(b);
- {const ms=$('#mSite');if(ms)ms.onclick=()=>{sfx('click');if(net)leaveNet();location.href='../';};}
+ {const ms=$('#mSite');if(ms)ms.onclick=()=>{sfx('click');if(net)leaveNet();location.href='../#oyunlar';};}
  if(menuMode==='join'){scanRooms();const sb=$('#mScan');if(sb)sb.onclick=()=>{sfx('click');scanRooms(true);};}else if(__scan){try{__scan.p.destroy();}catch(e){}__scan=null;}
 }
 function menuBg(t){const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#141031');g.addColorStop(.5,'#0d0b1e');g.addColorStop(1,'#170d1c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
