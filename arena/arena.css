@@ -279,3 +279,37 @@ body.touch.chatopen #chatIn input{width:min(320px,70vw);font-size:16px}
 .lcl{max-height:96px;overflow:auto;font:600 12px Barlow,sans-serif;color:#e7e2f5;display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.lcl b{color:#FFD34D}
 .lchat input{width:100%;box-sizing:border-box;background:#0d0b16;border:2px solid #3a3550;border-radius:8px;color:#fff;padding:6px 8px;font:600 13px Barlow,sans-serif}
 .setb[disabled]{opacity:.55}
+
+/* ---- parça 13: izleme çubuğu, duraklatma menüsü ---- */
+#pmBtn{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));right:56px;z-index:30;width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,211,77,.4);background:rgba(12,10,22,.85);color:#fff;font-size:16px;cursor:pointer;display:none}
+body.ingame #pmBtn{display:block}
+@media (min-width:641px){#pmBtn{right:236px!important}}
+@media(max-width:640px){#pmBtn{top:auto;bottom:calc(194px + env(safe-area-inset-bottom,0px));right:10px;width:34px;height:34px;font-size:14px}}
+#pm{position:fixed;inset:0;z-index:40;background:rgba(5,4,10,.6);display:flex;align-items:center;justify-content:center}#pm[hidden]{display:none!important}
+.pmp{max-width:520px;max-height:92vh;overflow:auto}.pmp input[type=range]{accent-color:#FFD34D}.pmk{font-size:11px;line-height:1.5}
+#spec{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:8px;background:#1a1726;border:3px solid #07060b;box-shadow:4px 4px 0 #07060b;border-radius:12px;padding:6px 8px}
+#spec[hidden]{display:none!important}
+#spec .si{position:relative;min-width:170px;text-align:center;padding-bottom:6px}#spec .si small{display:block;font:700 9px 'IBM Plex Mono',monospace;color:#9adcff;letter-spacing:.08em}
+#spec .si b{display:block;font:18px Bangers,Impact,sans-serif;color:#FFD34D;letter-spacing:.04em}#spec .si span{font:700 11px Barlow,sans-serif;color:#cfc9dd}
+#spec .si i{position:absolute;left:10%;bottom:0;height:4px;max-width:80%;background:#39d98a;border-radius:2px}
+#spec .sb{width:40px;height:40px;border-radius:50%;border:2px solid #07060b;background:#2a2540;color:#fff;font-size:16px;cursor:pointer}
+#spec .sb2{font:15px Bangers,Impact,sans-serif;letter-spacing:.04em;border:2px solid #07060b;border-radius:8px;background:#2a2540;color:#fff;padding:8px 10px;cursor:pointer}#spec .sb2.skip{background:#FFD34D;color:#07060b}
+.drow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}.drow .big{flex:1;min-width:120px;margin:0}
+#ui .panel{max-height:94vh;overflow-y:auto;overscroll-behavior:contain}
+/* ---- parça 14: açık lobiler + sohbet 2.0 ---- */
+.rmh{font:20px Bangers,Impact,sans-serif;letter-spacing:.05em;color:#FFD34D;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 6px}
+.rooms{max-height:240px;overflow:auto;background:#14111f;border:2px solid #07060b;border-radius:10px;padding:4px;text-align:left}
+.rm{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-bottom:1px solid #2a2540}.rm:last-child{border-bottom:0}
+.rm b{display:block;font:700 14px Barlow,sans-serif;color:#fff}.rm small{font:700 11px 'IBM Plex Mono',monospace;color:#9a94ad}.rm.ing{opacity:.6}
+#chatLog .cm:nth-child(n+6){display:none}
+body.chatfocus #chatLog .cm:nth-child(n+6){display:block}
+#chatLog .cm{animation:cmfade .6s 9s forwards}@keyframes cmfade{to{opacity:.3}}
+body.chatfocus #chatLog .cm{animation:none;opacity:1}
+#chatLog .cm.tm{border-left-color:#7CFC9A!important}#chatLog .cm.tm b{color:#7CFC9A}
+#chatLog .cm.mine b{color:#9adcff}
+#chatIn{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#chatScope{font:700 11px 'IBM Plex Mono',monospace;border:2px solid #07060b;border-radius:8px;padding:6px 8px;background:#2a2540;color:#fff;cursor:pointer;white-space:nowrap}
+#chatScope.team{background:#1f4d2e;color:#7CFC9A}
+#chatEmo{display:none;gap:3px}body.chatfocus #chatEmo,body.chatopen #chatEmo{display:flex}
+#chatEmo button{border:2px solid #07060b;border-radius:7px;background:#221d33;color:#fff;font-size:14px;padding:3px 6px;cursor:pointer}
+@media (pointer:coarse){#chatLog .cm:nth-child(n+4){display:none}}
