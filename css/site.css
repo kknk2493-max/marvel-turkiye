@@ -1250,3 +1250,13 @@ nav a:hover i,nav a.on i{color:var(--gold)}
 
 
 
+
+/* =================== MARVEL.IO büyük oyun kartı =================== */
+#v-oyunlar .games .card.io{grid-column:span 2;border-color:var(--red)!important;box-shadow:10px 10px 0 var(--inkc),0 0 0 4px var(--red),0 0 44px rgba(255,59,78,.5)!important}
+#v-oyunlar .games .card.io .poster{border-bottom-color:var(--red)!important}
+#v-oyunlar .games .card.io h3{color:var(--red)!important}
+#v-oyunlar .games .card.io .tag{background:var(--red)!important;color:#fff!important}
+#v-oyunlar .games .card.io .go b{background:var(--red)}
+#v-oyunlar .games .card.io::after{content:"";position:absolute;inset:-14px;border:3px dashed rgba(255,59,78,.75);border-radius:10px;pointer-events:none;animation:iopulse 1.6s ease-in-out infinite}
+@keyframes iopulse{0%,100%{opacity:.2;transform:scale(.99)}50%{opacity:.95;transform:scale(1.015)}}
+@media (max-width:960px){#v-oyunlar .games .card.io{grid-column:span 1}}
