@@ -6881,3 +6881,24 @@ const INV_CSS=`
       if(ch){ try{ localStorage.setItem('mt_passed',JSON.stringify(seen)); }catch(e){} }
     }catch(e){} busy=false; }
   setTimeout(chk,60000); setInterval(chk,15*60e3); })();
+
+/* ===== Marvel io puanlarını siteye aktar =====
+   Bu kodu sitenin js/app.js dosyasının EN SONUNA ekle.
+   Neden: Marvel io (arena/ sayfası) sitenin ana koduyla aynı sayfada çalışmıyor,
+   bu yüzden maç puanını tarayıcıda 'mt_pending' kuyruğuna yazıyor.
+   Ana sayfa açılınca / sekmeye dönülünce bu kod kuyruğu okuyup puanı normal yoldan işler. */
+(function(){
+  function ready(){ try{ return typeof FB==='undefined' || (FB.ready && FB.user); }catch(e){ return true; } }
+  function flush(){
+    if(!ready()) return;
+    let q=[]; try{ q=JSON.parse(localStorage.getItem('mt_pending')||'[]'); }catch(e){}
+    if(!q.length) return;
+    localStorage.setItem('mt_pending','[]');
+    const day=Date.now()-7*864e5; let n=0;
+    q.forEach(x=>{ if(!x||x.g!=='arena'||!(x.s>0)||x.at<day||n>=20) return; n++;
+      try{ submitScore('arena', Math.min(4000, Math.round(x.s))); }catch(e){} });
+  }
+  let tries=0; const t=setInterval(()=>{ tries++; flush(); if(tries>30) clearInterval(t); }, 2000);
+  addEventListener('focus', flush);
+  addEventListener('storage', e=>{ if(e.key==='mt_pending') flush(); });
+})();
