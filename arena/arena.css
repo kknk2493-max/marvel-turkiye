@@ -194,3 +194,75 @@ input.code:focus{border-color:#FFD34D;box-shadow:0 0 14px rgba(255,211,77,.25)}
 .lbn{display:inline-block;min-width:54px;text-align:center;font-family:'Bangers',Impact,sans-serif;font-size:26px;color:var(--gold);font-weight:400}
 .setb:disabled{opacity:.55;cursor:default}
 .setb.on:disabled{opacity:1}
+
+/* süper güç butonu (mobil) */
+#abBtn{position:fixed;right:118px;bottom:calc(108px + env(safe-area-inset-bottom,0px));width:66px;height:66px;border-radius:50%;border:3px solid var(--ink,#07060b);box-shadow:4px 4px 0 var(--ink,#07060b);
+ background:conic-gradient(#FFD34D var(--p,0%),#3a3550 0);color:#fff;font-size:26px;display:none;z-index:6;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent}
+#abBtn b{font:24px Bangers,Impact,sans-serif;text-shadow:2px 2px 0 #07060b}
+#abBtn.rdy{background:radial-gradient(circle at 35% 30%,#ffe48a,#FFB627);animation:abp 1s infinite}
+@keyframes abp{50%{transform:scale(1.07)}}
+body.touch #abBtn.show{display:flex}
+@media (hover:hover) and (pointer:fine){#abBtn{display:none!important}}
+/* yatay telefonda sıralama tablosu butonların üstüne binmesin */
+@media (max-height:520px) and (pointer:coarse){#board{display:none!important}}
+
+/* ---- parça 6: kadro listesi, ping/hızlı sohbet butonları, ölüm özeti ---- */
+#sqd{position:fixed;left:10px;top:50%;transform:translateY(-30%);z-index:5;display:flex;flex-direction:column;gap:5px;pointer-events:none}
+#sqd .sm{position:relative;display:flex;align-items:center;gap:6px;width:170px;padding:4px 8px 9px 4px;background:rgba(12,10,20,.88);border:3px solid var(--ink,#07060b);box-shadow:3px 3px 0 var(--ink,#07060b);border-radius:9px;font:700 12px Barlow,sans-serif;color:#e8f5ec}
+#sqd .sm img{width:24px;height:24px;border-radius:50%;border:2px solid #7CFC9A}
+#sqd .sm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sqd .sm i{position:absolute;left:34px;right:8px;bottom:3px;height:4px;background:#7CFC9A;border-radius:2px;max-width:calc(100% - 42px)}
+#sqd .sm em{position:absolute;left:34px;bottom:3px;height:4px;background:#fff;border-radius:2px;max-width:calc(100% - 42px)}
+#sqd .sm.dn{border-color:#ff9f1c;color:#ffcf8a}#sqd .sm.dn i{background:#ff9f1c}
+#sqd .sm.ded{opacity:.45;filter:grayscale(1)}
+#qc{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:6px;padding:8px;background:rgba(12,10,20,.94);border:3px solid var(--ink,#07060b);box-shadow:4px 4px 0 var(--ink,#07060b);border-radius:12px}
+#qc button{font:700 13px Barlow,sans-serif;color:#fff;background:#2a2540;border:2px solid #07060b;border-radius:8px;padding:8px 10px;cursor:pointer;text-align:left}
+#qc button:hover{background:#3d3560}
+#pingBtn,#qcBtn{position:fixed;width:50px;height:50px;border-radius:50%;border:3px solid var(--ink,#07060b);box-shadow:3px 3px 0 var(--ink,#07060b);background:radial-gradient(circle at 35% 30%,#7dbbff,#2f6fd6);font-size:22px;display:none;z-index:6;padding:0;-webkit-tap-highlight-color:transparent}
+#pingBtn{right:200px;bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+#qcBtn{right:30px;bottom:calc(126px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 35% 30%,#d8c8ff,#7C6CFF)}
+body.touch.ingame #pingBtn,body.touch.ingame #qcBtn{display:block}
+@media (hover:hover) and (pointer:fine){#pingBtn,#qcBtn{display:none!important}}
+.recap{margin:8px auto 4px;max-width:340px;text-align:left}
+.recap .rk{font:20px Bangers,Impact,sans-serif;letter-spacing:.04em;color:#ff9f9f;margin-bottom:4px}.recap .rk span{color:#cfc9dd;font-size:16px}
+.recap .rl{margin:8px 0 4px}.recap .rr{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;gap:6px;font:700 12px Barlow,sans-serif;color:#e7e2f5;margin:3px 0}
+.recap .rr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.recap .rr i{height:8px;background:linear-gradient(90deg,#FF3B4E,#ff9f1c);border-radius:4px;border:1px solid #07060b}.recap .rr b{text-align:right;color:#ffd34d}
+@media (pointer:coarse){#sqd{top:calc(106px + env(safe-area-inset-top,0px));transform:none;gap:3px}#sqd .sm{width:118px;padding:2px 6px 7px 3px;font-size:10px;border-width:2px}#sqd .sm img{width:16px;height:16px}#sqd .sm i,#sqd .sm em{left:24px;max-width:calc(100% - 30px)}
+ #qcBtn{right:262px;bottom:calc(118px + env(safe-area-inset-bottom,0px))}}
+
+/* araç butonu (mobil) */
+#vehBtn{position:fixed;right:200px;bottom:calc(30px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:3px solid var(--ink,#07060b);box-shadow:3px 3px 0 var(--ink,#07060b);background:radial-gradient(circle at 35% 30%,#ffe48a,#ff9f1c);font-size:26px;display:none;z-index:6;padding:0;-webkit-tap-highlight-color:transparent}
+body.touch.ingame #vehBtn.show{display:block}
+@media (hover:hover) and (pointer:fine){#vehBtn{display:none!important}}
+/* ---- parça 8: sezon pass & dolap ---- */
+.szp{max-height:92vh;overflow:auto}
+.szh2{display:flex;justify-content:space-between;font:16px Bangers,Impact,sans-serif;letter-spacing:.05em;color:#FFD34D;margin-top:6px}
+.szbar{height:12px;background:#1a1726;border:2px solid #07060b;border-radius:7px;overflow:hidden;margin:4px 0 8px}.szbar i{display:block;height:100%;background:linear-gradient(90deg,#FFB627,#FFD34D,#fff3b0)}
+.sztrack{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:6px 0 10px}
+.szt{position:relative;background:#1f1b2e;border:2px solid #07060b;border-radius:8px;padding:3px 0 4px;text-align:center;opacity:.55}.szt small{display:block;font:700 9px 'IBM Plex Mono',monospace;color:#9a94ad}.szt span{font-size:17px}
+.szt.got{opacity:1;background:#2b2440;border-color:#FFD34D}.szt.next{opacity:1;outline:2px dashed #FFD34D;outline-offset:1px}
+.szsec{font:17px Bangers,Impact,sans-serif;letter-spacing:.06em;color:#FFD34D;text-align:left;margin:10px 0 4px}
+.szday{display:grid;gap:5px}.szd{position:relative;text-align:left;background:#1a1726;border:2px solid #07060b;border-radius:9px;padding:6px 10px 9px;overflow:hidden}
+.szd b{font:700 13px Barlow,sans-serif;color:#eee}.szd small{float:right;font:700 11px 'IBM Plex Mono',monospace;color:#9a94ad}.szd i{position:absolute;left:0;bottom:0;height:4px;background:#7CFC9A}.szd.dn{border-color:#7CFC9A}
+.sztabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.szgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-bottom:10px}
+.szi{display:flex;flex-direction:column;align-items:center;gap:2px;background:#221d33;border:2px solid #07060b;border-radius:10px;padding:8px 4px;color:#fff;cursor:pointer;box-shadow:3px 3px 0 #07060b}
+.szi span{font-size:24px}.szi b{font:700 12px Barlow,sans-serif}.szi small{font:700 10px 'IBM Plex Mono',monospace;color:#9a94ad}
+.szi.on{border-color:#FFD34D;background:#3a2f18}.szi.on small{color:#FFD34D}.szi.lock{opacity:.45;cursor:not-allowed}
+.szend{margin:8px auto;max-width:380px;text-align:left;background:#1a1726;border:2px solid #07060b;border-radius:10px;padding:8px 10px}
+.szh{font:15px Bangers,Impact,sans-serif;letter-spacing:.04em;color:#cfc9dd}.szh b{color:#7CFC9A}.szh em{color:#FFD34D;font-style:normal}
+.szn{font:700 12px Barlow,sans-serif;color:#eee;margin-top:3px}
+@media (max-width:600px){.sztrack{grid-template-columns:repeat(6,1fr)}}
+/* ---- parça 9: mobil ---- */
+#joy.act{border-color:rgba(255,211,77,.55)!important}
+body.touch #chatIn{display:none!important}
+body.touch.chatopen #chatIn{display:block!important;left:50%!important;transform:translateX(-50%);top:calc(16% + env(safe-area-inset-top,0px))!important;bottom:auto!important;z-index:20}
+body.touch.chatopen #chatIn input{width:min(320px,70vw);font-size:16px}
+@media (pointer:coarse){
+ #chatLog{left:50%!important;transform:translateX(-50%);top:calc(112px + env(safe-area-inset-top,0px))!important;width:min(250px,46vw)!important;align-items:center}
+ #chatLog .cm{font-size:10.5px!important;padding:3px 8px!important;opacity:.92}
+ #chatLog .cm:nth-child(n+4){display:none}
+ #atkBtn{width:92px!important;height:92px!important}
+}
+#rot{position:fixed;left:50%;top:calc(120px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:30;background:#1a1726;border:3px solid #07060b;box-shadow:4px 4px 0 #07060b;border-radius:12px;padding:10px 14px;color:#fff;font:700 14px Barlow,sans-serif;white-space:nowrap}
+#rot b{color:#FFD34D}#rot button{margin-left:8px;background:none;border:0;color:#9a94ad;font-size:16px}
