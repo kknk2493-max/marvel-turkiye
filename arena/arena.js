@@ -1427,7 +1427,9 @@ function endGame(reason){if(!G||G.over)return;if(G.kc)G.kc=null;{const pm=docume
   teamRows=`<div style="margin:8px 0;max-width:280px;margin-left:auto;margin-right:auto">${TEAMS.map((t,i)=>`<div class="br" style="display:flex;justify-content:space-between;color:${t.c}${i===winTeam?';font-weight:800':''}"><span>${t.n}${i===winTeam?' 👑':''}</span><span>💀${td[i]} · ${tk[i]}p</span></div>`).join('')}</div>`;}
  const win=G.ti?!!(meP&&meP.team===tiWinner()):G.br?((G.sq||1)>1?!!(meP&&G.players.find(p=>p.alive&&p.team===meP.team)):G.players.find(p=>p.alive)===meP):G.teams?winTeam>=0&&meP&&meP.team===winTeam:(rank===1&&ps.length>1);
  if(G.ti)teamRows=tiRowsHTML();
- const pts=Math.max(meP?10:0,Math.round(meP?(meP.score*0.6+(win?200:0)):0));
+ // yerleşim bazlı puan: IO max 100, BR kişi sayısına göre max 1000, takım max 200 — kazanan tam, diğerleri %10
+ const npG=G.players.length,maxPts=G.br?clamp(npG*10,50,1000):(G.teams||G.ti)?200:100;
+ const pts=meP?Math.round(maxPts*(win?1:.1)):0;
  let rec='';try{const b=JSON.parse(localStorage.getItem('mt_arena')||'{}');const nb=pts>(b.best||0),nl=meP&&meP.lvl>(b.bestLvl||0),nk=meP&&(meP.kills||0)>(b.bestKills||0);
   if(nb||nl||nk)rec=' 🏆 YENİ REKOR!';b.best=Math.max(b.best||0,pts);b.bestLvl=Math.max(b.bestLvl||0,meP?meP.lvl:0);b.bestKills=Math.max(b.bestKills||0,meP?meP.kills:0);b.last=pts;b.at=Date.now();localStorage.setItem('mt_arena',JSON.stringify(b));}catch(e){}
  let szr=null;try{const place=win?1:(G.myPlace||99);szr=seasonMatchEnd({pts,kills:meP?meP.kills||0:0,dmg:meP?Math.round(meP.dmgDealt||0):0,win:!!win,top10:!!G.br&&place<=10,revives:meP?meP.revN||0:0,chests:meP?meP.chestN||0:0,vdist:meP?meP.vdist||0:0,ab:meP?meP.abN||0:0,lvl:meP?meP.lvl:0});}catch(e){console.warn(e);}
