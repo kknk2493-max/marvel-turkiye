@@ -1435,7 +1435,7 @@ function endGame(reason){if(!G||G.over)return;if(G.kc)G.kc=null;{const pm=docume
   if(reason==='win'){const w=G.players.find(p=>p.alive&&p.team>=0);if(w)winTeam=w.team;}
   const order=[0,1,2,3].sort((a,b)=>(td[a]-td[b])||(tk[b]-tk[a]));winTeam=order[0];
   teamRows=`<div style="margin:8px 0;max-width:280px;margin-left:auto;margin-right:auto">${TEAMS.map((t,i)=>`<div class="br" style="display:flex;justify-content:space-between;color:${t.c}${i===winTeam?';font-weight:800':''}"><span>${t.n}${i===winTeam?' 👑':''}</span><span>💀${td[i]} · ${tk[i]}p</span></div>`).join('')}</div>`;}
- const win=G.ti?!!(meP&&meP.team===tiWinner()):G.br?((G.sq||1)>1?!!(meP&&G.players.find(p=>p.alive&&p.team===meP.team)):G.players.find(p=>p.alive)===meP):G.teams?winTeam>=0&&meP&&meP.team===winTeam:(rank===1&&ps.length>1);
+ const win=reason==='skip'||reason==='death'?false:G.ti?!!(meP&&meP.team===tiWinner()):G.br?((G.sq||1)>1?!!(meP&&G.players.find(p=>p.alive&&p.team===meP.team)):G.players.find(p=>p.alive)===meP):G.teams?winTeam>=0&&meP&&meP.team===winTeam:(rank===1&&ps.length>1);
  if(G.ti)teamRows=tiRowsHTML();
  // yerleşim bazlı puan: IO max 100, BR kişi sayısına göre max 1000, takım max 200 — kazanan tam, diğerleri %10
  const npG=G.players.length,maxPts=G.br?clamp(npG*10,50,1000):(G.teams||G.ti)?200:100;
