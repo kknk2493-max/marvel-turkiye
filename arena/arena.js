@@ -1104,12 +1104,13 @@ function togglePause(force){if(!G||G.over)return;let el=document.getElementById(
  <div class="setrow"><span>MÜZİK</span><button class="setb ${musicOn()?'on':''}" data-pmm="1">AÇIK</button><button class="setb ${musicOn()?'':'on'}" data-pmm="0">KAPALI</button></div>
  <div class="setrow"><span>GRAFİK</span>${[['auto','OTO'],['high','YÜKSEK'],['low','DÜŞÜK']].map(([v,l])=>`<button class="setb ${GFX===v?'on':''}" data-pmg="${v}">${l}</button>`).join('')}</div></div>
  <p class="dim pmk">WASD hareket · Sol tık/SPACE ateş · Q süper güç · SHIFT atılma/nitro · F araç · E kapı · Z işaret · C hızlı sohbet · T sohbet · M harita · 1-2 silah · H iyileş · ESC menü</p>
- <button class="big ghost" id="pmQuit">🚪 MAÇTAN ÇIK</button></div>`;el.hidden=false;
+ <button class="big ghost" id="pmQuit">🚪 MAÇTAN ÇIK</button><button class="big ghost" id="pmSite">← ANA SİTEYE DÖN</button></div>`;el.hidden=false;
  $('#pmGo').onclick=()=>{sfx('click');togglePause(false);};
  const vr=$('#pmVol');vr.oninput=()=>{setVol(+vr.value);$('#pmVolT').textContent=vr.value+'%';};
  el.querySelectorAll('[data-pmm]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('arena_music',b.dataset.pmm);}catch(e){}if(b.dataset.pmm==='0')musicStop();else musicStart();togglePause(true);});
  el.querySelectorAll('[data-pmg]').forEach(b=>b.onclick=()=>{setGfx(b.dataset.pmg);togglePause(true);});
- const q=$('#pmQuit');q.onclick=()=>{if(!q.dataset.ok){q.dataset.ok=1;q.textContent='EMİN MİSİN? TEKRAR BAS';return;}if(net)leaveNet();location.reload();};}
+ const q=$('#pmQuit');q.onclick=()=>{if(!q.dataset.ok){q.dataset.ok=1;q.textContent='EMİN MİSİN? TEKRAR BAS';return;}if(net)leaveNet();location.reload();};
+ const ps=$('#pmSite');if(ps)ps.onclick=()=>{if(net)leaveNet();location.href='../';};}
 
 /* ---------- AÇIK LOBİLER: oda kurucusu "vitrin" kimliği açar, katılmak isteyen hepsini tarar ---------- */
 const PUB_N=20;
@@ -1442,8 +1443,8 @@ function endGame(reason){if(!G||G.over)return;if(G.kc)G.kc=null;{const pm=docume
  ${teamRows}
  <div class="mvp"><span>👑 MVP: <b>${esc(mvp.name||'-')}</b> (${mvp.kills||0} kill)</span><span>💰 En zengin: <b>${esc(rich.name||'-')}</b></span></div>
  <div style="max-height:170px;overflow:auto;text-align:left;font-size:12px;margin:8px 0">${ps.slice(0,8).map((q,i)=>`<div class="br ${q===meP?'me':''}" style="display:flex;justify-content:space-between"><span>${i+1}. ${esc(q.name)}</span><span>Lv${q.lvl} · 💀${q.kills} · ${q.score}</span></div>`).join('')}</div>
- <button class="big" id="agAgain">TEKRAR OYNA</button><button class="big ghost" id="agMenu">ANA MENÜ</button></div>`;
- $('#agAgain').onclick=()=>location.reload();$('#agMenu').onclick=()=>{if(net)leaveNet();location.reload();};if(net){const ag=$('#agAgain');ag.textContent=net.isHost?'↩ LOBİYE DÖN':'↩ LOBİYİ BEKLE';ag.onclick=()=>backToLobby(true);}
+ <button class="big" id="agAgain">TEKRAR OYNA</button><button class="big ghost" id="agMenu">ANA MENÜ</button><button class="big ghost" id="agSite">← ANA SİTE</button></div>`;
+ $('#agAgain').onclick=()=>location.reload();$('#agMenu').onclick=()=>{if(net)leaveNet();location.reload();};const ags=$('#agSite');if(ags)ags.onclick=()=>{if(net)leaveNet();location.href='../';};if(net){const ag=$('#agAgain');ag.textContent=net.isHost?'↩ LOBİYE DÖN':'↩ LOBİYİ BEKLE';ag.onclick=()=>backToLobby(true);}
  if(win&&meP){const cc=['#FF3B4E','#FFD34D','#4da3ff','#39d98a','#ff6bd6','#fff'];for(let i=0;i<140;i++)parts.push({x:meP.x+rnd(-260,260),y:meP.y+rnd(-260,260),vx:rnd(-90,90),vy:rnd(-200,-40),l:rnd(1.2,2.4),c:cc[i%6],r:rnd(2.5,5.5)});}
  if(win&&window.burst)try{window.burst(true);}catch(e){}}
 /* ---------- ana döngü ---------- */
@@ -1833,7 +1834,7 @@ function buildMenu(){ui.style.pointerEvents='';
  ${cfgBR?`<div class="setrow"><span>KADRO</span>${[[1,'SOLO'],[2,'İKİLİ'],[4,'DÖRTLÜ']].map(([n,l])=>`<button class="setb ${cfgSq===n?'on':''}" data-sq="${n}">${l}</button>`).join('')}</div>`:''}
  ${cfgBR?`<div class="setrow"><span>ALAN DARALMA</span>${['YAVAŞ','NORMAL','HIZLI'].map((l,i)=>`<button class="setb ${cfgZoneSpd===i?'on':''}" data-z="${i}">${l} · ${ZONE_SPD[i].settle+ZONE_SPD[i].warn} SN</button>`).join('')}</div>`:''}
  <div class="setrow"><span>FIRTINA</span>${[[-1,'OTO'],[1,'AÇIK'],[0,'KAPALI']].map(([v,l])=>`<button class="setb ${cfgStorm===v?'on':''}" data-f="${v}">${l}</button>`).join('')}</div><div class="setrow"><span>ZORLUK</span>${DIFF.map((l,i)=>`<button class="setb ${cfgDiff===i?'on':''}" data-df="${i}">${l}</button>`).join('')}</div><div class="setrow"><span>GÜÇLER</span>${[[1,'AÇIK'],[0,'KAPALI']].map(([v,l])=>`<button class="setb ${cfgAb===v?'on':''}" data-ab="${v}">${l}</button>`).join('')}</div>${cfgBR?`<div class="setrow"><span>ARAÇ</span>${[[1,'AÇIK'],[0,'KAPALI']].map(([v,l])=>`<button class="setb ${cfgVeh===v?'on':''}" data-vh="${v}">${l}</button>`).join('')}</div><div class="setrow"><span>İKMAL</span>${[[0,'NORMAL'],[1,'SIK']].map(([v,l])=>`<button class="setb ${cfgDrop===v?'on':''}" data-dr="${v}">${l}</button>`).join('')}</div>`:''}<div class="setrow"><span>GRAFİK</span>${[['auto','OTO'],['high','YÜKSEK'],['low','DÜŞÜK']].map(([v,l])=>`<button class="setb ${GFX===v?'on':''}" data-gfx="${v}">${l}</button>`).join('')}</div></div>
- <button class="big" id="mSolo">🎮 TEK BAŞINA OYNA</button><button class="big ghost" id="mOnline">🌐 ONLINE LOBİ KUR (2-10 KİŞİ)</button><button class="big ghost" id="mJoin">🔑 ODAYA KATIL</button></div>
+ <button class="big" id="mSolo">🎮 TEK BAŞINA OYNA</button><button class="big ghost" id="mOnline">🌐 ONLINE LOBİ KUR (2-10 KİŞİ)</button><button class="big ghost" id="mJoin">🔑 ODAYA KATIL</button><button class="big ghost" id="mSite" style="border-color:rgba(255,59,78,.5)">← ANA SİTEYE DÖN</button></div>
  <p class="dim">WASD · SOL TIK veya SPACE = mouse yönüne ateş · SHIFT atılma · Q süper güç · F araç · Z işaret · C hızlı sohbet · E kapı · T sohbet</p>`:
  menuMode==='online'?`<div class="row"><input class="code" id="rmCode" maxlength="5" placeholder="KOD"></div><div class="modes"><button class="big" id="mCreate">ODA KUR</button><button class="big ghost" id="mBack">GERİ</button></div><p class="dim">2-4 oyuncu · oda kodunu paylaş</p>`:
  `<h2 class="rmh">🌐 AÇIK LOBİLER <button class="setb" id="mScan">🔄 YENİLE</button></h2><div id="rooms" class="rooms"></div><p class="dim" style="margin:6px 0 2px">Özel odaya katılmak için kodu yaz:</p><div class="row"><input class="code" id="jmCode" maxlength="5" placeholder="KOD" value="${esc(window.__joinCode||'')}"></div><div class="row" style="margin-top:8px"><input class="code" id="jmName" maxlength="16" placeholder="ADIN" value="${esc(myName()==='Oyuncu'?'':myName())}" style="width:200px;letter-spacing:.05em;text-transform:none"></div><div class="setrow" style="justify-content:center;margin:8px 0"><span>TAKIM</span><button class="setb ${joinTeam===-1?'on':''}" data-jt="-1">OTO</button>${TEAMS.map((t,i)=>`<button class="setb ${joinTeam===i?'on':''}" data-jt="${i}">${t.n}</button>`).join('')}</div><div class="modes"><button class="big" id="mGo">KATIL</button><button class="big ghost" id="mBack">GERİ</button></div>`}
@@ -1847,9 +1848,12 @@ function buildMenu(){ui.style.pointerEvents='';
   else if(id==='mSeason')openSeason();
   else{menuMode=id==='mJoin'?'join':'main';buildMenu();}});};
  ['mSolo','mOnline','mJoin','mCreate','mGo','mBack','mSeason'].forEach(b);
+ {const ms=$('#mSite');if(ms)ms.onclick=()=>{sfx('click');if(net)leaveNet();location.href='../';};}
  if(menuMode==='join'){scanRooms();const sb=$('#mScan');if(sb)sb.onclick=()=>{sfx('click');scanRooms(true);};}else if(__scan){try{__scan.p.destroy();}catch(e){}__scan=null;}
 }
-function menuBg(t){ctx.fillStyle='#0d0b16';ctx.fillRect(0,0,W,H);
+function menuBg(t){const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#141031');g.addColorStop(.5,'#0d0b1e');g.addColorStop(1,'#170d1c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ {const rg=ctx.createRadialGradient(W*.15,H*.1,0,W*.15,H*.1,W*.55);rg.addColorStop(0,'rgba(124,58,237,.20)');rg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);}
+ {const rg2=ctx.createRadialGradient(W*.88,H*.95,0,W*.88,H*.95,W*.5);rg2.addColorStop(0,'rgba(255,59,78,.16)');rg2.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=rg2;ctx.fillRect(0,0,W,H);}
  for(let i=0;i<40;i++){const a=t/3000+i;ctx.fillStyle=`hsla(${(i*67)%360},70%,60%,.10)`;ctx.beginPath();ctx.arc((i%10)*W/10+Math.sin(a*2)*30,H*.3+Math.sin(a)*60+((i/10)|0)*H/5,4,0,TAU);ctx.fill();}}
 /* ---------- online (PeerJS): lobi, bot ekleme, 2-10 kişilik odalar ---------- */
 const CODE='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
