@@ -1240,6 +1240,14 @@ function hiddenInside(x,y){const h=houseAt(x,y);if(!h)return false;const mp=me()
 function toggleDoor(){if(!G||!G.houses)return;const p=me();if(!p||!p.alive)return;let best=null,bd=1e9;
  for(const hs of G.houses){const d=doorRect(hs),dd=Math.hypot(p.x-(d.x+d.w/2),p.y-(d.y+d.h/2));if(dd<bd){bd=dd;best=hs;}}
  if(best&&bd<110){best.doorOpen=!best.doorOpen;sfx(best.doorOpen?'doorO':'doorC');const d=doorRect(best);floats.push({x:d.x+d.w/2,y:d.y-14,t:best.doorOpen?'🚪 KAPI AÇIK':'🚪 KAPI KAPALI',c:'#ffd34d',l:1.1});}}
+function botDoor(b){if(!G.houses||!b.alive)return;let bd=1e9,bs=null,bdR=null;
+ for(const hs of G.houses){if(hs.doorOpen)continue;const d=doorRect(hs),dd=Math.hypot(b.x-(d.x+d.w/2),b.y-(d.y+d.h/2));if(dd<bd){bd=dd;bs=hs;bdR=d;}}
+ if(!bs||bd>130)return;
+ const inside=(x,y)=>x>bs.x+6&&x<bs.x+bs.w-6&&y>bs.y+6&&y<bs.y+bs.h-6;
+ let nc=null,nd=1e9;for(const c of G.chests||[])if(!c.opened){const dd=dist(b,c);if(dd<nd){nd=dd;nc=c;}}
+ const want=(b.aim&&inside(b.aim.x,b.aim.y))||(b._wp&&inside(b._wp.x,b._wp.y))||(nc&&inside(nc.x,nc.y));
+ if(!want)return;
+ bs.doorOpen=true;sfx('doorO');floats.push({x:bdR.x+bdR.w/2,y:bdR.y-14,t:'🚪',c:'#ffd34d',l:.8});}
 function housePush(p){if(!G.houses)return;const r=pr(p)+2;
  for(const hs of G.houses)for(const w of houseWalls(hs)){const nx=clamp(p.x,w[0],w[0]+w[2]),ny=clamp(p.y,w[1],w[1]+w[3]),dx=p.x-nx,dy=p.y-ny,d2=dx*dx+dy*dy;
   if(d2<r*r&&d2>.001){const d=Math.sqrt(d2),pu=(r-d)/d;p.x+=dx*pu;p.y+=dy*pu;}}}
@@ -1357,6 +1365,7 @@ function botThink(b,dt){if(!b.alive)return;if((G.sq||1)>1&&!b.plane&&!(b.dive>0)
  if(b._mT>1){const mv=b._lx===undefined?999:Math.hypot(b.x-b._lx,b.y-b._ly);if(mv<45&&Math.hypot(b.inp.x||0,b.inp.y||0)>.35)b._st=(b._st||0)+1;else b._st=0;b._lx=b.x;b._ly=b.y;b._mT=0;
   if(b._st>=2){b._st=0;b._escT=.7;b._escA=Math.atan2(b.vy||0,b.vx||1)+(Math.random()<.5?1:-1)*(1.1+Math.random());}}
  if((b._escT||0)>0){b._escT-=dt;const ea=b._escA;b.inp={x:Math.cos(ea),y:Math.sin(ea),atk:false};b.aim={x:b.x+Math.cos(ea)*90,y:b.y+Math.sin(ea)*90};return;}
+ botDoor(b);
  // bot da her 10 levelde kahraman değiştirir (oyuncuyla aynı kural)
  if((b.lvl===3||(b.lvl>=10&&b.lvl%10===0))&&(b.heroSeen||0)!==b.lvl){b.heroSeen=b.lvl;const maxT=b.lvl===3?1:Math.min(5,b.lvl/10|0),bt=Math.max(0,maxT-1);let list=Object.entries(HEROES).filter(([id,h])=>h.tier<=bt&&id!==b.hero&&!(b.hist||[]).includes(id));if(list.length<3)list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero&&!(b.hist||[]).includes(id));if(!list.length)list=Object.entries(HEROES).filter(([id,h])=>h.tier<=maxT&&id!==b.hero);if(list.length){const[id,h]=list[ri(0,list.length-1)];b.hist=b.hist||[];if(!b.hist.includes(id))b.hist.push(id);b.hero=id;b.em=h.em;b.col=h.c;recalc(b);b.hp=b.maxHp;floats.push({x:b.x,y:b.y-50,t:'⬆ '+h.n,c:h.c,l:1.4});}}
  const foes=G.players.filter(q=>q.alive&&q!==b&&(!TM()||q.team!==b.team));
