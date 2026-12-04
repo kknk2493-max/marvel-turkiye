@@ -596,7 +596,7 @@ if(G&&ST&&!reduce){
 $$('[data-art]').forEach(c=>{ const k=+c.dataset.art; c.width=960; c.height=480; });
 function drawPosters(){ $$('[data-art]').forEach(c=>{
   const k=+c.dataset.art, x=c.getContext('2d'), w=960, h=480;
-  const P=[['#7B5CFF','#FFB627','?','HMM?'],['#FFB627','#FF3B4E','!','DİNG!'],['#FF3B4E','#FFB627','VS','KAPOW!'],['#18B07A','#FFB627','↕','ZIP!'],['#FF2E63','#5AB4FF','✦','POF!'],['#2FBF71','#FFD000','?','GERÇEK?']][k]||['#7B5CFF','#FFB627','?','BAM!'];
+  const P=[['#7B5CFF','#FFB627','?','HMM?'],['#FFB627','#FF3B4E','!','DİNG!'],['#FF3B4E','#FFB627','VS','KAPOW!'],['#18B07A','#FFB627','↕','ZIP!'],['#FF2E63','#5AB4FF','✦','POF!'],['#2FBF71','#FFD000','?','GERÇEK?'],['#7C6CFF','#FF3B4E','IO','ARENA']][k]||['#7B5CFF','#FFB627','?','BAM!'];
   x.fillStyle=P[0]; x.fillRect(0,0,w,h);
   const cx=w*.62, cy=h*.52;
   for(let i=0;i<36;i++){const a0=i/36*Math.PI*2,a1=a0+Math.PI/36; x.fillStyle=i%2?'rgba(255,255,255,.2)':'rgba(0,0,0,.12)'; x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx+Math.cos(a0)*1500,cy+Math.sin(a0)*1500); x.lineTo(cx+Math.cos(a1)*1500,cy+Math.sin(a1)*1500); x.fill();}
@@ -737,7 +737,7 @@ function confirmGame(g,fn){
   swap('<div style="text-align:center;padding:8px 0"><p class="dim" style="margin:0 0 12px">Oyun başlasın mı? Kuralları modalın içinde göreceksin.</p>'+'<div class="rowb" style="justify-content:center;gap:10px"><button class="ghost" id="cgNo" type="button">Vazgeç</button><button class="btn p" id="cgYes" type="button"><span class="bl"><span>Başla</span><span>Başla</span></span></button></div></div>');
   const no=$('#cgNo'),yes=$('#cgYes'); if(no)no.onclick=()=>{SFX.play('click');closeModal();}; if(yes)yes.onclick=()=>{SFX.play('click');closeModal();setTimeout(fn,1000);};
 }
-$$('[data-game]').forEach(c=>c.addEventListener('click',()=>{SFX.play('click'); const g=c.dataset.game; const fn={guess:startGuess,quiz:startQuiz,hl:startHL,mem:startMemory,real:startReal,cards:()=>{ if(window.__isGuest&&window.__isGuest()) guestWarn(()=>CG.open()); else CG.open(); }}[g]; if(!fn) return; if(g==='cards'){ if(window.__isGuest()) guestWarn(fn); else fn(); } else confirmGame(g,fn); }));
+$$('[data-game]').forEach(c=>c.addEventListener('click',()=>{SFX.play('click'); const g=c.dataset.game; if(g==='arena'){location.href='arena/';return;} const fn={guess:startGuess,quiz:startQuiz,hl:startHL,mem:startMemory,real:startReal,cards:()=>{ if(window.__isGuest&&window.__isGuest()) guestWarn(()=>CG.open()); else CG.open(); }}[g]; if(!fn) return; if(g==='cards'){ if(window.__isGuest()) guestWarn(fn); else fn(); } else confirmGame(g,fn); }));
 const norm=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]/g,'');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 const HEROES=[
@@ -4986,7 +4986,7 @@ function pickHeroes(){ const r=freshFirst(HEROES,h=>h.ad,'mt_seenh').slice(0,3);
   /* ---------------- ÇEVRİMİÇİ DURUMU ---------------- */
   let doing='Sitede';
   const _om=openModal; openModal=function(t){ _om(t); const tt=String(t||''); doing=/Kart|Bilgi|Ben Kimim|Hafıza|Yüksek|Yarışma|^0\d/.test(tt)?tt.replace(/^0\d · /,'')+' oynuyor':'Sitede'; };
-  document.addEventListener('click',e=>{ const g=e.target.closest&&e.target.closest('[data-game]'); if(g) doing={cards:'Kahraman Kartları',guess:'Ben Kimim?',quiz:'Bilgi Yarışması',mem:'Kahraman Hafızası',hl:'Yüksek mi Düşük mü'}[g.dataset.game]+' oynuyor'; },true);
+  document.addEventListener('click',e=>{ const g=e.target.closest&&e.target.closest('[data-game]'); if(g) doing={cards:'Kahraman Kartları',guess:'Ben Kimim?',quiz:'Bilgi Yarışması',mem:'Kahraman Hafızası',hl:'Yüksek mi Düşük mü',arena:'MARVEL.IO'}[g.dataset.game]+' oynuyor'; },true);
   function beat(){ if(!(FB.ready&&FB.user)||document.hidden||MTSET.hideOnline) return; const dn=window.__doingNow?window.__doingNow(doing):doing; if(beat._d===dn&&Date.now()-(beat._t||0)<230000) return; beat._d=dn; beat._t=Date.now(); FB.db.collection('users').doc(FB.user.uid).set({seen:firebase.firestore.FieldValue.serverTimestamp(),doing:dn},{merge:true}).catch(()=>{}); }
   setInterval(beat,45000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) beat(); });
   const isOn=d=>d&&d.seen&&d.seen.toDate&&(Date.now()-d.seen.toDate())<330000;
