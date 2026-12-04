@@ -1,5 +1,5 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#07060b;color:#EEEAE2;font-family:'Barlow',system-ui,sans-serif;user-select:none}
+html,body{height:100%;overflow:hidden;color:#EEEAE2;font-family:'Barlow',system-ui,sans-serif;user-select:none;background:radial-gradient(1100px 650px at 12% -10%,rgba(124,58,237,.30),transparent 60%),radial-gradient(950px 600px at 92% 108%,rgba(255,59,78,.24),transparent 55%),radial-gradient(700px 500px at 55% 45%,rgba(30,24,56,.85),transparent 75%),#0a0812}
 #cv{position:fixed;inset:0;display:block;touch-action:none}
 
 /* ---------- HUD ---------- */
