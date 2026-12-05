@@ -4605,6 +4605,7 @@ function pickHeroes(){ const r=freshFirst(HEROES,h=>h.ad,'mt_seenh').slice(0,3);
   /* ---------- coin ---------- */
   const coins=()=>prog().coins||0;
   function setCoins(v){ const s=prog(); s.coins=Math.max(0,Math.round(v)); saveProg(s); renderShop(); if(FB.ready&&FB.user) FB.db.collection('users').doc(FB.user.uid).set({coins:s.coins},{merge:true}).catch(()=>{}); }
+  window.coins=coins;window.setCoins=setCoins;
   (function(){ const s=prog(); if(!s.coinStart){ s.coinStart=1; s.coins=(s.coins||0)+1000; saveProg(s); } })(); // hoş geldin hediyesi
   const _sub=submitScore; submitScore=function(game,score){ _sub(game,score); if(score>0) setCoins(coins()+score); };
   const coinHTML=n=>`<span class="coins"><i>MC</i>${Math.round(n).toLocaleString('tr-TR')}</span>`;
