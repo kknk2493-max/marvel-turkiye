@@ -1229,11 +1229,11 @@ function hitOre(o,dmg,p){o.hp-=dmg;burst(o.x+rnd(-o.r,o.r)*.5,o.y+rnd(-o.r,o.r)*
 function planePos(){if(G.plPos)return G.plPos;const pl=G.plane;if(!pl)return null;const k=clamp(pl.t/pl.dur,0,1);
  return{x:lerp(pl.x0,pl.x1,k),y:lerp(pl.y0,pl.y1,k)+Math.sin(pl.t*1.8)*9,a:Math.atan2(pl.y1-pl.y0,pl.x1-pl.x0)};}
 const ZONE_SPD=[{settle:20,warn:24,shr:.78,min:200,lk:.38},{settle:15,warn:18,shr:.72,min:180,lk:.5},{settle:9,warn:12,shr:.6,min:150,lk:.72}];
-function doorRect(hs){const T=10,DW=48,cx=hs.x+hs.w/2,cy=hs.y+hs.h/2;
+function doorRect(hs){const T=10,DW=96,cx=hs.x+hs.w/2,cy=hs.y+hs.h/2;
  return hs.door===0?{x:cx-DW/2,y:hs.y,w:DW,h:T}:hs.door===1?{x:cx-DW/2,y:hs.y+hs.h-T,w:DW,h:T}:hs.door===2?{x:hs.x,y:cy-DW/2,w:T,h:DW}:{x:hs.x+hs.w-T,y:cy-DW/2,w:T,h:DW};}
-function houseWalls(hs){const T=10,DW=48,out=[];
+function houseWalls(hs){const T=10,DW=96,out=[];
  const sides=[{x:hs.x,y:hs.y,w:hs.w,h:T,door:hs.door===0},{x:hs.x,y:hs.y+hs.h-T,w:hs.w,h:T,door:hs.door===1},{x:hs.x,y:hs.y,w:T,h:hs.h-T,door:hs.door===2},{x:hs.x+hs.w-T,y:hs.y,w:T,h:hs.h-T,door:hs.door===3}];
- for(const s of sides){if(s.door&&hs.doorOpen){if(s.h>s.w){const sg=(s.h-DW)/2;out.push([s.x,s.y,s.w,sg],[s.x,s.y+s.h-sg,s.w,sg]);}else{const sg=(s.w-DW)/2;out.push([s.x,s.y,sg,s.h],[s.x+s.w-sg,s.y,sg,s.h]);}}else out.push([s.x,s.y,s.w,s.h]);}
+ for(const s of sides){if(s.door&&hs.doorOpen){if(s.h>s.w){const sg=Math.max(2,(s.h-DW)/2);out.push([s.x,s.y,s.w,sg],[s.x,s.y+s.h-sg,s.w,sg]);}else{const sg=Math.max(2,(s.w-DW)/2);out.push([s.x,s.y,sg,s.h],[s.x+s.w-sg,s.y,sg,s.h]);}}else out.push([s.x,s.y,s.w,s.h]);}
  return out;}
 function houseAt(x,y){if(!G||!G.houses)return null;for(const hs of G.houses)if(x>hs.x+4&&x<hs.x+hs.w-4&&y>hs.y+4&&y<hs.y+hs.h-4)return hs;return null;}
 function hiddenInside(x,y){const h=houseAt(x,y);if(!h)return false;const mp=me();return !(mp&&houseAt(mp.x,mp.y)===h);}
@@ -1613,7 +1613,7 @@ function draw(){try{stepTick();annTick();}catch(e){}if(G&&G.kc){drawKC();return;
  // xp topları
  for(const o of G.orbs){if(hiddenInside(o.x,o.y))continue;ctx.beginPath();ctx.arc(o.x,o.y,9,0,TAU);ctx.fillStyle='rgba(124,252,154,.16)';ctx.fill();ctx.beginPath();ctx.arc(o.x,o.y,5,0,TAU);ctx.fillStyle='#7CFC9A';ctx.fill();ctx.beginPath();ctx.arc(o.x,o.y,2.2,0,TAU);ctx.fillStyle='#eafff3';ctx.fill();}
  // evler (BR) — içine girilebilir, kapısı var
- if(G.houses)for(const hs of G.houses){if(!inView(hs.x+hs.w/2,hs.y+hs.h/2,Math.max(hs.w,hs.h)))continue;const T=10,DW=46;
+ if(G.houses)for(const hs of G.houses){if(!inView(hs.x+hs.w/2,hs.y+hs.h/2,Math.max(hs.w,hs.h)))continue;const T=10,DW=96;
   ctx.save();ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=14;ctx.shadowOffsetY=6;
   ctx.fillStyle='#3a2f22';ctx.fillRect(hs.x-4,hs.y-4,hs.w+8,hs.h+8);ctx.restore();
   ctx.fillStyle='#6b4a2f';ctx.fillRect(hs.x,hs.y,hs.w,hs.h);
